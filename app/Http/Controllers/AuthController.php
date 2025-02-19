@@ -25,19 +25,24 @@ class AuthController extends Controller
                 $request->session()->invalidate();
                 $request->session()->regenerateToken();
         
-                Alert::error('Failed', 'Gagal Login, Coba Beberapa Saat Lagi.');
+                session()->flash('error', 'Gagal Login, Coba Beberapa Saat Lagi.');
                 return back();
             }
 
             $request->session()->regenerate();
             return redirect()->intended('/dashboard');
         } else {
-            Alert::error('Failed', 'Gagal Login, Coba Beberapa Saat Lagi.');
+            session()->flash('error', 'Gagal Login, Coba Beberapa Saat Lagi.');
             return back();
         }
     }
 
-    public function logout(){
+    public function logout(Request $request){
+        Auth::logout();
 
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/login');
     }
 }

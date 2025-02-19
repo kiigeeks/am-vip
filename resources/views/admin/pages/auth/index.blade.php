@@ -12,7 +12,6 @@
             <div class="card-body login-card-body">
                 <p class="login-box-msg">Sign in to start your session</p>
 
-                {{-- Tampilkan error jika ada --}}
                 @if (session('error'))
                     <div class="alert alert-danger">{{ session('error') }}</div>
                 @endif
@@ -21,7 +20,8 @@
                 <form action="{{ route('login') }}" method="POST">
                     @csrf
                     <div class="input-group mb-3">
-                        <input type="email" name="email" class="form-control" placeholder="Email" value="{{ old('email') }}" required />
+                        <input type="email" name="email" class="form-control" placeholder="Email" value="{{ old('email') }}"
+                            required />
                         <div class="input-group-text"><span class="bi bi-envelope"></span></div>
                     </div>
                     @error('email')

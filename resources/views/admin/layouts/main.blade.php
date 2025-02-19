@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="{{ asset('adminlte/plugins/fontawesome-free/css/all.min.css') }}">
 
     @include('admin.includes.styles')
+    @include('sweetalert::alert')
+
     @stack('styles')
 </head>
 
