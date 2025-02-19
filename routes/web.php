@@ -1,8 +1,11 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\OfficeController;
+use App\Http\Controllers\ProductCategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -25,6 +28,9 @@ Route::controller(AuthController::class)->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/', [PublicController::class, 'index'])->name('dashboard'); 
 
+    Route::resource('/offices', OfficeController::class); 
+    Route::resource('/product_categories', ProductCategoryController::class); 
     Route::resource('/products', ProductController::class); 
+    Route::resource('/users', UserController::class); 
 });
 

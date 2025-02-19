@@ -3,12 +3,8 @@
     <div class="sidebar-brand">
         <!--begin::Brand Link-->
         <a href="./index.html" class="brand-link">
-            <!--begin::Brand Image-->
-            <img src="../../dist/assets/img/AdminLTELogo.png" alt="AdminLTE Logo"
-                class="brand-image opacity-75 shadow" />
-            <!--end::Brand Image-->
             <!--begin::Brand Text-->
-            <span class="brand-text fw-light">AdminLTE 4</span>
+            <span class="brand-text fw-light">Asset Management</span>
             <!--end::Brand Text-->
         </a>
         <!--end::Brand Link-->
@@ -29,55 +25,43 @@
                 </li>
                 @if(Auth::user()->role != 'employee')
                     <li class="nav-item">
-                        <a href="{{ route('products.index') }}" class="nav-link">
+                        <a href="{{ route('users.index') }}" class="nav-link">
                             <i class="nav-icon bi bi-people"></i>
                             <p>Users</p>
                         </a>
                     </li>
                 @endif
                 <li class="nav-item">
-                    <a href="{{ route('products.index') }}" class="nav-link">
-                        <i class="nav-icon bi bi-box-seam"></i>
-                        <p>Products</p>
-                    </a>
-                </li>
-                @if(Auth::user()->role != 'employee')
-                    <li class="nav-item">
-                        <a href="{{ route('products.index') }}" class="nav-link">
-                            <i class="nav-icon bi bi-building"></i>
-                            <p>Offices</p>
-                        </a>
-                    </li>
-                @endif
-                <li class="nav-item">
                     <a href="#" class="nav-link">
-                        <i class="nav-icon bi bi-box-seam-fill"></i>
+                        <i class="nav-icon bi bi-box-seam"></i>
                         <p>
-                            Widgets
+                            Products
                             <i class="nav-arrow bi bi-chevron-right"></i>
                         </p>
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="./widgets/small-box.html" class="nav-link">
+                            <a href="{{ route('products.index') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
-                                <p>Small Box</p>
+                                <p>All Products</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="./widgets/info-box.html" class="nav-link">
+                            <a href="{{ route('product_categories.index') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
-                                <p>info Box</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="./widgets/cards.html" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Cards</p>
+                                <p>Categories</p>
                             </a>
                         </li>
                     </ul>
                 </li>
+                @if(Auth::user()->role != 'employee')
+                    <li class="nav-item">
+                        <a href="{{ route('offices.index') }}" class="nav-link">
+                            <i class="nav-icon bi bi-building"></i>
+                            <p>Offices</p>
+                        </a>
+                    </li>
+                @endif
                 <li class="nav-item">
                     <a href="#" class="nav-link">
                         <i class="nav-icon bi bi-clipboard-fill"></i>
