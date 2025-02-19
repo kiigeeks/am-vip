@@ -27,24 +27,28 @@
                         </p>
                     </a>
                 </li>
-                <li class="nav-item">
-                    <a href="{{ route('products.index') }}" class="nav-link">
-                    <i class="nav-icon bi bi-people"></i>
-                        <p>Users</p>
-                    </a>
-                </li>
+                @if(Auth::user()->role != 'employee')
+                    <li class="nav-item">
+                        <a href="{{ route('products.index') }}" class="nav-link">
+                            <i class="nav-icon bi bi-people"></i>
+                            <p>Users</p>
+                        </a>
+                    </li>
+                @endif
                 <li class="nav-item">
                     <a href="{{ route('products.index') }}" class="nav-link">
                         <i class="nav-icon bi bi-box-seam"></i>
                         <p>Products</p>
                     </a>
                 </li>
-                <li class="nav-item">
-                    <a href="{{ route('products.index') }}" class="nav-link">
-                        <i class="nav-icon bi bi-building"></i>
-                        <p>Offices</p>
-                    </a>
-                </li>
+                @if(Auth::user()->role != 'employee')
+                    <li class="nav-item">
+                        <a href="{{ route('products.index') }}" class="nav-link">
+                            <i class="nav-icon bi bi-building"></i>
+                            <p>Offices</p>
+                        </a>
+                    </li>
+                @endif
                 <li class="nav-item">
                     <a href="#" class="nav-link">
                         <i class="nav-icon bi bi-box-seam-fill"></i>
@@ -197,7 +201,6 @@
                         <p>Logout</p>
                     </a>
                 </li>
-                <li class="nav-header">EXAMPLES</li>
             </ul>
             <!--end::Sidebar Menu-->
         </nav>
