@@ -30,7 +30,7 @@ class AuthController extends Controller
             }
 
             $request->session()->regenerate();
-            return redirect()->intended('/dashboard');
+            return redirect()->intended('/');
         } else {
             session()->flash('error', 'Gagal Login, Coba Beberapa Saat Lagi.');
             return back();

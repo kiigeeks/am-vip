@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,16 +16,15 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
-
 Route::controller(AuthController::class)->group(function () {
     Route::get('/login', 'index')->name('login')->middleware('guest');
     Route::post('/login', 'authenticate')->name('authenticate');
     Route::get('/logout', 'logout')->name('logout');
 });
 
-Route::get('/dashboard', function () {
-    return view('admin.index');
-})->name('dashboard');
+Route::middleware('auth')->group(function () {
+    Route::get('/', [PublicController::class, 'index'])->name('dashboard'); 
+
+    Route::resource('/products', ProductController::class); 
+});
+
