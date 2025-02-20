@@ -32,9 +32,9 @@
                         </a>
                     </li>
                 @endif
-                <li class="nav-item">
-                    <a href="#"
-                        class="nav-link {{ Request::is('products') || Request::is('product_categories') ? 'active' : '' }}">
+                <li
+                    class="nav-item {{ Request::is('products*') || Request::is('product_categories*') ? 'menu-open' : '' }}">
+                    <a href="#" class="nav-link">
                         <i class="nav-icon bi bi-box-seam"></i>
                         <p>
                             Products

@@ -30,6 +30,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('/offices', OfficeController::class); 
     Route::resource('/product_categories', ProductCategoryController::class); 
     Route::resource('/products', ProductController::class); 
+    Route::get('/print-qr', [ProductController::class, 'printQr'])->name('print.qr');
     Route::resource('/users', UserController::class); 
 });
 

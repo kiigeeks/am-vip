@@ -25,13 +25,13 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
 
     <script>
-        $(function() {
+        $(function () {
             $("#example1").DataTable({
                 "responsive": false,
                 "lengthChange": false,
                 "scrollX": true,
                 "searching": true,
-                "autoWidth": false ,
+                "autoWidth": false,
                 "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
             }).buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)');
         });
@@ -70,56 +70,56 @@
                         <div class="card">
                             <div class="card-header">
                                 <h3 class="card-title">List Datas</h3>
-                                <a href="{{ route('users.create') }}" class="btn btn-success float-end" style="w-auto">Add
-                                    New</a>
+                                <a href="{{ route('users.create') }}" class="btn btn-success float-end" style="w-auto"><i
+                                    class="bi bi-plus-lg me-2"></i>Add New</a>
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body">
-                                    <table id="example1" class="table table-bordered table-striped">
-                                        <thead>
+                                <table id="example1" class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Fullname</th>
+                                            <th>Email</th>
+                                            <th>Role</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($users as $user)
                                             <tr>
-                                                <th>Fullname</th>
-                                                <th>Email</th>
-                                                <th>Role</th>
-                                                <th>Status</th>
-                                                <th>Action</th>
+                                                <td>{{ $user->fullname }}</td>
+                                                <td>{{ $user->email }}</td>
+                                                <td class="text-capitalize">{{ $user->role }}</td>
+                                                <td>
+                                                    @if ($user->is_active == true)
+                                                        <span class="badge bg-success rounded-pill">ACTIVE</span>
+                                                    @else
+                                                        <span class="badge bg-danger rounded-pill">INACTIVE</span>
+                                                    @endif
+                                                </td>
+                                                <td>
+                                                    <div class="d-flex">
+                                                        <a href="{{ route('users.show', $user) }}" class="btn btn-primary mx-1"
+                                                            id="detail">
+                                                            Detail</a>
+                                                        <a href="" class="btn btn-danger mx-1"
+                                                            data-confirm-delete="true">Delete</a>
+                                                    </div>
+                                                </td>
                                             </tr>
-                                        </thead>
-                                        <tbody>
-                                            @foreach ($users as $user)
-                                                <tr>
-                                                    <td>{{ $user->fullname }}</td>
-                                                    <td>{{ $user->email }}</td>
-                                                    <td class="text-capitalize">{{ $user->role }}</td>
-                                                    <td>
-                                                        @if ($user->is_active == true)
-                                                            <span class="badge bg-success rounded-pill">ACTIVE</span>
-                                                        @else
-                                                            <span class="badge bg-danger rounded-pill">INACTIVE</span>
-                                                        @endif
-                                                    </td>
-                                                    <td>
-                                                        <div class="d-flex">
-                                                            <a href="{{ route('users.show', $user) }}"
-                                                                class="btn btn-primary mx-1" id="detail">
-                                                                Detail</a>
-                                                            <a href="" class="btn btn-danger mx-1"
-                                                                data-confirm-delete="true">Delete</a>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            @endforeach
-                                        </tbody>
-                                        <tfoot>
-                                            <tr>
-                                                <th>Fullname</th>
-                                                <th>Name</th>
-                                                <th>Type</th>
-                                                <th>Status</th>
-                                                <th>Action</th>
-                                            </tr>
-                                        </tfoot>
-                                    </table>
+                                        @endforeach
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <th>Fullname</th>
+                                            <th>Name</th>
+                                            <th>Type</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </tfoot>
+                                </table>
 
                             </div>
                             <!-- /.card-body -->

@@ -25,16 +25,31 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
 
     <script>
-         $(function() {
-            $("#example1").DataTable({
+        $(document).ready(function () {
+            let table = $("#example1").DataTable({
                 "responsive": false,
                 "lengthChange": false,
                 "scrollX": true,
                 "searching": true,
-                "autoWidth": false ,
+                "autoWidth": false,
                 "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
-            }).buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)');
+            });
+
+            $("#select_all").on("change", function () {
+                let isChecked = this.checked;
+
+                table.rows().nodes().to$().find(".product-checkbox").prop("checked", isChecked);
+            });
+
+            $("#example1 tbody").on("change", ".product-checkbox", function () {
+                if (!this.checked) {
+                    $("#select_all").prop("checked", false);
+                } else if ($("#example1 tbody .product-checkbox:checked").length === table.rows().nodes().length) {
+                    $("#select_all").prop("checked", true);
+                }
+            });
         });
+
     </script>
 @endpush
 
@@ -68,15 +83,20 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="card">
+                            <!-- card header -->
                             <div class="card-header">
                                 <h3 class="card-title">List Datas</h3>
-                                <a href="" class="btn btn-success float-end" style="w-auto">Add New</a>
+                                <div class="d-flex gap-2 float-end">
+                                    <button class="btn btn-warning" id="printQr"><i class="bi bi-printer-fill me-2"></i>Print QR</button>
+                                    <a href="" class="btn btn-success"><i class="bi bi-plus-lg me-2"></i>Add New</a>
+                                </div>
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body ">
                                 <table id="example1" class="table table-bordered table-striped">
                                     <thead>
                                         <tr>
+                                            <th><input type="checkbox" id="select_all"></th>
                                             <th>Code</th>
                                             <th>Name</th>
                                             <th>Type</th>
@@ -87,6 +107,8 @@
                                     <tbody>
                                         @foreach ($products as $product)
                                             <tr>
+                                                <td><input type="checkbox" class="product-checkbox" value="{{ $product->id }}">
+                                                </td>
                                                 <td>{{ $product->code }}</td>
                                                 <td>{{ $product->name }}</td>
                                                 <td class="text-capitalize">{{ $product->type }}</td>
@@ -99,7 +121,8 @@
                                                 </td>
                                                 <td>
                                                     <div class="d-flex ">
-                                                        <a href="{{ route('products.show',1) }}" class="btn btn-primary mx-1" id="detail">
+                                                        <a href="{{ route('products.show', 1) }}" class="btn btn-primary mx-1"
+                                                            id="detail">
                                                             Detail</a>
                                                         <a href="" class="btn btn-danger mx-1"
                                                             data-confirm-delete="true">Delete</a>
@@ -110,6 +133,7 @@
                                     </tbody>
                                     <tfoot>
                                         <tr>
+                                            <th></th>
                                             <th>Code</th>
                                             <th>Name</th>
                                             <th>Type</th>
@@ -132,3 +156,28 @@
         <!-- /.content -->
     </div>
 @endsection
+
+@push('addon-script')
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.getElementById("select_all").addEventListener("change", function () {
+                let checkboxes = document.querySelectorAll(".product-checkbox");
+                checkboxes.forEach(checkbox => checkbox.checked = this.checked);
+            });
+
+            document.getElementById("printQr").addEventListener("click", function () {
+                let selectedProducts = [];
+                document.querySelectorAll(".product-checkbox:checked").forEach(checkbox => {
+                    selectedProducts.push(checkbox.value);
+                });
+
+                if (selectedProducts.length === 0) {
+                    Swal.fire("Error", "Please select at least one product to print QR codes.", "error");
+                    return;
+                }
+
+                window.open("/print-qr?products=" + selectedProducts.join(","), "_blank");
+            });
+        });
+    </script>
+@endpush
