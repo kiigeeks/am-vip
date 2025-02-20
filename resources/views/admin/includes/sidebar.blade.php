@@ -17,7 +17,7 @@
             <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu" data-accordion="false">
                 <li class="nav-item">
                     <a href="{{ route('dashboard') }}"
-                        class="nav-link {{ Request::is('/') || Request::is('dashboard') ? 'active' : '' }}">
+                        class="nav-link {{ Request::is('/') || Request::is('dashboard') ? 'active bg-white text-dark bg-white text-dark' : '' }}">
                         <i class="nav-icon bi bi-speedometer"></i>
                         <p>
                             Dashboard
@@ -26,7 +26,7 @@
                 </li>
                 @if(Auth::user()->role != 'employee')
                     <li class="nav-item">
-                        <a href="{{ route('users.index') }}" class="nav-link {{ Request::is('users') ? 'active' : '' }}">
+                        <a href="{{ route('users.index') }}" class="nav-link {{ Request::is('users') ? 'active bg-white text-dark' : '' }}">
                             <i class="nav-icon bi bi-people"></i>
                             <p>Users</p>
                         </a>
@@ -44,14 +44,14 @@
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
                             <a href="{{ route('products.index') }}"
-                                class="nav-link {{ Request::is('products') ? 'active' : '' }}">
+                                class="nav-link {{ Request::is('products') ? 'active bg-white text-dark' : '' }}">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>All Products</p>
                             </a>
                         </li>
                         <li class="nav-item">
                             <a href="{{ route('product_categories.index') }}"
-                                class="nav-link {{ Request::is('product_categories') ? 'active' : '' }}">
+                                class="nav-link {{ Request::is('product_categories') ? 'active bg-white text-dark' : '' }}">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Categories</p>
                             </a>
@@ -61,7 +61,7 @@
                 @if(Auth::user()->role != 'employee')
                     <li class="nav-item">
                         <a href="{{ route('offices.index') }}"
-                            class="nav-link {{ Request::is('offices') ? 'active' : '' }}">
+                            class="nav-link {{ Request::is('offices') ? 'active bg-white text-dark' : '' }}">
                             <i class="nav-icon bi bi-building"></i>
                             <p>Offices</p>
                         </a>
