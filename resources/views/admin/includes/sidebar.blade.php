@@ -15,8 +15,9 @@
         <nav class="mt-2">
             <!--begin::Sidebar Menu-->
             <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu" data-accordion="false">
-                <li class="nav-item menu-open">
-                    <a href="{{ route('dashboard') }}" class="nav-link">
+                <li class="nav-item">
+                    <a href="{{ route('dashboard') }}"
+                        class="nav-link {{ Request::is('/') || Request::is('dashboard') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-speedometer"></i>
                         <p>
                             Dashboard
@@ -25,14 +26,15 @@
                 </li>
                 @if(Auth::user()->role != 'employee')
                     <li class="nav-item">
-                        <a href="{{ route('users.index') }}" class="nav-link">
+                        <a href="{{ route('users.index') }}" class="nav-link {{ Request::is('users') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-people"></i>
                             <p>Users</p>
                         </a>
                     </li>
                 @endif
                 <li class="nav-item">
-                    <a href="#" class="nav-link">
+                    <a href="#"
+                        class="nav-link {{ Request::is('products') || Request::is('product_categories') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-box-seam"></i>
                         <p>
                             Products
@@ -41,13 +43,15 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="{{ route('products.index') }}" class="nav-link">
+                            <a href="{{ route('products.index') }}"
+                                class="nav-link {{ Request::is('products') ? 'active' : '' }}">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>All Products</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ route('product_categories.index') }}" class="nav-link">
+                            <a href="{{ route('product_categories.index') }}"
+                                class="nav-link {{ Request::is('product_categories') ? 'active' : '' }}">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Categories</p>
                             </a>
@@ -56,7 +60,8 @@
                 </li>
                 @if(Auth::user()->role != 'employee')
                     <li class="nav-item">
-                        <a href="{{ route('offices.index') }}" class="nav-link">
+                        <a href="{{ route('offices.index') }}"
+                            class="nav-link {{ Request::is('offices') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-building"></i>
                             <p>Offices</p>
                         </a>

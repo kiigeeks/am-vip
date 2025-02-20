@@ -2,7 +2,6 @@
 
 @section('title', 'Products')
 
-
 @push('scripts')
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css">
@@ -26,16 +25,16 @@
         $(function() {
             $("#example1").DataTable({
                 "responsive": true,
-                "lengthChange": true, // Enable length change
-                "searching": true, // Enable search input
+                "lengthChange": false, 
+                "searching": true, 
                 "autoWidth": true,
                 "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
             }).buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)');
 
             $('#example2').DataTable({
                 "paging": true,
-                "lengthChange": true, // Enable length change
-                "searching": true, // Enable search input
+                "lengthChange": true, 
+                "searching": true, 
                 "ordering": true,
                 "info": true,
                 "autoWidth": false,
@@ -45,10 +44,29 @@
     </script>
 @endpush
 
-
-
-
 @section('container')
+<!--begin::App Content Header-->
+<div class="app-content-header">
+        <!--begin::Container-->
+        <div class="container-fluid">
+            <!--begin::Row-->
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="mb-0">{{ $menu }}</h3>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-end">
+                        <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ $menu }}</li>
+                    </ol>
+                </div>
+            </div>
+            <!--end::Row-->
+        </div>
+        <!--end::Container-->
+    </div>
+    <!--end::App Content Header-->
+
     <!-- Content Wrapper. Contains page content -->
     <div class="content-wrapper mt-2">
         <section class="content">
@@ -65,21 +83,25 @@
                                 <table id="example1" class="table table-bordered table-striped">
                                     <thead>
                                         <tr>
-                                            <th>Time</th>
+                                            <th>Code</th>
                                             <th>Name</th>
-                                            <th>Url</th>
+                                            <th>Type</th>
                                             <th>Status</th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @for ($i = 0; $i < 40; $i++)
+                                        @foreach ($products as $product)
                                             <tr>
-                                                <td>Ayam</td>
-                                                <td>Wortel</td>
-                                                <td>Sapi</td>
+                                                <td>{{ $product->code }}</td>
+                                                <td>{{ $product->name }}</td>
+                                                <td class="text-capitalize">{{ $product->type }}</td>
                                                 <td>
-                                                    <span class="badge bg-success rounded-pill">ACTIVE</span>
+                                                    @if($product->is_active == true)
+                                                        <span class="badge bg-success rounded-pill">ACTIVE</span>
+                                                    @else
+                                                        <span class="badge bg-danger rounded-pill">INACTIVE</span>
+                                                    @endif
                                                 </td>
                                                 <td>
                                                     <div class="d-flex ">
@@ -90,18 +112,17 @@
                                                     </div>
                                                 </td>
                                             </tr>
-                                        @endfor
-
+                                        @endforeach
                                     </tbody>
-                                    {{-- <tfoot>
+                                    <tfoot>
                                         <tr>
-                                            <th>Time</th>
+                                            <th>Code</th>
                                             <th>Name</th>
-                                            <th>Url</th>
+                                            <th>Type</th>
                                             <th>Status</th>
                                             <th>Action</th>
                                         </tr>
-                                    </tfoot> --}}
+                                    </tfoot> 
                                 </table>
                             </div>
                             <!-- /.card-body -->

@@ -15,6 +15,7 @@ class PublicController extends Controller
         $users = User::count();
 
         return view('admin.pages.index', [
+            'menu' => 'Dashboard',
             'offices' => $offices,
             'products' => $products,
             'users' => $users

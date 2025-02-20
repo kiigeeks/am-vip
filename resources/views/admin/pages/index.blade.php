@@ -10,12 +10,12 @@
             <!--begin::Row-->
             <div class="row">
                 <div class="col-sm-6">
-                    <h3 class="mb-0">Dashboard</h3>
+                    <h3 class="mb-0">{{ $menu }}</h3>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-end">
-                        <li class="breadcrumb-item"><a href="#">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                        <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ $menu }}</li>
                     </ol>
                 </div>
             </div>
@@ -39,7 +39,7 @@
                                 <p>Users</p>
                             </div>
                             <i class="bi bi-people-fill small-box-icon"></i>
-                            <a href="#"
+                            <a href="{{ route('users.index') }}"
                                 class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">
                                 More info <i class="bi bi-link-45deg"></i>
                             </a>
@@ -74,7 +74,7 @@
                                 <p>Offices</p>
                             </div>
                             <i class="bi bi-building-fill small-box-icon"></i>
-                            <a href="#"
+                            <a href="{{ route('offices.index') }}"
                                 class="small-box-footer link-dark link-underline-opacity-0 link-underline-opacity-50-hover">
                                 More info <i class="bi bi-link-45deg"></i>
                             </a>
