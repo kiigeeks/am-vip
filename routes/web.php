@@ -27,7 +27,6 @@ Route::controller(AuthController::class)->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::get('/', [PublicController::class, 'index'])->name('dashboard'); 
-
     Route::resource('/offices', OfficeController::class); 
     Route::resource('/product_categories', ProductCategoryController::class); 
     Route::resource('/products', ProductController::class); 
