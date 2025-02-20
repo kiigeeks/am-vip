@@ -21,7 +21,7 @@ class ProductController extends Controller
     }
     public function show(Product $product)
     {   
-        $qr = QrCode::format('svg')->size(200)->generate($product->code);
+        $qr = QrCode::format('svg')->size(1500)->generate($product->code);
 
         return view('admin.pages.products.detail', [
             'menu' => 'Detail Product',

@@ -35,7 +35,7 @@
     </script>
 @endpush
 
-@push('style')
+@push('styles')
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.12/index.css"
         integrity="sha256-tXJfXfp6Ewt1ilPzLDtQnJV4hclT9XuaZUKyUvmyr+Q=" crossorigin="anonymous" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.10.1/styles/overlayscrollbars.min.css"
@@ -43,10 +43,58 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
         integrity="sha256-9kPW/n5nn53j4WMRYAxe9c1rCY96Oogo/MKSVdKzPmI=" crossorigin="anonymous" />
     <link rel="stylesheet" href="../../dist/css/adminlte.css" />
+    <style>
+        .qr-container svg {
+            max-width: 80%;
+            height: auto;
+        }
+
+        @media (max-width: 425px) {
+            .main-image {
+                height: 25rem;
+            }
+        }
+
+        @media (max-width: 991px) and (min-width: 426px) {
+            .main-image {
+                height: 40rem;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .main-image {
+                width: auto;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+    </style>
 @endpush
 
 
 @section('container')
+    <div class="modal fade " id="qrModal" tabindex="-1" aria-labelledby="qrModalLabel" aria-hidden="true">
+        <div class="modal-dialog ">
+            <div class="modal-content ">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="qrModalLabel">Product QR Code</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center">
+                        <div class="qr-container">
+                            {!! $qr !!}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
 
     <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
         <div class="app-wrapper">
@@ -55,7 +103,10 @@
                 <div class="app-content-header">
                     <div class="d-flex align-items-center justify-content-between">
                         <h3 class="mb-0">Specification</h3>
-                        <a href="" class="btn btn-success" style="width: auto;"><i class="bi-qr-code fs-4"></i></a>
+                        <a href="#" class="btn btn-success" style="width: auto;" data-bs-toggle="modal"
+                            data-bs-target="#qrModal">
+                            <i class="bi-qr-code fs-4"></i>
+                        </a>
                     </div>
                 </div>
                 <div class="app-content  ">
@@ -69,13 +120,11 @@
                             @csrf
                             <div class="card-body pt-4">
                                 <div class="row mb-2">
-                                    <div class="col-md-3">
+                                    <div class="col-12 col-lg-4 d-flex justify-content-center align-items-center">
                                         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkaFSazWmYrieiiZHXPmQ10eKOazMD_a0qsA&s"
-                                            alt="Product Image" class="col-auto rounded-5"
-                                            style="width: auto; height: 100%; object-fit: cover;">
-                                            {!! $qr !!}
+                                            alt="Product Image" class="rounded-5 img-fluid main-image ">
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-12 col-lg-4 ">
                                         <div class="form-group">
                                             <label for="name">Name</label>
                                             <input type="text" class="form-control @error('name') is-invalid @enderror"
@@ -223,7 +272,7 @@
 
 
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-12 col-lg-4 ">
                                         <div class="form-group">
                                             <label for="merk">Merk</label>
                                             <input type="text" class="form-control @error('merk') is-invalid @enderror"
@@ -410,11 +459,15 @@
                             <span class="text-secondary fw-bold">Sold</span> declared by Edi
                         </h3>
                         <div class="timeline-body">
-                            <img
-                                src="https://cdn1-production-images-kly.akamaized.net/1ejT_GA_6ebCPOj2XiTFWNWodFk=/500x500/smart/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/3476261/original/025563500_1623141853-4_1cak.jpg" />
+                            <div class="d-flex justify-content-center overflow-auto" style="max-width: 100%;">
+                                <img src="https://cdn1-production-images-kly.akamaized.net/1ejT_GA_6ebCPOj2XiTFWNWodFk=/500x500/smart/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/3476261/original/025563500_1623141853-4_1cak.jpg"
+                                    style="max-width: 100%; height: auto; display: block;">
+                            </div>
                         </div>
                     </div>
                 </div>
+
+
                 <div>
                     <i class="timeline-icon bi bi-exclamation-triangle text-bg-danger"></i>
                     <div class="timeline-item">
@@ -422,9 +475,12 @@
                         <h3 class="timeline-header"><span class="text-danger fw-bold">Damaged</span>
                             declared by Santi
                         </h3>
+
                         <div class="timeline-body">
-                            <img src="https://cdn-brilio-net.akamaized.net/webp/news/2021/09/07/213016/1200xauto-11-status-facebook-lucu-jual-barang-rusak-ini-bikin-tepuk-jidat-210907a.jpg"
-                                alt="">
+                            <div class="d-flex justify-content-center overflow-auto" style="max-width: 100%;">
+                                <img src="https://cdn-brilio-net.akamaized.net/webp/news/2021/09/07/213016/1200xauto-11-status-facebook-lucu-jual-barang-rusak-ini-bikin-tepuk-jidat-210907a.jpg"
+                                    style="max-width: 100%; height: auto; display: block;">
+                            </div>
                         </div>
                         <div class="timeline-footer">
                             <a href="#" class="btn btn-sm text-bg-warning"> See comments </a>
