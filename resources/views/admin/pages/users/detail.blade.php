@@ -126,7 +126,9 @@
                             </div>
                             <!-- /.card-body -->
                             <div class="card-footer">
-                                <button type="submit" class="btn btn-primary">Update</button>
+                                @if (Auth::user()->role == "superadmin" || Auth::user()->role == "manager")
+                                    <button type="submit" class="btn btn-primary">Update</button>
+                                @endif
                                 <a href={{ route("users.index") }} class="btn btn-danger">Back</a>
                             </div>
                         </form>
