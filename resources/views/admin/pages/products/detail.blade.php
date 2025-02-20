@@ -51,8 +51,6 @@
     <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
         <div class="app-wrapper">
             <main class="app-main gy-4">
-
-
                 {{-- Spec --}}
                 <div class="app-content-header">
                     <div class="d-flex align-items-center justify-content-between">
@@ -75,6 +73,7 @@
                                         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkaFSazWmYrieiiZHXPmQ10eKOazMD_a0qsA&s"
                                             alt="Product Image" class="col-auto rounded-5"
                                             style="width: auto; height: 100%; object-fit: cover;">
+                                            {!! $qr !!}
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group">

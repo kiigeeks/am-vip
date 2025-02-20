@@ -1,2 +1,2 @@
 composer install
-composer require realrashid/sweet-alert
+composer require simplesoftwareio/simple-qrcode

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use Illuminate\Http\Request;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class ProductController extends Controller
 {
@@ -11,13 +12,21 @@ class ProductController extends Controller
     {
         $products = Product::all();
         return view(
-            'admin.pages.products.index',[
+            'admin.pages.products.index',
+            [
                 'menu' => 'Products',
                 'products' => $products
-            ]);
+            ]
+        );
     }
-     public function show($Request)
-    {
-        return view('admin.pages.products.detail');
+    public function show(Product $product)
+    {   
+        $qr = QrCode::format('svg')->size(200)->generate($product->code);
+
+        return view('admin.pages.products.detail', [
+            'menu' => 'Detail Product',
+            'product' => $product,
+            'qr' => $qr
+        ]);
     }
 }
