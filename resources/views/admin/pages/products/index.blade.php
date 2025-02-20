@@ -83,9 +83,13 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="card">
+                            <!-- card header -->
                             <div class="card-header">
                                 <h3 class="card-title">List Datas</h3>
-                                <a href="" class="btn btn-success float-end" style="w-auto">Add New</a>
+                                <div class="d-flex gap-2 float-end">
+                                    <button class="btn btn-warning" id="printQr"><i class="bi bi-printer-fill me-2"></i>Print QR</button>
+                                    <a href="" class="btn btn-success"><i class="bi bi-plus-lg me-2"></i>Add New</a>
+                                </div>
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body ">
@@ -139,7 +143,6 @@
                                     </tfoot>
                                 </table>
                             </div>
-                            <button class="btn btn-warning mt-3" id="printQr">Print QR</button>
                             <!-- /.card-body -->
                         </div>
                         <!-- /.card -->

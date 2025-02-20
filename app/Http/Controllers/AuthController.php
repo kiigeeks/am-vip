@@ -17,7 +17,9 @@ class AuthController extends Controller
             'password' => ['required', 'min:5', 'max:255']
         ]);
 
-        if (Auth::attempt($credentials)) {
+        $remember = $request->has('remember');
+
+        if (Auth::attempt($credentials, $remember)) {
             if (!Auth::user()->is_active) {
                 Auth::logout();
 

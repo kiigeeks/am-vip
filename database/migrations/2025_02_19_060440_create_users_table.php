@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('password');
             $table->enum('role', ['superadmin', 'admin', 'manager', 'employee'])->default('employee');
             $table->boolean('is_active')->default(true);
+            $table->rememberToken()->nullable();
             $table->timestamps();
         });
     }

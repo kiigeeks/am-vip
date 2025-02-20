@@ -70,7 +70,7 @@
                         <div class="card">
                             <div class="card-header ">
                                 <h3 class="card-title">List Datas</h3>
-                                <a href="{{ route('product_categories.create') }}" class="btn btn-success float-end" style="w-auto">Add New</a>
+                                <a href="{{ route('product_categories.create') }}" class="btn btn-success float-end" style="w-auto"><i class="bi bi-plus-lg me-2"></i>Add New</a>
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body ">

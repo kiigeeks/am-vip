@@ -5,7 +5,7 @@
 @section('container')
     <div class="login-box">
         <div class="login-logo">
-            <a href=""><b>Admin</b>LTE</a>
+            <a href="">Asset Management</a>
         </div>
         <!-- /.login-logo -->
         <div class="card">
@@ -40,7 +40,7 @@
                     <div class="row">
                         <div class="col-8">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="remember" id="flexCheckDefault" />
+                            <input class="form-check-input" type="checkbox" name="remember" id="flexCheckDefault">{{ old('remember') ? 'checked' : '' }}
                                 <label class="form-check-label" for="flexCheckDefault"> Remember Me </label>
                             </div>
                         </div>
