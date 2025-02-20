@@ -20,26 +20,19 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
 
     <script>
-        $(function() {
+        $(function () {
             $("#example1").DataTable({
                 "responsive": true,
-                "lengthChange": false, 
-                "searching": true, 
+                "lengthChange": false,
+                "searching": true,
                 "autoWidth": true,
                 "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
             }).buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)');
-
-            $('#example2').DataTable({
-                "paging": true,
-                "lengthChange": true, 
-                "searching": true, 
-                "ordering": true,
-                "info": true,
-                "autoWidth": false,
-                "responsive": true,
-            });
         });
     </script>
 @endpush
@@ -66,7 +59,7 @@
         <!--end::Container-->
     </div>
     <!--end::App Content Header-->
-    
+
     <!-- Content Wrapper. Contains page content -->
     <div class="content-wrapper mt-2">
         <section class="content">
@@ -76,7 +69,7 @@
                         <div class="card">
                             <div class="card-header ">
                                 <h3 class="card-title">List Datas</h3>
-                                <a href="" class="btn btn-success float-end" style="w-auto">Add New</a>
+                                <a href="{{ route('offices.create') }}" class="btn btn-success float-end" style="w-auto">Add New</a>
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body">

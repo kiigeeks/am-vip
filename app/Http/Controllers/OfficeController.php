@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Office;
+use DB;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class OfficeController extends Controller
 {
@@ -13,5 +15,46 @@ class OfficeController extends Controller
             'menu' => 'Offices',
             'offices' => $offices
         ]);
+    }
+
+    public function create()
+    {
+        return view('admin.pages.offices.create', [
+            'menu' => 'Create Office'
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'name' => 'required',
+            'slug' => 'required|unique:offices,slug',
+            'address' => 'required'
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
+
+        try {
+            $result = DB::table('offices')->insert([
+                'name' => $request->name,
+                'slug' => $request->slug,
+                'address' => $request->address,
+                'is_active' => $request->is_active,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            if ($result) {
+                return redirect()->route('offices.index')->with('success', 'Office created successfully');
+            } else {
+                throw new \Exception('Failed to insert data');
+            }
+        } catch (\Exception $e) {;
+            return redirect()->back()->withInput()->with('error', 'Failed to create office');
+        }
     }
 }

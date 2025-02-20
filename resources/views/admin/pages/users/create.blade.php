@@ -71,7 +71,7 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-md-6">
+                                        <div class="col-md-4">
                                             <div class="form-group">
                                                 <label for="password">New Password</label>
                                                 <input type="password"
@@ -85,7 +85,7 @@
                                                 @enderror
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-md-4">
                                             <div class="form-group">
                                                 <label for="role">Role</label>
                                                 <select class="form-control @error('role') is-invalid @enderror" id="role" name="role" required>
@@ -96,6 +96,21 @@
                                                     <option value="employee" {{ old('role') == 'employee' ? 'selected' : '' }}>Employee</option>
                                                 </select>
                                                 @error('role')
+                                                    <div class="invalid-feedback">
+                                                        {{ $message }}
+                                                    </div>
+                                                @enderror
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label for="is_active">Status</label>
+                                                <select class="form-control @error('is_active') is-invalid @enderror" id="is_active" name="is_active" required>
+                                                    <option value="">Choose a status</option>
+                                                    <option value="1" {{ old('is_active') == '1' ? 'selected' : '' }}>Active</option>
+                                                    <option value="0" {{ old('is_active') == '0' ? 'selected' : '' }}>Inactive</option>
+                                                </select>
+                                                @error('is_active')
                                                     <div class="invalid-feedback">
                                                         {{ $message }}
                                                     </div>
