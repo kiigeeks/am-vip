@@ -28,5 +28,6 @@
 
     @stack('scripts')
     @include('admin.includes.scripts')
+    @stack('addon-script')
 </body>
 </html>

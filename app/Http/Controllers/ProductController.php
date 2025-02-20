@@ -19,8 +19,9 @@ class ProductController extends Controller
             ]
         );
     }
+
     public function show(Product $product)
-    {   
+    {
         $qr = QrCode::format('svg')->size(200)->generate($product->code);
 
         return view('admin.pages.products.detail', [
@@ -28,5 +29,13 @@ class ProductController extends Controller
             'product' => $product,
             'qr' => $qr
         ]);
+    }
+
+    public function printQr(Request $request)
+    {
+        $productIds = explode(",", $request->query('products'));
+        $products = Product::whereIn('id', $productIds)->get();
+
+        return view('admin.pages.products.print_qr', compact('products'));
     }
 }
