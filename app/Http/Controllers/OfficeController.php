@@ -57,4 +57,45 @@ class OfficeController extends Controller
             return redirect()->back()->withInput()->with('error', 'Failed to create office');
         }
     }
+
+    public function show(Office $office)
+    {
+        return view('admin.pages.offices.detail', [
+            'menu' => 'Detail Office',
+            'office' => $office
+        ]);
+    }
+
+    public function update(Request $request, Office $office)
+    {
+        $validator = Validator::make($request->all(), [
+            'name' => 'required',
+            'slug' => 'required|unique:offices,slug,' . $office->id,
+            'address' => 'required',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
+
+        try {
+            $result = DB::table('offices')->where('id', $office->id)->update([
+                'name' => $request->name,
+                'slug' => $request->slug,
+                'address' => $request->address,
+                'is_active' => $request->is_active,
+                'updated_at' => now(),
+            ]);
+
+            if($result) {
+                return redirect()->route('offices.index')->with('success', 'Office updated successfully');
+            } else {
+                throw new \Exception('Failed to update data');
+            }
+        } catch (\Exception $e) {
+            return redirect()->back()->withInput()->with('error', 'Failed to update office');
+        }
+    }
 }

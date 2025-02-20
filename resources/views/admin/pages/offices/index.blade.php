@@ -98,7 +98,7 @@
                                                 </td>
                                                 <td>
                                                     <div class="d-flex ">
-                                                        <a href="" class="btn btn-primary mx-1" id="detail">
+                                                        <a href="{{ route('offices.show', $office) }}" class="btn btn-primary mx-1" id="detail">
                                                             Detail</a>
                                                         <a href="" class="btn btn-danger mx-1"
                                                             data-confirm-delete="true">Delete</a>
