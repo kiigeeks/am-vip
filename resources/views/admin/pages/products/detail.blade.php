@@ -1,0 +1,458 @@
+@extends('admin.layouts.main')
+
+@section('title', 'Products')
+
+
+@push('scripts')
+    <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.10.1/browser/overlayscrollbars.browser.es6.min.js"
+        integrity="sha256-dghWARbRe2eLlIJ56wNB+b760ywulqK3DzZYEpsg2fQ=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
+        integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous">
+    </script>
+    <script src="../../../dist/js/adminlte.js"></script>
+    <script>
+        const SELECTOR_SIDEBAR_WRAPPER = '.sidebar-wrapper';
+        const Default = {
+            scrollbarTheme: 'os-theme-light',
+            scrollbarAutoHide: 'leave',
+            scrollbarClickScroll: true,
+        };
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebarWrapper = document.querySelector(SELECTOR_SIDEBAR_WRAPPER);
+            if (sidebarWrapper && typeof OverlayScrollbarsGlobal?.OverlayScrollbars !== 'undefined') {
+                OverlayScrollbarsGlobal.OverlayScrollbars(sidebarWrapper, {
+                    scrollbars: {
+                        theme: Default.scrollbarTheme,
+                        autoHide: Default.scrollbarAutoHide,
+                        clickScroll: Default.scrollbarClickScroll,
+                    },
+                });
+            }
+        });
+    </script>
+@endpush
+
+@push('style')
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.12/index.css"
+        integrity="sha256-tXJfXfp6Ewt1ilPzLDtQnJV4hclT9XuaZUKyUvmyr+Q=" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.10.1/styles/overlayscrollbars.min.css"
+        integrity="sha256-tZHrRjVqNSRyWg2wbppGnT833E/Ys0DHWGwT04GiqQg=" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        integrity="sha256-9kPW/n5nn53j4WMRYAxe9c1rCY96Oogo/MKSVdKzPmI=" crossorigin="anonymous" />
+    <link rel="stylesheet" href="../../dist/css/adminlte.css" />
+@endpush
+
+
+@section('container')
+
+    <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+        <div class="app-wrapper">
+            <main class="app-main gy-4">
+
+
+                {{-- Spec --}}
+                <div class="app-content-header">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <h3 class="mb-0">Specification</h3>
+                        <a href="" class="btn btn-success" style="width: auto;"><i class="bi-qr-code fs-4"></i></a>
+                    </div>
+                </div>
+                <div class="app-content  ">
+
+                    <!-- Details Section -->
+                    <div class="card card-secondary">
+                        <div class="card-header">
+                            <h3 class="card-title">Product's Data</h3>
+                        </div>
+                        <form action="{{ route('users.store') }}" method="POST" enctype="multipart/form-data">
+                            @csrf
+                            <div class="card-body pt-4">
+                                <div class="row mb-2">
+                                    <div class="col-md-3">
+                                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkaFSazWmYrieiiZHXPmQ10eKOazMD_a0qsA&s"
+                                            alt="Product Image" class="col-auto rounded-5"
+                                            style="width: auto; height: 100%; object-fit: cover;">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="name">Name</label>
+                                            <input type="text" class="form-control @error('name') is-invalid @enderror"
+                                                id="name" name="name" placeholder="Name" required
+                                                value="{{ old('name') }}">
+                                            @error('name')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="code">Code</label>
+                                            <input type="text" class="form-control @error('code') is-invalid @enderror"
+                                                id="code" name="code" placeholder="Code" required
+                                                value="{{ old('code') }}">
+                                            @error('code')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="description">Description</label>
+                                            <textarea class="form-control @error('description') is-invalid @enderror" id="description" name="description"
+                                                placeholder="Description" required>{{ old('description') }}</textarea>
+                                            @error('description')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="photo">Photo</label>
+                                            <input type="file" class="form-control @error('photo') is-invalid @enderror"
+                                                id="photo" name="photo" required>
+                                            @error('photo')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="category">Category</label>
+                                            <select class="form-control @error('category') is-invalid @enderror"
+                                                id="category" name="category" required>
+                                                <option value="">Choose a category</option>
+                                                <option value="IT" {{ old('category') == 'IT' ? 'selected' : '' }}>IT
+                                                </option>
+                                                <option value="HR" {{ old('category') == 'HR' ? 'selected' : '' }}>HR
+                                                </option>
+                                                <option value="Finance"
+                                                    {{ old('category') == 'Finance' ? 'selected' : '' }}>Finance</option>
+                                                <option value="Marketing"
+                                                    {{ old('category') == 'Marketing' ? 'selected' : '' }}>Marketing
+                                                </option>
+                                            </select>
+                                            @error('category')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="office">Office</label>
+                                            <select class="form-control @error('office') is-invalid @enderror"
+                                                id="office" name="office" required>
+                                                <option value="">Choose an office</option>
+                                                <option value="New York"
+                                                    {{ old('office') == 'New York' ? 'selected' : '' }}>New York</option>
+                                                <option value="London" {{ old('office') == 'London' ? 'selected' : '' }}>
+                                                    London</option>
+                                                <option value="Tokyo" {{ old('office') == 'Tokyo' ? 'selected' : '' }}>
+                                                    Tokyo</option>
+                                                <option value="Singapore"
+                                                    {{ old('office') == 'Singapore' ? 'selected' : '' }}>Singapore</option>
+                                            </select>
+                                            @error('office')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+
+
+                                        <div class="form-group">
+                                            <label for="type">Type</label>
+                                            <input type="text" class="form-control @error('type') is-invalid @enderror"
+                                                id="type" name="type" placeholder="Type" required
+                                                value="{{ old('type') }}">
+                                            @error('type')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="status">Status</label>
+                                            <select class="form-control @error('status') is-invalid @enderror"
+                                                id="status" name="status" required>
+                                                <option value="">Choose a status</option>
+                                                <option value="available"
+                                                    {{ old('status') == 'available' ? 'selected' : '' }}>
+                                                    Available</option>
+                                                <option value="maintenance"
+                                                    {{ old('status') == 'maintenance' ? 'selected' : '' }}>Maintenance
+                                                </option>
+                                                <option value="borrowed"
+                                                    {{ old('status') == 'borrowed' ? 'selected' : '' }}>Borrowed</option>
+                                                <option value="sold" {{ old('status') == 'sold' ? 'selected' : '' }}>
+                                                    Sold</option>
+                                                <option value="damaged"
+                                                    {{ old('status') == 'damaged' ? 'selected' : '' }}>Damaged</option>
+
+                                            </select>
+                                            @error('status')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="is_active">Is Active</label>
+                                            <select class="form-control @error('is_active') is-invalid @enderror"
+                                                id="is_active" name="is_active" required>
+                                                <option value="">Choose status</option>
+                                                <option value="1" {{ old('is_active') == 1 ? 'selected' : '' }}>Yes
+                                                </option>
+                                                <option value="0" {{ old('is_active') == 0 ? 'selected' : '' }}>No
+                                                </option>
+                                            </select>
+                                            @error('is_active')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="merk">Merk</label>
+                                            <input type="text" class="form-control @error('merk') is-invalid @enderror"
+                                                id="merk" name="merk" placeholder="Merk" required
+                                                value="{{ old('merk') }}">
+                                            @error('merk')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="model">Model</label>
+                                            <input type="text"
+                                                class="form-control @error('model') is-invalid @enderror" id="model"
+                                                name="model" placeholder="Model" required value="{{ old('model') }}">
+                                            @error('model')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="serial_number">Serial Number</label>
+                                            <input type="text"
+                                                class="form-control @error('serial_number') is-invalid @enderror"
+                                                id="serial_number" name="serial_number" placeholder="Serial Number"
+                                                required value="{{ old('serial_number') }}">
+                                            @error('serial_number')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="price">Price</label>
+                                            <input type="number"
+                                                class="form-control @error('price') is-invalid @enderror" id="price"
+                                                name="price" placeholder="Price" required value="{{ old('price') }}">
+                                            @error('price')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="due_date">Due Date</label>
+                                            <input type="date"
+                                                class="form-control @error('due_date') is-invalid @enderror"
+                                                id="due_date" name="due_date" required value="{{ old('due_date') }}">
+                                            @error('due_date')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="purchase_date">Purchase Date</label>
+                                            <input type="date"
+                                                class="form-control @error('purchase_date') is-invalid @enderror"
+                                                id="purchase_date" name="purchase_date" required
+                                                value="{{ old('purchase_date') }}">
+                                            @error('purchase_date')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="warranty_date">Warranty Date</label>
+                                            <input type="date"
+                                                class="form-control @error('warranty_date') is-invalid @enderror"
+                                                id="warranty_date" name="warranty_date" required
+                                                value="{{ old('warranty_date') }}">
+                                            @error('warranty_date')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="supplier_note">Supplier Note</label>
+                                            <textarea class="form-control @error('supplier_note') is-invalid @enderror" id="supplier_note" name="supplier_note"
+                                                placeholder="Supplier Note" required>{{ old('supplier_note') }}</textarea>
+                                            @error('supplier_note')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- /.card-body -->
+                                <div class="card-footer mt-4">
+                                    <button type="submit" class="btn btn-success">Submit</button>
+                                    <a href={{ route('users.index') }} class="btn btn-danger">Back</a>
+                                </div>
+                        </form>
+                    </div>
+                </div>
+
+        </div>
+        {{-- Gallery --}}
+        <div class="app-content-header">
+            <h3 class="mb-0">Gallery</h3>
+        </div>
+        <div class="app-content">
+            <div class="d-flex flex-row overflow-auto gap-3 p-2 border rounded"
+                style="white-space: nowrap; max-width: 100%;">
+                @for ($i = 0; $i < 10; $i++)
+                    <img src="https://sony.scene7.com/is/image/sonyglobalsolutions/01_ZV-1F?$goldenAreaImage$&fmt=png-alpha"
+                        class="rounded border" style="height: 200px; object-fit: cover;">
+                    <img src="https://www.sony.co.id/image/9179835e50d48589408a5d9c54c5a990?fmt=pjpeg&wid=330&bgcolor=FFFFFF&bgc=FFFFFF"
+                        class="rounded border" style="height: 200px; object-fit: cover;">
+                    <img src="https://images-cdn.ubuy.co.id/66076ea1e4af1c53cb5a69a7-nbd-digital-camera-4k-48mp-compact.jpg"
+                        class="rounded border" style="height: 200px; object-fit: cover;">
+                @endfor
+            </div>
+        </div>
+        {{-- Timeline --}}
+        <div class="app-content-header">
+            <h3 class="mb-0">Timeline</h3>
+        </div>
+        <div class="app-content">
+            <div class="timeline">
+                <div class="time-label"><span class="text-bg-success">20 Feb 2025</span></div>
+                <div>
+                    <i class="timeline-icon bi bi-check-circle text-bg-success"></i>
+
+                    <div class="timeline-item">
+                        <span class="time"> <i class="bi bi-clock-fill"></i> 12:05 </span>
+                        <h3 class="timeline-header">
+                            <span class="text-success fw-bold">Available</span> declared by Agung
+                        </h3>
+                        <div class="timeline-body">
+                            Hewan apa yang paling susah menyampaikan pendapat? Se-mute.
+                        </div>
+                        {{-- <div class="timeline-footer">
+                                                    <a class="btn btn-primary btn-sm">Read more</a>
+                                                    <a class="btn btn-danger btn-sm">Delete</a>
+                                                </div> --}}
+                    </div>
+                </div>
+                <div>
+                    <i class="timeline-icon bi bi-wrench text-bg-warning"></i>
+                    <div class="timeline-item">
+                        <span class="time"> <i class="bi bi-clock-fill"></i> 5 mins ago </span>
+                        <h3 class="timeline-header no-border">
+                            <span class="text-warning fw-bold">Maintenance</span> declared by Udin
+                        </h3>
+                    </div>
+                </div>
+                <div>
+                    <i class="timeline-icon bi bi-box-seam text-bg-primary"></i>
+                    <div class="timeline-item">
+                        <span class="time"> <i class="bi bi-clock-fill"></i> 27 mins ago </span>
+                        <h3 class="timeline-header">
+                            <span class="text-primary fw-bold">Borrowed</span> declared by Andi
+                        </h3>
+                        <div class="timeline-body">
+                            Kalau hidup kamu diselimuti masalah, itu tandanya kamu manusia. Kalau
+                            kamu diselimuti wijen, berarti selama ini kamu onde-onde.
+                        </div>
+                        {{-- <div class="timeline-footer">
+                                                    <a class="btn btn-warning btn-sm">View comment</a>
+                                                </div> --}}
+                    </div>
+                </div>
+
+                <div class="time-label"><span class="text-bg-success">16 Feb 2025</span></div>
+                <div>
+                    <i class="timeline-icon bi bi-cart-check text-bg-secondary"></i>
+                    <div class="timeline-item">
+                        <span class="time"> <i class="bi bi-clock-fill"></i> 2 days ago </span>
+                        <h3 class="timeline-header">
+                            <span class="text-secondary fw-bold">Sold</span> declared by Edi
+                        </h3>
+                        <div class="timeline-body">
+                            <img
+                                src="https://cdn1-production-images-kly.akamaized.net/1ejT_GA_6ebCPOj2XiTFWNWodFk=/500x500/smart/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/3476261/original/025563500_1623141853-4_1cak.jpg" />
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <i class="timeline-icon bi bi-exclamation-triangle text-bg-danger"></i>
+                    <div class="timeline-item">
+                        <span class="time"> <i class="bi bi-clock-fill"></i> 5 days ago </span>
+                        <h3 class="timeline-header"><span class="text-danger fw-bold">Damaged</span>
+                            declared by Santi
+                        </h3>
+                        <div class="timeline-body">
+                            <img src="https://cdn-brilio-net.akamaized.net/webp/news/2021/09/07/213016/1200xauto-11-status-facebook-lucu-jual-barang-rusak-ini-bikin-tepuk-jidat-210907a.jpg"
+                                alt="">
+                        </div>
+                        <div class="timeline-footer">
+                            <a href="#" class="btn btn-sm text-bg-warning"> See comments </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        </main>
+        <!--end::App Main-->
+        <!--begin::Footer-->
+        <footer class="app-footer">
+            <!--begin::To the end-->
+            <div class="float-end d-none d-sm-inline">Anything you want</div>
+            <!--end::To the end-->
+            <!--begin::Copyright-->
+            <strong>
+                Copyright &copy; 2014-2024&nbsp;
+                <a href="https://adminlte.io" class="text-decoration-none">AdminLTE.io</a>.
+            </strong>
+            All rights reserved.
+            <!--end::Copyright-->
+        </footer>
+        <!--end::Footer-->
+        </div>
+
+    @endsection

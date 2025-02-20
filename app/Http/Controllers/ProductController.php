@@ -16,4 +16,8 @@ class ProductController extends Controller
                 'products' => $products
             ]);
     }
+     public function show($Request)
+    {
+        return view('admin.pages.products.detail');
+    }
 }

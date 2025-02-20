@@ -74,7 +74,7 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="card">
-                            <div class="card-header ">
+                            <div class="card-header">
                                 <h3 class="card-title">List Datas</h3>
                                 <a href="" class="btn btn-success float-end" style="w-auto">Add New</a>
                             </div>
@@ -105,7 +105,7 @@
                                                 </td>
                                                 <td>
                                                     <div class="d-flex ">
-                                                        <a href="" class="btn btn-primary mx-1" id="detail">
+                                                        <a href="{{ route('products.show',1) }}" class="btn btn-primary mx-1" id="detail">
                                                             Detail</a>
                                                         <a href="" class="btn btn-danger mx-1"
                                                             data-confirm-delete="true">Delete</a>
