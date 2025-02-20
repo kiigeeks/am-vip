@@ -31,9 +31,11 @@
                 "lengthChange": false,
                 "scrollX": true,
                 "searching": true,
-                "autoWidth": false,
+                "autoWidth": false ,
                 "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
             });
+
+            table.buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)')
 
             $("#select_all").on("change", function () {
                 let isChecked = this.checked;
@@ -49,7 +51,6 @@
                 }
             });
         });
-
     </script>
 @endpush
 
