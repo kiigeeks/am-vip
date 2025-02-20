@@ -25,12 +25,13 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
 
     <script>
-        $(function () {
+         $(function() {
             $("#example1").DataTable({
-                "responsive": true,
+                "responsive": false,
                 "lengthChange": false,
+                "scrollX": true,
                 "searching": true,
-                "autoWidth": true,
+                "autoWidth": false ,
                 "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
             }).buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)');
         });
@@ -72,7 +73,7 @@
                                 <a href="" class="btn btn-success float-end" style="w-auto">Add New</a>
                             </div>
                             <!-- /.card-header -->
-                            <div class="card-body">
+                            <div class="card-body ">
                                 <table id="example1" class="table table-bordered table-striped">
                                     <thead>
                                         <tr>

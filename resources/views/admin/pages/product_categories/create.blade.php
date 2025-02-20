@@ -76,7 +76,7 @@
                                                 <label for="description">Description</label>
                                                 <input type="text"
                                                     class="form-control @error('description') is-invalid @enderror"
-                                                    id="description" name="description" placeholder="description" required
+                                                    id="description" name="description" placeholder="description"
                                                     value="{{ old('description') }}">
                                                 @error('description')
                                                     <div class="invalid-feedback">

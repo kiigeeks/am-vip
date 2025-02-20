@@ -9,9 +9,10 @@ use Illuminate\Support\Facades\Validator;
 
 class ProductCategoryController extends Controller
 {
-    public function index(){
+    public function index()
+    {
         $categories = ProductCategory::all();
-        return view ('admin.pages.product_categories.index', [
+        return view('admin.pages.product_categories.index', [
             'menu' => 'Product Categories',
             'categories' => $categories
         ]);
@@ -29,7 +30,7 @@ class ProductCategoryController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'required',
             'slug' => 'required|unique:product_categories,slug',
-            'description' => 'required'
+            'description' => 'nullable' 
         ]);
 
         if ($validator->fails()) {
@@ -53,8 +54,49 @@ class ProductCategoryController extends Controller
             } else {
                 throw new \Exception('Failed to insert data');
             }
-        } catch (\Exception $e) {;
+        } catch (\Exception $e) {
+            ;
             return redirect()->back()->withInput()->with('error', 'Failed to create product category');
+        }
+    }
+    public function show(ProductCategory $product_category)
+    {
+        return view('admin.pages.product_categories.detail', [
+            'menu' => 'Detail Product Category',
+            'product_category' => $product_category
+        ]);
+    }
+
+    public function update(Request $request, ProductCategory $productCategory)
+    {
+        $validator = Validator::make($request->all(), [
+            'name' => 'required',
+            'slug' => 'required|unique:product_categories,slug,'. $productCategory->id,
+            'description' => 'nullable',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
+        try {   
+            $result = DB::table('product_categories')->where('id', $productCategory->id)->update([
+                'name' => $request->name,
+                'slug' => $request->slug,
+                'description' => $request->description,
+                'is_active' => $request->is_active,
+                'updated_at' => now(),
+            ]);
+
+            if ($result) {
+                return redirect()->route('product_categories.index')->with('success', 'Product category updated successfully');
+            } else {
+                throw new \Exception('Failed to update data');
+            }
+        } catch (\Exception $e) {
+            ;
+            return redirect()->back()->withInput()->with('error', 'Failed to update product category');
         }
     }
 }
