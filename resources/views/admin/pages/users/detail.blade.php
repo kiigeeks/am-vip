@@ -226,22 +226,26 @@
                     <div class="card card-secondary">
                         <div class="card-header position-relative d-flex align-items-center">
                             <h3 class="card-title mb-0 w-100 ">Detail User's Office</h3>
-                            <button class="btn btn-primary" style="position: absolute; right: 10px;" data-toggle="modal"
-                                data-target="#addOfficeModal">
-                                Add Office
-                            </button>
+                            @if (Auth::user()->role == "superadmin")
+                                <button class="btn btn-primary" style="position: absolute; right: 10px;" data-toggle="modal"
+                                    data-target="#addOfficeModal">
+                                    Add Office
+                                </button>
+                            @endif
                         </div>
                         <div class="card-body">
                             @foreach ($user->user_office as $user_office)
                                 <div class="d-flex align-items-center justify-content-between">
                                     <p class="mb-0">{{ $user_office->office->name }}</p>
-                                    <form action="{{ route('user_office.destroy', $user_office->id) }}" method="POST" class="delete-office-form">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="button" class="btn btn-danger btn-sm delete-office-btn">
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    </form>
+                                    @if (Auth::user()->role == "superadmin")
+                                        <form action="{{ route('user_office.destroy', $user_office->id) }}" method="POST" class="delete-office-form">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="button" class="btn btn-danger btn-sm delete-office-btn">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    @endif
                                 </div>
                             @endforeach
                         </div>
