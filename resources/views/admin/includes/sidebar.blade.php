@@ -24,9 +24,10 @@
                         </p>
                     </a>
                 </li>
-                @if(Auth::user()->role != 'employee')
+                @if (Auth::user()->role != 'employee')
                     <li class="nav-item">
-                        <a href="{{ route('users.index') }}" class="nav-link {{ Request::is('users') ? 'active bg-white text-dark' : '' }}">
+                        <a href="{{ route('users.index') }}"
+                            class="nav-link {{ Request::is('users') ? 'active bg-white text-dark' : '' }}">
                             <i class="nav-icon bi bi-people"></i>
                             <p>Users</p>
                         </a>
@@ -58,7 +59,42 @@
                         </li>
                     </ul>
                 </li>
-                @if(Auth::user()->role != 'employee')
+                <li
+                    class="nav-item {{ Request::is('transaction*') ? 'menu-open' : '' }}">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon bi bi-box-seam"></i>
+                        <p>
+                            Transactions
+                            <i class="nav-arrow bi bi-chevron-right"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="{{ route('transaction.index') }}"
+                                class="nav-link {{ Request::is('transaction*') ? 'active bg-white text-dark' : '' }}">
+                                <i class="nav-icon bi bi-circle "></i>
+                                <p>Manage Products</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('products.index') }}"
+                                class="nav-link {{ Request::is('products') ? 'active bg-white text-dark' : '' }}">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Transaction History</p>
+                            </a>
+                        </li>
+                        @if (Auth::user()->role != 'user')
+                            <li class="nav-item">
+                                <a href="{{ route('product_categories.index') }}"
+                                    class="nav-link {{ Request::is('product_categories') ? 'active bg-white text-dark' : '' }}">
+                                    <i class="nav-icon bi bi-circle"></i>
+                                    <p>Transaction Approval</p>
+                                </a>
+                            </li>
+                        @endif
+                    </ul>
+                </li>
+                @if (Auth::user()->role != 'employee')
                     <li class="nav-item">
                         <a href="{{ route('offices.index') }}"
                             class="nav-link {{ Request::is('offices') ? 'active bg-white text-dark' : '' }}">

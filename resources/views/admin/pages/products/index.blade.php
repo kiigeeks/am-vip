@@ -25,28 +25,29 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
 
     <script>
-        $(document).ready(function () {
+        $(document).ready(function() {
             let table = $("#example1").DataTable({
                 "responsive": false,
                 "lengthChange": false,
                 "scrollX": true,
                 "searching": true,
-                "autoWidth": false ,
+                "autoWidth": false,
                 "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
             });
 
             table.buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)')
 
-            $("#select_all").on("change", function () {
+            $("#select_all").on("change", function() {
                 let isChecked = this.checked;
 
                 table.rows().nodes().to$().find(".product-checkbox").prop("checked", isChecked);
             });
 
-            $("#example1 tbody").on("change", ".product-checkbox", function () {
+            $("#example1 tbody").on("change", ".product-checkbox", function() {
                 if (!this.checked) {
                     $("#select_all").prop("checked", false);
-                } else if ($("#example1 tbody .product-checkbox:checked").length === table.rows().nodes().length) {
+                } else if ($("#example1 tbody .product-checkbox:checked").length === table.rows().nodes()
+                    .length) {
                     $("#select_all").prop("checked", true);
                 }
             });
@@ -88,8 +89,9 @@
                             <div class="card-header">
                                 <h3 class="card-title">List Datas</h3>
                                 <div class="d-flex gap-2 float-end">
-                                <button class="btn btn-secondary"><i class="bi bi-cart me-2"></i>Order</button>
-                                    <button class="btn btn-warning" id="printQr"><i class="bi bi-printer-fill me-2"></i>Print QR</button>
+                                    <button class="btn btn-secondary"><i class="bi bi-cart me-2"></i>Order</button>
+                                    <button class="btn btn-warning" id="printQr"><i
+                                            class="bi bi-printer-fill me-2"></i>Print QR</button>
                                     <a href="" class="btn btn-success"><i class="bi bi-plus-lg me-2"></i>Add New</a>
                                 </div>
                             </div>
@@ -109,23 +111,39 @@
                                     <tbody>
                                         @foreach ($products as $product)
                                             <tr>
-                                                <td><input type="checkbox" class="product-checkbox" value="{{ $product->id }}">
+                                                <td><input type="checkbox" class="product-checkbox"
+                                                        value="{{ $product->id }}">
                                                 </td>
                                                 <td>{{ $product->code }}</td>
                                                 <td>{{ $product->name }}</td>
                                                 <td class="text-capitalize">{{ $product->type }}</td>
                                                 <td>
-                                                    @if($product->is_active == true)
-                                                        <span class="badge bg-success rounded-pill">ACTIVE</span>
+                                                    @if ($product->is_active == true)
+                                                        <span class="badge d-inline-block text-center bg-success rounded-pill py-2" style="min-width: 90px">ACTIVE</span>
                                                     @else
-                                                        <span class="badge bg-danger rounded-pill">INACTIVE</span>
+                                                        <span class="badge d-inline-block text-center bg-danger rounded-pill py-2" style="min-width: 90px">INACTIVE</span>
                                                     @endif
-                                                    <span class="badge bg-info rounded-pill text-capitalize">{{ $product->status }}</span>
+                                                    @if ($product->status == 'available')
+                                                        <span
+                                                            class="badge d-inline-block text-center bg-success rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
+                                                    @elseif ($product->status == 'maintenence')
+                                                        <span
+                                                            class="badge d-inline-block text-center bg-warning rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
+                                                    @elseif ($product->status == 'borrowed')
+                                                        <span
+                                                            class="badge d-inline-block text-center bg-info rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
+                                                    @elseif($product->status == 'sold')
+                                                        <span
+                                                            class="badge d-inline-block text-center bg-secondary rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
+                                                    @elseif($product->status == 'damaged')
+                                                        <span
+                                                            class="badge d-inline-block text-center bg-danger rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
+                                                    @endif
                                                 </td>
                                                 <td>
                                                     <div class="d-flex ">
-                                                        <a href="{{ route('products.show', 1) }}" class="btn btn-primary mx-1"
-                                                            id="detail">
+                                                        <a href="{{ route('products.show', $product) }}"
+                                                            class="btn btn-primary mx-1" id="detail">
                                                             Detail</a>
                                                         <a href="" class="btn btn-danger mx-1"
                                                             data-confirm-delete="true">Delete</a>
@@ -162,13 +180,13 @@
 
 @push('addon-script')
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            document.getElementById("select_all").addEventListener("change", function () {
+        document.addEventListener("DOMContentLoaded", function() {
+            document.getElementById("select_all").addEventListener("change", function() {
                 let checkboxes = document.querySelectorAll(".product-checkbox");
                 checkboxes.forEach(checkbox => checkbox.checked = this.checked);
             });
 
-            document.getElementById("printQr").addEventListener("click", function () {
+            document.getElementById("printQr").addEventListener("click", function() {
                 let selectedProducts = [];
                 document.querySelectorAll(".product-checkbox:checked").forEach(checkbox => {
                     selectedProducts.push(checkbox.value);

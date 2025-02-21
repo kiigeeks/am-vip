@@ -7,6 +7,13 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 @endpush
 
+@push('styles')
+    <style>
+    .form-control{
+        appearance: auto;
+    }
+    </style>
+@endpush
 @section('container')
     <!--begin::App Content Header-->
     <div class="app-content-header">

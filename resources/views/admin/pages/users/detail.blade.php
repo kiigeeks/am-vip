@@ -5,6 +5,16 @@
 @push('scripts')
     <!-- jQuery (Required for DataTables) -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+@endpush
+
+
+@push('styles')
+    <style>
+    .form-control{
+        appearance: auto;
+    }
+    </style>
 @endpush
 
 @section('container')
@@ -93,7 +103,7 @@
                                             <label for="role">Role</label>
                                             <select class="form-control @error('role') is-invalid @enderror" id="role"
                                                 name="role" required @if (Auth::user()->role == "admin") disabled @endif>
-                                                <option value="">Choose a role</option>
+                                                <option disabled>Choose a role</option>
                                                 <option value="superadmin" {{ old('role', $user->role) == 'superadmin' ? 'selected' : '' }}>SuperAdmin</option>
                                                 <option value="admin" {{ old('role', $user->role) == 'admin' ? 'selected' : '' }}>Admin
                                                 </option>
@@ -114,7 +124,7 @@
                                             <label for="is_active">Status</label>
                                             <select class="form-control @error('is_active') is-invalid @enderror"
                                                 id="is_active" name="is_active" required @if (Auth::user()->role == "admin") disabled @endif>
-                                                <option value="">Choose a status</option>
+                                                <option disabled>Choose a status</option>
                                                 <option value="1" {{ old('is_active', $user->is_active) == '1' ? 'selected' : '' }}>Active
                                                 </option>
                                                 <option value="0" {{ old('is_active', $user->is_active) == '0' ? 'selected' : '' }}>Inactive

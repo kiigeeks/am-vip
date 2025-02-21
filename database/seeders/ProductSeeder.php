@@ -39,7 +39,7 @@ class ProductSeeder extends Seeder
                 'description' => 'Software produktivitas dengan fitur cloud.',
                 'photo' => 'products/ms_office_365.jpg',
                 'type' => 'software',
-                'status' => 'available',
+                'status' => 'sold',
                 'is_active' => true,
                 'category_id' => $categories[array_rand($categories)],
                 'office_id' => $offices[array_rand($offices)],
