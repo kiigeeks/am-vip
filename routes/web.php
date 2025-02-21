@@ -41,3 +41,5 @@ Route::middleware('auth')->group(function () {
     Route::get('transaction_history', [TransactionController::class, 'history'])->name('transaction.history');
 });
 
+Route::get('/products/public-detail/{code}', [ProductController::class, 'publicDetail'])->name('product.public.detail');
+

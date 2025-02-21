@@ -84,10 +84,103 @@
                                 More info <i class="bi bi-link-45deg"></i>
                             </a>
                         </div>
-                    <!--end::Small Box Widget 3-->
+                        <!--end::Small Box Widget 3-->
                     </div>
                 @endif
                 <!--end::Col-->
+            </div>
+            <!--end::Row-->
+            <!--begin::Row-->
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="card-title">Products Report</h5>
+                            <div class="card-tools">
+                                <button type="button" class="btn btn-tool" data-lte-toggle="card-collapse">
+                                    <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
+                                    <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- /.card-header -->
+                        <div class="card-body">
+                            <!--begin::Row-->
+                            <div class="row">
+                                <!-- /.col -->
+                                <div class="col-md-4">
+                                    <div class="progress-group">
+                                        Available
+                                        <span class="float-end"><b>{{ $available }}</b>/{{ $products }}</span>
+                                        <div class="progress progress-sm">
+                                            <div class="progress-bar text-bg-success"
+                                                style="width: {{ $available / $products * 100 }}%"></div>
+                                        </div>
+                                    </div>
+                                    <!-- /.progress-group -->
+                                    <div class="progress-group">
+                                        Borrowed
+                                        <span class="float-end"><b>{{ $borrowed }}</b>/{{ $products }}</span>
+                                        <div class="progress progress-sm">
+                                            <div class="progress-bar text-bg-info"
+                                                style="width: {{ $borrowed / $products * 100 }}%"></div>
+                                        </div>
+                                    </div>
+                                    <!-- /.progress-group -->
+                                    <div class="progress-group">
+                                        Maintenence
+                                        <span class="float-end"><b>{{ $maintenance }}</b>/{{ $products }}</span>
+                                        <div class="progress progress-sm">
+                                            <div class="progress-bar text-bg-warning"
+                                                style="width: {{ $maintenance / $products * 100 }}%"></div>
+                                        </div>
+                                    </div>
+                                    <!-- /.progress-group -->
+                                    <div class="progress-group">
+                                        <span class="progress-text">Sold</span>
+                                        <span class="float-end"><b>{{ $sold }}</b>/{{ $products }}</span>
+                                        <div class="progress progress-sm">
+                                            <div class="progress-bar text-bg-secondary"
+                                                style="width: {{ $sold / $products * 100 }}%"></div>
+                                        </div>
+                                    </div>
+                                    <!-- /.progress-group -->
+                                    <div class="progress-group">
+                                        Damaged
+                                        <span class="float-end"><b>{{ $damaged }}</b>/{{ $products }}</span>
+                                        <div class="progress progress-sm">
+                                            <div class="progress-bar text-bg-danger"
+                                                style="width: {{ $damaged / $products * 100 }}%"></div>
+                                        </div>
+                                    </div>
+                                    <!-- /.progress-group -->
+                                </div>
+                                <!-- /.col -->
+                                <div class="col-md-8">
+                                    <div class="card-body p-0">
+                                        <p class="px-2">Recently Added Products</p>
+                                        <div class="px-2">
+                                            @foreach ($newest_products as $product)
+                                            <div class="d-flex border-top py-2 px-1">
+                                                <div class="col-12">
+                                                    <a href="{{ route('products.show', $product) }}" class="fw-bold">
+                                                        {{ $product->name }}
+                                                    </a>
+                                                    <div class="text-truncate">{{ $product->description }}</div>
+                                                </div>
+                                            </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--end::Row-->
+                        </div>
+                        <!-- ./card-body -->
+                    </div>
+                    <!-- /.card -->
+                </div>
+                <!-- /.col -->
             </div>
             <!--end::Row-->
         </div>

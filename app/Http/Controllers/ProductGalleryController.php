@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ProductGallery;
 use DB;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ProductGalleryController extends Controller
 {
@@ -31,6 +33,20 @@ class ProductGalleryController extends Controller
             return redirect()->back()->with('success', 'Product gallery has been added');
         } else {
             return redirect()->back()->with('error', 'Failed to add product gallery');
+        }
+    }
+
+    public function destroy(ProductGallery $productGallery) {
+        if ($productGallery->photo) {
+            Storage::delete($productGallery->photo);
+        }
+
+        $result = ProductGallery::destroy($productGallery->id);
+
+        if ($result) {
+            return back()->with('success', 'Product gallery has been deleted');
+        } else {
+            return back()->with('error', 'Failed to delete product gallery');
         }
     }
 }

@@ -2,7 +2,7 @@
     <!--begin::Sidebar Brand-->
     <div class="sidebar-brand">
         <!--begin::Brand Link-->
-        <a href="./index.html" class="brand-link">
+        <a href="{{ route('dashboard') }}" class="brand-link">
             <!--begin::Brand Text-->
             <span class="brand-text fw-light">Asset Management</span>
             <!--end::Brand Text-->

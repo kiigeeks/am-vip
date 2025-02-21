@@ -16,12 +16,18 @@
         integrity="sha256-9kPW/n5nn53j4WMRYAxe9c1rCY96Oogo/MKSVdKzPmI=" crossorigin="anonymous" />
     <style>
 
-    .form-control{
-        appearance: auto;
-    }
+        .form-control{
+            appearance: auto;
+        }
+
         .qr-container svg {
             max-width: 80%;
             height: auto;
+        }
+
+        .gallery-photo:hover {
+            transform: scale(0.95);
+            transition: transform 0.3s ease-in-out;
         }
 
         @media (max-width: 425px) {
@@ -88,7 +94,6 @@
             </div>
         </div>
     </div>
-
 
     <div class="container-fluid">
             <div class="layout-fixed sidebar-expand-lg bg-body-tertiary">
@@ -403,9 +408,9 @@
                 </div>
             </div>
             {{-- Gallery --}}
-            <div class="app-content-header">
-                <h3 class="mb-0">Gallery</h3>
-                <a href="#" class="btn btn-success float-end" data-bs-toggle="modal"
+            <div class="app-content-header d-flex justify-content-between">
+                <h3 class="mb-0" style="width: fit-content;">Gallery</h3>
+                <a href="#" class="btn btn-success" data-bs-toggle="modal"
                     data-bs-target="#addPhotoModal">
                     <i class="bi bi-plus-lg me-2"></i>Add New
                 </a>
@@ -454,13 +459,48 @@
                 </div>
             </div>
             <div class="app-content">
-                <div class="d-flex flex-row overflow-auto gap-3 p-2 border rounded"
-                    style="white-space: nowrap; max-width: 100%;">
+                <div class="d-flex flex-row overflow-auto gap-3 p-2 border rounded" style="white-space: nowrap; max-width: 100%;">
                     @foreach ($product->product_galleries as $galleries)
-                        <img src="{{ asset('storage/' . $galleries->photo) }}" class="rounded-border"
-                            style="height: 200px; object-fit: cover;" alt="{{ $galleries->name }}">
+                        <div class="d-flex flex-column align-items-center position-relative">
+                        <img src="{{ asset('storage/' . $galleries->photo) }}" class="gallery-photo rounded-border"
+                            style="height: 200px; object-fit: cover; transition: transform 0.3s ease-in-out; cursor: pointer;"
+                            alt="{{ $galleries->name }}" data-photo="{{ asset('storage/' . $galleries->photo) }}" 
+                            data-bs-toggle="modal" data-bs-target="#viewPhotoModal">
+
+                            <!-- Tombol Hapus -->
+                            <form action="{{ route('product_galleries.destroy', $galleries->id) }}" method="POST" class="delete-form mt-2">
+                                @csrf
+                                @method('DELETE')
+                                <button type="button" class="btn btn-danger btn-sm delete-button">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </div>
                     @endforeach
                 </div>
+            </div>
+            <!-- Modal -->
+            <div class="modal fade" id="viewPhotoModal" tabindex="-1" aria-labelledby="viewPhotoModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <!-- Header -->
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="viewPhotoModalLabel">Product Gallery</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+
+                        <!-- Body -->
+                        <div class="modal-body text-center">
+                            <img id="modalPhoto" src="" class="img-fluid rounded" style="max-width: 80%; height: auto;" alt="Photo Preview">
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             </div>
             {{-- Timeline --}}
             <div class="app-content-header">
@@ -553,20 +593,39 @@
             </div>
     </div>
     <!--end::App Main-->
-    <!--begin::Footer-->
-    <footer class="app-footer">
-        <!--begin::To the end-->
-        <div class="float-end d-none d-sm-inline">Anything you want</div>
-        <!--end::To the end-->
-        <!--begin::Copyright-->
-        <strong>
-            Copyright &copy; 2014-2024&nbsp;
-            <a href="https://adminlte.io" class="text-decoration-none">AdminLTE.io</a>.
-        </strong>
-        All rights reserved.
-        <!--end::Copyright-->
-    </footer>
-    <!--end::Footer-->
     </div>
 
 @endsection
+
+@push('addon-script')
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".gallery-photo").forEach(photo => {
+            photo.addEventListener("click", function () {
+                let imageUrl = this.getAttribute("data-photo");
+                document.getElementById("modalPhoto").setAttribute("src", imageUrl);
+            });
+        });
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".delete-button").forEach(button => {
+            button.addEventListener("click", function () {
+                Swal.fire({
+                    title: "Apakah Anda yakin?",
+                    text: "Foto ini akan dihapus secara permanen!",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#d33",
+                    cancelButtonColor: "#3085d6",
+                    confirmButtonText: "Ya, hapus!"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        this.closest(".delete-form").submit();
+                    }
+                });
+            });
+        });
+    });
+</script>
+@endpush
