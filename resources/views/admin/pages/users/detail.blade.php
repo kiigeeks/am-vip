@@ -47,7 +47,7 @@
                                             <label for="fullname">Fullname</label>
                                             <input type="text" class="form-control @error('fullname') is-invalid @enderror"
                                                 id="fullname" name="fullname" placeholder="Fullname" required
-                                                value="{{ old('fullname', $user->fullname) }}">
+                                                value="{{ old('fullname', $user->fullname) }}" @if (Auth::user()->role == "admin") readonly @endif>
                                             @error('name')
                                                 <div class="invalid-feedback">
                                                     {{ $message }}
@@ -60,7 +60,7 @@
                                             <label for="email">Email</label>
                                             <input type="email" class="form-control @error('email') is-invalid @enderror"
                                                 id="email" name="email" placeholder="Email" required
-                                                value="{{ old('email', $user->email) }}">
+                                                value="{{ old('email', $user->email) }}" @if (Auth::user()->role == "admin") readonly @endif>
                                             @error('email')
                                                 <div class="invalid-feedback">
                                                     {{ $message }}
@@ -75,7 +75,7 @@
                                             <label for="password">New Password</label>
                                             <input type="password"
                                                 class="form-control @error('password') is-invalid @enderror" id="password"
-                                                name="password" placeholder="Password" value="{{ old('password') }}">
+                                                name="password" placeholder="Password" value="{{ old('password') }}" @if (Auth::user()->role == "admin") readonly @endif>
                                             @error('password')
                                                 <div class="invalid-feedback">
                                                     {{ $message }}
@@ -87,7 +87,7 @@
                                         <div class="form-group">
                                             <label for="role">Role</label>
                                             <select class="form-control @error('role') is-invalid @enderror" id="role"
-                                                name="role" required>
+                                                name="role" required @if (Auth::user()->role == "admin") disabled @endif>
                                                 <option value="">Choose a role</option>
                                                 <option value="superadmin" {{ old('role', $user->role) == 'superadmin' ? 'selected' : '' }}>SuperAdmin</option>
                                                 <option value="admin" {{ old('role', $user->role) == 'admin' ? 'selected' : '' }}>Admin
@@ -108,7 +108,7 @@
                                         <div class="form-group">
                                             <label for="is_active">Status</label>
                                             <select class="form-control @error('is_active') is-invalid @enderror"
-                                                id="is_active" name="is_active" required>
+                                                id="is_active" name="is_active" required @if (Auth::user()->role == "admin") disabled @endif>
                                                 <option value="">Choose a status</option>
                                                 <option value="1" {{ old('is_active', $user->is_active) == '1' ? 'selected' : '' }}>Active
                                                 </option>

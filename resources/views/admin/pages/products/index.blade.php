@@ -88,6 +88,7 @@
                             <div class="card-header">
                                 <h3 class="card-title">List Datas</h3>
                                 <div class="d-flex gap-2 float-end">
+                                <button class="btn btn-secondary"><i class="bi bi-cart me-2"></i>Order</button>
                                     <button class="btn btn-warning" id="printQr"><i class="bi bi-printer-fill me-2"></i>Print QR</button>
                                     <a href="" class="btn btn-success"><i class="bi bi-plus-lg me-2"></i>Add New</a>
                                 </div>
@@ -119,6 +120,7 @@
                                                     @else
                                                         <span class="badge bg-danger rounded-pill">INACTIVE</span>
                                                     @endif
+                                                    <span class="badge bg-info rounded-pill text-capitalize">{{ $product->status }}</span>
                                                 </td>
                                                 <td>
                                                     <div class="d-flex ">
