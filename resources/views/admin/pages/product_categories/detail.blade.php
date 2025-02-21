@@ -2,6 +2,11 @@
 
 @section('title', 'Product Categories')
 
+@push('scripts')
+    <!-- jQuery (Required for DataTables) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+@endpush
+
 @section('container')
     <!--begin::App Content Header-->
     <div class="app-content-header">

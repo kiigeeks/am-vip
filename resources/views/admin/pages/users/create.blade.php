@@ -2,6 +2,11 @@
 
 @section('title', 'Users')
 
+@push('scripts')
+    <!-- jQuery (Required for DataTables) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+@endpush
+
 @section('container')
     <!--begin::App Content Header-->
     <div class="app-content-header">
@@ -143,13 +148,3 @@
     <!-- /.content -->
     </div>
 @endsection
-
-
-@push('addon-script')
-    <script src="/secretgate/plugins/bs-custom-file-input/bs-custom-file-input.min.js"></script>
-    <script>
-        $(function () {
-            bsCustomFileInput.init();
-        });
-    </script>
-@endpush

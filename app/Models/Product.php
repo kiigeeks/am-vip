@@ -13,6 +13,10 @@ class Product extends Model
         return $this->belongsTo(ProductCategory::class);
     }
 
+    public function product_galleries(){
+        return $this->hasMany(ProductGallery::class);
+    }
+
     public function office(){
         return $this->belongsTo(Office::class);
     }

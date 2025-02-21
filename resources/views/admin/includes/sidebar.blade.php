@@ -44,7 +44,7 @@
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
                             <a href="{{ route('products.index') }}"
-                                class="nav-link {{ Request::is('products') ? 'active bg-white text-dark' : '' }}">
+                                class="nav-link {{ Request::is('products') || Request::is('products/*') ? 'active bg-white text-dark' : '' }}">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>All Products</p>
                             </a>

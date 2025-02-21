@@ -3,35 +3,8 @@
 @section('title', 'Products')
 
 @push('scripts')
-    <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.10.1/browser/overlayscrollbars.browser.es6.min.js"
-        integrity="sha256-dghWARbRe2eLlIJ56wNB+b760ywulqK3DzZYEpsg2fQ=" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous">
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
-        integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous">
-    </script>
-    <script src="../../../dist/js/adminlte.js"></script>
-    <script>
-        const SELECTOR_SIDEBAR_WRAPPER = '.sidebar-wrapper';
-        const Default = {
-            scrollbarTheme: 'os-theme-light',
-            scrollbarAutoHide: 'leave',
-            scrollbarClickScroll: true,
-        };
-        document.addEventListener('DOMContentLoaded', function() {
-            const sidebarWrapper = document.querySelector(SELECTOR_SIDEBAR_WRAPPER);
-            if (sidebarWrapper && typeof OverlayScrollbarsGlobal?.OverlayScrollbars !== 'undefined') {
-                OverlayScrollbarsGlobal.OverlayScrollbars(sidebarWrapper, {
-                    scrollbars: {
-                        theme: Default.scrollbarTheme,
-                        autoHide: Default.scrollbarAutoHide,
-                        clickScroll: Default.scrollbarClickScroll,
-                    },
-                });
-            }
-        });
-    </script>
+    <!-- jQuery (Required for DataTables) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 @endpush
 
 @push('styles')
@@ -41,7 +14,6 @@
         integrity="sha256-tZHrRjVqNSRyWg2wbppGnT833E/Ys0DHWGwT04GiqQg=" crossorigin="anonymous" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
         integrity="sha256-9kPW/n5nn53j4WMRYAxe9c1rCY96Oogo/MKSVdKzPmI=" crossorigin="anonymous" />
-    <link rel="stylesheet" href="../../dist/css/adminlte.css" />
     <style>
         .qr-container svg {
             max-width: 80%;
@@ -72,6 +44,29 @@
 
 
 @section('container')
+<!--begin::App Content Header-->
+<div class="app-content-header">
+        <!--begin::Container-->
+        <div class="container-fluid">
+            <!--begin::Row-->
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="mb-0">{{ $menu }}</h3>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-end">
+                        <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('products.index') }}">Products</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ $menu }}</li>
+                    </ol>
+                </div>
+            </div>
+            <!--end::Row-->
+        </div>
+        <!--end::Container-->
+    </div>
+    <!--end::App Content Header-->
+
     <div class="modal fade " id="qrModal" tabindex="-1" aria-labelledby="qrModalLabel" aria-hidden="true">
         <div class="modal-dialog ">
             <div class="modal-content ">
@@ -89,11 +84,6 @@
             </div>
         </div>
     </div>
-
-
-
-
-
 
     <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
         <div class="app-wrapper">
@@ -382,21 +372,59 @@
                 </div>
 
         </div>
-        {{-- Gallery --}}
+        <!-- Button to trigger modal -->
         <div class="app-content-header">
             <h3 class="mb-0">Gallery</h3>
+            <a href="#" class="btn btn-success float-end" data-bs-toggle="modal" data-bs-target="#addPhotoModal">
+                <i class="bi bi-plus-lg me-2"></i>Add New
+            </a>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="addPhotoModal" tabindex="-1" aria-labelledby="addPhotoModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <!--begin::Header-->
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addPhotoModalLabel">Add New Photo</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <!--end::Header-->
+
+                    <!--begin::Form-->
+                    <form action="{{ route('product_galleries.store') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        <!--begin::Body-->
+                        <input type="text" name="product_id" value="{{ $product->id }}" hidden>
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="name" name="name" required />
+                            </div>
+                            <div class="input-group mb-3">
+                                <input type="file" class="form-control" id="inputGroupFile02" name="photo" accept="image/*" required />
+                                <label class="input-group-text" for="inputGroupFile02">Upload</label>
+                            </div>
+                        </div>
+                        <!--end::Body-->
+
+                        <!--begin::Footer-->
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                        </div>
+                        <!--end::Footer-->
+                    </form>
+                    <!--end::Form-->
+                </div>
+            </div>
         </div>
         <div class="app-content">
             <div class="d-flex flex-row overflow-auto gap-3 p-2 border rounded"
                 style="white-space: nowrap; max-width: 100%;">
-                @for ($i = 0; $i < 10; $i++)
-                    <img src="https://sony.scene7.com/is/image/sonyglobalsolutions/01_ZV-1F?$goldenAreaImage$&fmt=png-alpha"
-                        class="rounded border" style="height: 200px; object-fit: cover;">
-                    <img src="https://www.sony.co.id/image/9179835e50d48589408a5d9c54c5a990?fmt=pjpeg&wid=330&bgcolor=FFFFFF&bgc=FFFFFF"
-                        class="rounded border" style="height: 200px; object-fit: cover;">
-                    <img src="https://images-cdn.ubuy.co.id/66076ea1e4af1c53cb5a69a7-nbd-digital-camera-4k-48mp-compact.jpg"
-                        class="rounded border" style="height: 200px; object-fit: cover;">
-                @endfor
+                @foreach($product->product_galleries as $galleries)
+                    <img src="{{ asset('storage/' . $galleries->photo) }}" class="rounded-border" style="height: 200px; object-fit: cover;" alt="{{ $galleries->name }}">
+                @endforeach
             </div>
         </div>
         {{-- Timeline --}}
