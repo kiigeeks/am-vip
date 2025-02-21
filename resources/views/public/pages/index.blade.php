@@ -1,4 +1,4 @@
-@extends('admin.layouts.main')
+@extends('public.layouts.main')
 
 @section('title', 'Products')
 
@@ -15,13 +15,13 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
         integrity="sha256-9kPW/n5nn53j4WMRYAxe9c1rCY96Oogo/MKSVdKzPmI=" crossorigin="anonymous" />
     <style>
+        .form-control{
+            appearance: auto;
+        }
 
-    .form-control{
-        appearance: auto;
-    }
-        .qr-container svg {
-            max-width: 80%;
-            height: auto;
+        .gallery-photo:hover {
+            transform: scale(0.95);
+            transition: transform 0.3s ease-in-out;
         }
 
         @media (max-width: 425px) {
@@ -47,24 +47,6 @@
 @endpush
 
 @section('container')
-    <div class="modal fade " id="qrModal" tabindex="-1" aria-labelledby="qrModalLabel" aria-hidden="true">
-        <div class="modal-dialog ">
-            <div class="modal-content ">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="qrModalLabel">Product QR Code</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="text-center">
-                        <div class="qr-container">
-                            {!! $qr !!}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <div class="container-fluid">
             <div class="layout-fixed sidebar-expand-lg bg-body-tertiary">
                 <div class="app-wrapper">
@@ -73,10 +55,6 @@
                         <div class="app-content-header">
                             <div class="d-flex align-items-center justify-content-between">
                                 <h3 class="mb-0">Specification</h3>
-                                <a href="#" class="btn btn-success" style="width: auto;" data-bs-toggle="modal"
-                                    data-bs-target="#qrModal">
-                                    <i class="bi-qr-code fs-4"></i>
-                                </a>
                             </div>
                         </div>
                         <div class="app-content  ">
@@ -376,11 +354,35 @@
                 <div class="d-flex flex-row overflow-auto gap-3 p-2 border rounded"
                     style="white-space: nowrap; max-width: 100%;">
                     @foreach ($product->product_galleries as $galleries)
-                        <img src="{{ asset('storage/' . $galleries->photo) }}" class="rounded-border"
-                            style="height: 200px; object-fit: cover;" alt="{{ $galleries->name }}">
+                        <img src="{{ asset('storage/' . $galleries->photo) }}" class="gallery-photo rounded-border"
+                            style="height: 200px; object-fit: cover; transition: transform 0.3s ease-in-out; cursor: pointer;"
+                            alt="{{ $galleries->name }}" data-photo="{{ asset('storage/' . $galleries->photo) }}" 
+                            data-bs-toggle="modal" data-bs-target="#viewPhotoModal">
                     @endforeach
                 </div>
             </div>
+            <!-- Modal -->
+            <div class="modal fade" id="viewPhotoModal" tabindex="-1" aria-labelledby="viewPhotoModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <!-- Header -->
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="viewPhotoModalLabel">Product Gallery</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+
+                        <!-- Body -->
+                        <div class="modal-body text-center">
+                            <img id="modalPhoto" src="" class="img-fluid rounded" style="max-width: 80%; height: auto;" alt="Photo Preview">
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             {{-- Timeline --}}
             <div class="app-content-header">
                 <h3 class="mb-0">Timeline</h3>
@@ -474,3 +476,16 @@
     <!--end::App Main-->
     </div>
 @endsection
+
+@push('addon-script')
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".gallery-photo").forEach(photo => {
+            photo.addEventListener("click", function () {
+                let imageUrl = this.getAttribute("data-photo");
+                document.getElementById("modalPhoto").setAttribute("src", imageUrl);
+            });
+        });
+    });
+</script>
+@endpush
