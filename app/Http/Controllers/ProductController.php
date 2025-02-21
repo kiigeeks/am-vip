@@ -22,7 +22,7 @@ class ProductController extends Controller
 
     public function show(Product $product)
     {   
-        $qr = QrCode::format('svg')->size(1500)->generate($product->code);
+        $qr = QrCode::format('svg')->size(1500)->generate(env('APP_URL') . '/products/public-detail/' . $product->code);
 
         return view('admin.pages.products.detail', [
             'menu' => 'Detail Product',
@@ -33,9 +33,15 @@ class ProductController extends Controller
 
     public function printQr(Request $request)
     {
-        $productIds = explode(",", $request->query('products'));
-        $products = Product::whereIn('id', $productIds)->get();
+        $productCodes = explode(",", $request->query('products'));
+        $products = Product::whereIn('code', $productCodes)->get();
 
         return view('admin.pages.products.print_qr', compact('products'));
+    }
+
+    public function publicDetail($code)
+    {   
+        $product = Product::where('code', $code)->first();
+        return view('public.pages.index', compact('product'));
     }
 }

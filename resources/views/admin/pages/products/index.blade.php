@@ -112,7 +112,7 @@
                                         @foreach ($products as $product)
                                             <tr>
                                                 <td><input type="checkbox" class="product-checkbox"
-                                                        value="{{ $product->id }}">
+                                                        value="{{ $product->code }}">
                                                 </td>
                                                 <td>{{ $product->code }}</td>
                                                 <td>{{ $product->name }}</td>
@@ -145,8 +145,6 @@
                                                         <a href="{{ route('products.show', $product) }}"
                                                             class="btn btn-primary mx-1" id="detail">
                                                             Detail</a>
-                                                        <a href="" class="btn btn-danger mx-1"
-                                                            data-confirm-delete="true">Delete</a>
                                                     </div>
                                                 </td>
                                             </tr>

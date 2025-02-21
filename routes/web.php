@@ -38,3 +38,5 @@ Route::middleware('auth')->group(function () {
     Route::resource('/transaction', TransactionController::class);
 });
 
+Route::get('/products/public-detail/{code}', [ProductController::class, 'publicDetail'])->name('product.public.detail');
+

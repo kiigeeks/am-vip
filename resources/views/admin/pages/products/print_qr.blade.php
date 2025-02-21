@@ -41,7 +41,7 @@
         @foreach ($products as $product)
             <div class="qr-item">
                 <p class="product-info">{{ $product->name }} ({{ $product->code }})</p>
-                {!! QrCode::format('svg')->size(200)->generate($product->code) !!}
+                {!! QrCode::format('svg')->size(200)->generate(env('APP_URL') . '/products/public-detail/' . $product->code) !!}
             </div>
         @endforeach
     </div>
