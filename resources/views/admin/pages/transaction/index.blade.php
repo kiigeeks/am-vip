@@ -26,6 +26,9 @@
 
     <script>
         $(document).ready(function() {
+            let selectedProducts = [];
+
+            // DataTable initialization
             let table = $("#example1").DataTable({
                 "responsive": false,
                 "lengthChange": false,
@@ -34,27 +37,132 @@
                 "autoWidth": false,
             });
 
-            table.buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)')
+            table.buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)');
 
+            // Select all products
             $("#select_all").on("change", function() {
                 let isChecked = this.checked;
-
                 table.rows().nodes().to$().find(".product-checkbox").prop("checked", isChecked);
+                updateSelectedProducts();
             });
 
+            // Track individual checkbox changes
             $("#example1 tbody").on("change", ".product-checkbox", function() {
-                if (!this.checked) {
-                    $("#select_all").prop("checked", false);
-                } else if ($("#example1 tbody .product-checkbox:checked").length === table.rows().nodes()
-                    .length) {
-                    $("#select_all").prop("checked", true);
+                updateSelectedProducts();
+            });
+
+            // Update the selected products list
+            function updateSelectedProducts() {
+                selectedProducts = [];
+
+                $(".product-checkbox:checked").each(function() {
+                    let productId = $(this).val();
+                    let productName = $(this).closest("tr").find("td:eq(2)")
+                .text(); 
+                    let productType = $(this).closest("tr").find("td:eq(3)")
+                .text(); 
+
+                    selectedProducts.push({
+                        id: productId,
+                        name: productName,
+                        type: productType
+                    });
+                });
+
+                displayCartList();
+            }
+
+            function displayCartList() {
+                $("#cartList").empty(); 
+
+                selectedProducts.forEach(product => {
+                    $("#cartList").append(`
+                <li class="list-group-item">
+                    ${product.name} (${product.type})
+                </li>
+            `);
+                });
+
+                if (selectedProducts.length > 0) {
+                    $("#submitCartBtn").show();
+                    $("#statusModal").modal("show");
+                } else {
+                    $("#submitCartBtn").hide();
                 }
+            }
+
+            $("#addToCartBtn").on("click", function() {
+                let selectedStatus = $("#statusSelect").val();
+                selectedProducts.forEach(product => {
+                    product.status =
+                    selectedStatus; 
+                });
+
+                console.log("Products added to cart with status:", selectedStatus);
+                $("#statusModal").modal("hide");
+            });
+
+            $("#submitCartBtn").on("click", function() {
+                $.ajax({
+                    url: "/submit-cart", 
+                    type: "POST",
+                    data: {
+                        products: selectedProducts
+                    },
+                    success: function(response) {
+                        alert("Cart submitted successfully!");
+                        selectedProducts = []; 
+                        $("#cartList").empty();
+                        $("#submitCartBtn").hide();
+                    },
+                    error: function(error) {
+                        alert("Error submitting the cart.");
+                    }
+                });
             });
         });
     </script>
 @endpush
 
 @section('container')
+
+    <!-- Modal for status change -->
+    <div class="modal fade" id="statusModal" tabindex="-1" aria-labelledby="statusModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="statusModalLabel">Change Product Status</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="statusSelect">Select Status</label>
+                        <select class="form-control" id="statusSelect">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="pending">Pending</option>
+                        </select>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="addToCartBtn">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ul id="cartList" class="list-group mt-3">
+        <!-- Cart items will be added here -->
+    </ul>
+
+    <!-- Cart Submit Button -->
+    <div class="mt-3">
+        <button type="button" class="btn btn-success" id="submitCartBtn" style="display: none;">Submit Cart</button>
+    </div>
+
+
     <!--begin::App Content Header-->
     <div class="app-content-header">
         <!--begin::Container-->
@@ -96,8 +204,7 @@
                                             <th><input type="checkbox" id="select_all"></th>
                                             <th>Code</th>
                                             <th>Name</th>
-                                            <th>Type</th>
-                                                <th>Action</th>
+                                            <th>Status</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -108,15 +215,7 @@
                                                 </td>
                                                 <td>{{ $product->code }}</td>
                                                 <td>{{ $product->name }}</td>
-                                                <td class="text-capitalize">{{ $product->type }}</td>
-
-                                                <td>
-                                                    <div class="d-flex ">
-                                                        <a href="{{ route('products.show', 1) }}"
-                                                            class="btn btn-info text-light  mx-1" id="reserve">
-                                                            Reserve</a>
-                                                    </div>
-                                                </td>
+                                                <td class="text-capitalize">{{ $product->status }}</td>
                                             </tr>
                                         @endforeach
                                     </tbody>
@@ -125,8 +224,7 @@
                                             <th></th>
                                             <th>Code</th>
                                             <th>Name</th>
-                                            <th>Type</th>
-                                            <th>Action</th>
+                                            <th>Status</th>
                                         </tr>
                                     </tfoot>
                                 </table>

@@ -9,7 +9,13 @@ class Office extends Model
 {
     use HasFactory;
 
-    public function products(){
+    public function products()
+    {
         return $this->hasMany(Product::class);
+    }
+
+    public function user_office()
+    {
+        return $this->hasMany(UserOffice::class);
     }
 }

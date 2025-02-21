@@ -8,6 +8,7 @@ use App\Http\Controllers\ProductGalleryController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\UserOfficeController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -36,5 +37,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/print-qr', [ProductController::class, 'printQr'])->name('print.qr');
     Route::resource('/users', UserController::class); 
     Route::resource('/transaction', TransactionController::class);
+    Route::resource('/user_office', UserOfficeController::class);
+    Route::get('transaction_history', [TransactionController::class, 'history'])->name('transaction.history');
 });
 

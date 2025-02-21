@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Office;
 use App\Models\User;
 use DB;
 use Illuminate\Http\Request;
@@ -63,9 +64,11 @@ class UserController extends Controller
 
     public function show(User $user)
     {
+        $offices = Office::all();
         return view('admin.pages.users.detail', [
             'menu' => 'Detail User',
-            'user' => $user
+            'user' => $user,
+            'offices' => $offices
         ]);
     }
 
@@ -103,4 +106,5 @@ class UserController extends Controller
             return redirect()->back()->withInput()->with('error', 'Failed to update user');
         }
     }
+
 }

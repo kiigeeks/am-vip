@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class TransactionController extends Controller
 {
@@ -13,28 +14,36 @@ class TransactionController extends Controller
      */
     public function index()
     {
-        $products = Product::where('status','available')->where('is_active', true)->get();
+        $products = Product::where('status', 'available')->where('is_active', true)->get();
         return view('admin.pages.transaction.index', [
             'menu' => 'Transaction',
             'products' => $products
         ]);
-
     }
-
     /**
      * Show the form for creating a new resource.
      */
+    public function history()
+    {
+        // $transaction = Transaction::where('user_id', Auth::user()->id)->get();
+        $transaction = Product::all();
+        return view('admin.pages.transaction_history.index', [
+            'menu' => 'Transaction History',
+            'products' => $transaction
+        ]);
+    }
     public function create()
     {
         //
     }
+
 
     /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
-        //
+
     }
 
     /**
@@ -42,7 +51,7 @@ class TransactionController extends Controller
      */
     public function show(Transaction $transaction)
     {
-        //
+
     }
 
     /**

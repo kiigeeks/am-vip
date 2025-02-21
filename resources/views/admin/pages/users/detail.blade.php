@@ -5,19 +5,72 @@
 @push('scripts')
     <!-- jQuery (Required for DataTables) -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    
+    <script>
+        // $(document).ready(function() {
+        // $('#saveOfficeBtn').on('click', function() {
+        // var selectedOffice = $('#officeSelect option:selected').text();
+        // var officeId = $('#officeSelect').val();
+
+        // if (officeId) {
+        //     $('#user_office').append(`<p class="office-item">${selectedOffice}</p>`);
+        //     $('#addOfficeModal').modal('hide');
+        // }
+        // });
+        // });
+    </script>
 @endpush
 
 
 @push('styles')
     <style>
-    .form-control{
-        appearance: auto;
-    }
+        .form-control {
+            appearance: auto;
+        }
+
+        .office-item {
+            background: #f8f9fa;
+            padding: 8px;
+            margin: 4px 0;
+            border-radius: 4px;
+        }
     </style>
 @endpush
 
 @section('container')
+    {{-- Modal --}}
+    <div class="modal fade" id="addOfficeModal" tabindex="-1" role="dialog" aria-labelledby="addOfficeModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header d-flex justify-content-between">
+                    <h5 class="modal-title" id="addOfficeModalLabel">Add Office</h5>
+                    <button type="button" class="close btn btn-link p-0 " data-dismiss="modal" aria-label="Close">
+                        <i class="bi bi-x-lg text-secondary "></i>
+                    </button>
+
+                </div>
+                <form action="{{ route('user_office.store') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="modal-body">
+                        <input name="user_id" type="text" value="{{ $user->id }}" hidden>
+                        <label for="officeSelect">Select an Office:</label>
+                        <select class="form-control" id="officeSelect" name="office_id">
+                            <option disabled selected>Choose an office</option>
+                            @foreach ($offices as $office)
+                                <option value="{{ $office->id }}">{{ $office->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="button submit" class="btn btn-primary" id="saveOfficeBtn">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
     <!--begin::App Content Header-->
     <div class="app-content-header">
         <!--begin::Container-->
@@ -42,8 +95,8 @@
     <!--end::App Content Header-->
     <!-- Main content -->
     <section class="content">
-        <div class="container-fluid">
-            <div class="row">
+        <div class="container-fluid ">
+            <div class="row mb-5">
                 <div class="col-12">
                     <!-- general form elements -->
                     <div class="card card-secondary">
@@ -52,7 +105,7 @@
                         </div>
                         <!-- /.card-header -->
                         <!-- form start -->
-                        <form action="{{ route("users.update", $user) }}" method="POST" enctype="multipart/form-data">
+                        <form action="{{ route('users.update', $user) }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             @method('PUT')
                             <div class="card-body">
@@ -60,9 +113,11 @@
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="fullname">Fullname</label>
-                                            <input type="text" class="form-control @error('fullname') is-invalid @enderror"
-                                                id="fullname" name="fullname" placeholder="Fullname" required
-                                                value="{{ old('fullname', $user->fullname) }}" @if (Auth::user()->role == "admin") readonly @endif>
+                                            <input type="text"
+                                                class="form-control @error('fullname') is-invalid @enderror" id="fullname"
+                                                name="fullname" placeholder="Fullname" required
+                                                value="{{ old('fullname', $user->fullname) }}"
+                                                @if (Auth::user()->role == 'admin') readonly @endif>
                                             @error('name')
                                                 <div class="invalid-feedback">
                                                     {{ $message }}
@@ -75,7 +130,8 @@
                                             <label for="email">Email</label>
                                             <input type="email" class="form-control @error('email') is-invalid @enderror"
                                                 id="email" name="email" placeholder="Email" required
-                                                value="{{ old('email', $user->email) }}" @if (Auth::user()->role == "admin") readonly @endif>
+                                                value="{{ old('email', $user->email) }}"
+                                                @if (Auth::user()->role == 'admin') readonly @endif>
                                             @error('email')
                                                 <div class="invalid-feedback">
                                                     {{ $message }}
@@ -90,7 +146,8 @@
                                             <label for="password">New Password</label>
                                             <input type="password"
                                                 class="form-control @error('password') is-invalid @enderror" id="password"
-                                                name="password" placeholder="Password" value="{{ old('password') }}" @if (Auth::user()->role == "admin") readonly @endif>
+                                                name="password" placeholder="Password" value="{{ old('password') }}"
+                                                @if (Auth::user()->role == 'admin') readonly @endif>
                                             @error('password')
                                                 <div class="invalid-feedback">
                                                     {{ $message }}
@@ -102,14 +159,19 @@
                                         <div class="form-group">
                                             <label for="role">Role</label>
                                             <select class="form-control @error('role') is-invalid @enderror" id="role"
-                                                name="role" required @if (Auth::user()->role == "admin") disabled @endif>
+                                                name="role" required @if (Auth::user()->role == 'admin') disabled @endif>
                                                 <option disabled>Choose a role</option>
-                                                <option value="superadmin" {{ old('role', $user->role) == 'superadmin' ? 'selected' : '' }}>SuperAdmin</option>
-                                                <option value="admin" {{ old('role', $user->role) == 'admin' ? 'selected' : '' }}>Admin
+                                                <option value="superadmin"
+                                                    {{ old('role', $user->role) == 'superadmin' ? 'selected' : '' }}>
+                                                    SuperAdmin</option>
+                                                <option value="admin"
+                                                    {{ old('role', $user->role) == 'admin' ? 'selected' : '' }}>Admin
                                                 </option>
-                                                <option value="manager" {{ old('role', $user->role) == 'manager' ? 'selected' : '' }}>
+                                                <option value="manager"
+                                                    {{ old('role', $user->role) == 'manager' ? 'selected' : '' }}>
                                                     Manager</option>
-                                                <option value="employee" {{ old('role', $user->role) == 'employee' ? 'selected' : '' }}>
+                                                <option value="employee"
+                                                    {{ old('role', $user->role) == 'employee' ? 'selected' : '' }}>
                                                     Employee</option>
                                             </select>
                                             @error('role')
@@ -123,11 +185,16 @@
                                         <div class="form-group">
                                             <label for="is_active">Status</label>
                                             <select class="form-control @error('is_active') is-invalid @enderror"
-                                                id="is_active" name="is_active" required @if (Auth::user()->role == "admin") disabled @endif>
+                                                id="is_active" name="is_active" required
+                                                @if (Auth::user()->role == 'admin') disabled @endif>
                                                 <option disabled>Choose a status</option>
-                                                <option value="1" {{ old('is_active', $user->is_active) == '1' ? 'selected' : '' }}>Active
+                                                <option value="1"
+                                                    {{ old('is_active', $user->is_active) == '1' ? 'selected' : '' }}>
+                                                    Active
                                                 </option>
-                                                <option value="0" {{ old('is_active', $user->is_active) == '0' ? 'selected' : '' }}>Inactive
+                                                <option value="0"
+                                                    {{ old('is_active', $user->is_active) == '0' ? 'selected' : '' }}>
+                                                    Inactive
                                                 </option>
                                             </select>
                                             @error('is_active')
@@ -141,10 +208,10 @@
                             </div>
                             <!-- /.card-body -->
                             <div class="card-footer">
-                                @if (Auth::user()->role == "superadmin" || Auth::user()->role == "manager")
+                                @if (Auth::user()->role == 'superadmin' || Auth::user()->role == 'manager')
                                     <button type="submit" class="btn btn-primary">Update</button>
                                 @endif
-                                <a href={{ route("users.index") }} class="btn btn-danger">Back</a>
+                                <a href={{ route('users.index') }} class="btn btn-danger">Back</a>
                             </div>
                         </form>
                     </div>
@@ -152,7 +219,26 @@
                 </div>
                 <!--/.col (bottom) -->
             </div>
-            <!-- /.row -->
+
+            {{-- Office --}}
+            <div class="row">
+                <div class="col-12">
+                    <div class="card card-secondary">
+                        <div class="card-header position-relative d-flex align-items-center">
+                            <h3 class="card-title mb-0 w-100 ">Detail User's Office</h3>
+                            <button class="btn btn-primary" style="position: absolute; right: 10px;" data-toggle="modal"
+                                data-target="#addOfficeModal">
+                                Add Office
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            @foreach ($user->user_office as $user_office)
+                                <p>{{ $user_office->office->name }}</p>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div><!-- /.container-fluid -->
     </section>
     <!-- /.content -->

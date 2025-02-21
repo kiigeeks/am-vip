@@ -71,14 +71,14 @@
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
                             <a href="{{ route('transaction.index') }}"
-                                class="nav-link {{ Request::is('transaction*') ? 'active bg-white text-dark' : '' }}">
+                                class="nav-link {{ Request::is('transaction') ? 'active bg-white text-dark' : '' }}">
                                 <i class="nav-icon bi bi-circle "></i>
                                 <p>Manage Products</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ route('products.index') }}"
-                                class="nav-link {{ Request::is('products') ? 'active bg-white text-dark' : '' }}">
+                            <a href="{{ route('transaction.history') }}"
+                                class="nav-link {{ Request::is('transaction_history') ? 'active bg-white text-dark' : '' }}">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Transaction History</p>
                             </a>
