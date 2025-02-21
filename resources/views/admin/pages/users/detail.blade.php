@@ -233,7 +233,16 @@
                         </div>
                         <div class="card-body">
                             @foreach ($user->user_office as $user_office)
-                                <p>{{ $user_office->office->name }}</p>
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <p class="mb-0">{{ $user_office->office->name }}</p>
+                                    <form action="{{ route('user_office.destroy', $user_office->id) }}" method="POST" class="delete-office-form">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="button" class="btn btn-danger btn-sm delete-office-btn">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
                             @endforeach
                         </div>
                     </div>
@@ -243,3 +252,30 @@
     </section>
     <!-- /.content -->
 @endsection
+
+@push('addon-script')
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".delete-office-btn").forEach(button => {
+            button.addEventListener("click", function () {
+                let form = this.closest(".delete-office-form");
+
+                Swal.fire({
+                    title: "Apakah Anda yakin?",
+                    text: "Data ini akan dihapus secara permanen!",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#d33",
+                    cancelButtonColor: "#3085d6",
+                    confirmButtonText: "Ya, hapus!",
+                    cancelButtonText: "Batal"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            });
+        });
+    });
+</script>
+@endpush

@@ -76,6 +76,12 @@ class UserOfficeController extends Controller
      */
     public function destroy(UserOffice $userOffice)
     {
-        //
+        $result = UserOffice::destroy($userOffice->id);
+
+        if ($result) {
+            return back()->with('success', 'User office has been deleted');
+        } else {
+            return back()->with('error', 'Failed to delete user office');
+        }
     }
 }
