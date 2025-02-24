@@ -70,18 +70,25 @@
                     <div class="col-12">
                         <div class="card">
                             <!-- card header -->
-                            <div class="card-header">
-                                <h3 class="card-title">Available Products</h3>
-                                <div class="mb-3 float-end">
-                                    <button class="btn btn-warning"><i class="bi bi-cart me-2"></i>Order</button>
-                                    <label for="officeFilter" class="form-label">Filter by Office</label>
-                                    <select id="officeFilter" class="form-control">
-                                        @foreach ($offices as $office)
-                                            <option value="{{ $office->id }}" {{ $selectedOffice == $office->id ? 'selected' : '' }}>
-                                                {{ $office->name }}
-                                            </option>
-                                        @endforeach
-                                    </select>
+                            <div class="card-header d-flex justify-content-between align-items-center ">
+                                    <h3 class="card-title">Available Products</h3>
+                                <div class="d-flex gap-2 " style="position: absolute; right: 10px;">
+                                    <button class="btn btn-warning text-nowrap"><i
+                                            class="bi bi-cart me-2"></i>Order</button>
+                                    <div class="form-group position-relative">
+                                        <select id="officeFilter" class="form-control pe-4" style="padding-inline-start: 35px">
+                                            @foreach ($offices as $office)
+                                                <option value="{{ $office->id }}"
+                                                    {{ $selectedOffice == $office->id ? 'selected' : '' }}>
+                                                    {{ $office->name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                        <i class="bi bi-funnel position-absolute"
+                                            style="top: 50%; left: 10px; transform: translateY(-50%); font-size: 1.2rem; color: #6c757d;"></i>
+                                    </div>
+
+
                                 </div>
                             </div>
                             <!-- /.card-header -->
@@ -98,7 +105,9 @@
                                         </tr>
                                     </thead>
                                     <tbody id="productTable">
-                                        @include('admin.pages.transaction.partials.table', ['products' => $products])
+                                        @include('admin.pages.transaction.partials.table', [
+                                            'products' => $products,
+                                        ])
                                     </tbody>
                                     <tfoot>
                                         <tr>
@@ -128,21 +137,21 @@
 
 @push('addon-script')
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
             let selectAll = document.getElementById("select_all");
             let productTable = document.getElementById("productTable");
             let orderButton = document.querySelector(".btn-warning");
 
             document.getElementById("officeFilter").addEventListener("change", function() {
-                selectAll.checked = false; 
+                selectAll.checked = false;
             });
 
-            selectAll.addEventListener("change", function () {
+            selectAll.addEventListener("change", function() {
                 let checkboxes = productTable.querySelectorAll(".product-checkbox");
                 checkboxes.forEach(checkbox => checkbox.checked = this.checked);
             });
 
-            productTable.addEventListener("change", function (event) {
+            productTable.addEventListener("change", function(event) {
                 if (event.target.classList.contains("product-checkbox")) {
                     let checkboxes = productTable.querySelectorAll(".product-checkbox");
                     let checkedBoxes = productTable.querySelectorAll(".product-checkbox:checked");
@@ -151,7 +160,7 @@
                 }
             });
 
-            orderButton.addEventListener("click", function () {
+            orderButton.addEventListener("click", function() {
                 let officeId = document.querySelector(".btn-warning").getAttribute("data-office-id");
 
                 let selectedProducts = [];
@@ -174,7 +183,8 @@
 
                 let productListHtml = "<ul>";
                 selectedProducts.forEach(product => {
-                    productListHtml += `<li>${product.code} - ${product.name} (${product.type})</li>`;
+                    productListHtml +=
+                        `<li>${product.code} - ${product.name} (${product.type})</li>`;
                 });
                 productListHtml += "</ul>";
 
@@ -196,27 +206,34 @@
                     cancelButtonText: "Batal",
                     preConfirm: () => {
                         let transactionType = document.getElementById("transactionType").value;
-                        return { products: selectedProducts, status: transactionType, office_id: officeId };
+                        return {
+                            products: selectedProducts,
+                            status: transactionType,
+                            office_id: officeId
+                        };
                     }
                 }).then(result => {
                     if (result.isConfirmed) {
                         fetch("/transactions/create", {
-                            method: "POST",
-                            headers: {
-                                "Content-Type": "application/json",
-                                "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute("content")
-                            },
-                            body: JSON.stringify(result.value)
-                        })
-                        .then(response => response.json())
-                        .then(data => {
-                            Swal.fire("Sukses!", "Transaksi berhasil dibuat!", "success").then(() => {
-                                location.reload();
+                                method: "POST",
+                                headers: {
+                                    "Content-Type": "application/json",
+                                    "X-CSRF-TOKEN": document.querySelector(
+                                        'meta[name="csrf-token"]').getAttribute("content")
+                                },
+                                body: JSON.stringify(result.value)
+                            })
+                            .then(response => response.json())
+                            .then(data => {
+                                Swal.fire("Sukses!", "Transaksi berhasil dibuat!", "success")
+                                    .then(() => {
+                                        location.reload();
+                                    });
+                            })
+                            .catch(error => {
+                                Swal.fire("Error!", "Terjadi kesalahan saat membuat transaksi!",
+                                    "error");
                             });
-                        })
-                        .catch(error => {
-                            Swal.fire("Error!", "Terjadi kesalahan saat membuat transaksi!", "error");
-                        });
                     }
                 });
             });
@@ -224,15 +241,17 @@
             document.getElementById('officeFilter').addEventListener('change', function() {
                 let officeId = this.value;
                 fetch(`/transactions?office_id=${officeId}`, {
-                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
-                })
-                .then(response => response.text())
-                .then(html => {
-                    productTable.innerHTML = html;
-                    selectAll.checked = false;
-                    document.querySelector(".btn-warning").setAttribute("data-office-id", officeId);
-                })
-                .catch(error => console.error('Error:', error));
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest'
+                        }
+                    })
+                    .then(response => response.text())
+                    .then(html => {
+                        productTable.innerHTML = html;
+                        selectAll.checked = false;
+                        document.querySelector(".btn-warning").setAttribute("data-office-id", officeId);
+                    })
+                    .catch(error => console.error('Error:', error));
             });
         });
     </script>
