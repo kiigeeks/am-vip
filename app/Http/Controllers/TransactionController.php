@@ -78,7 +78,7 @@ class TransactionController extends Controller
 
         $transaction = Transaction::count();
 
-        $code = $office->code . '-' . $initial . '-' . now() -> format('Y') . '-' . `now() -> format('m')` . '-' . str_pad($transaction + 1, 4, '0', STR_PAD_LEFT);
+        $code = $office->code . '-' . $initial . '-' . now() -> format('Y') . '-' . now() -> format('m') . '-' . str_pad($transaction + 1, 4, '0', STR_PAD_LEFT);
 
         $result = DB::table('transactions')->insert([
             'code' => $code,

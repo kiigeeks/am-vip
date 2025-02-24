@@ -153,6 +153,8 @@
             });
 
             orderButton.addEventListener("click", function () {
+                let officeId = document.querySelector(".btn-warning").getAttribute("data-office-id");
+
                 let selectedProducts = [];
                 document.querySelectorAll("#productTable .product-checkbox:checked").forEach(checkbox => {
                     let row = checkbox.closest("tr");
@@ -195,7 +197,7 @@
                     cancelButtonText: "Batal",
                     preConfirm: () => {
                         let transactionType = document.getElementById("transactionType").value;
-                        return { products: selectedProducts, status: transactionType, office_id: "{{ $selectedOffice }}" };
+                        return { products: selectedProducts, status: transactionType, office_id: officeId };
                     }
                 }).then(result => {
                     if (result.isConfirmed) {
@@ -229,6 +231,7 @@
                 .then(html => {
                     productTable.innerHTML = html;
                     selectAll.checked = false;
+                    document.querySelector(".btn-warning").setAttribute("data-office-id", officeId);
                 })
                 .catch(error => console.error('Error:', error));
             });
