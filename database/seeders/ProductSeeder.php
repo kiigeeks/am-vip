@@ -130,7 +130,7 @@ class ProductSeeder extends Seeder
                 'description' => 'Software desain grafis profesional.',
                 'photo' => 'products/adobe_photoshop_cc.jpg',
                 'type' => 'software',
-                'status' => 'maintenence',
+                'status' => 'maintenance',
                 'is_active' => true,
                 'category_id' => $categories[array_rand($categories)],
                 'office_id' => $offices[array_rand($offices)],

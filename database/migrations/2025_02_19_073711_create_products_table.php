@@ -18,7 +18,7 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->string('photo')->nullable();
             $table->enum('type', ['hardware', 'software']);
-            $table->enum('status', ['available', 'maintenence', 'borrowed', 'sold', 'damaged']);
+            $table->enum('status', ['available', 'maintenance', 'borrowed', 'sold', 'damaged']);
             $table->boolean('is_active')->default(true);
             $table->foreignId('category_id')->references('id')->on('product_categories')->onDelete('cascade');
             $table->foreignId('office_id')->references('id')->on('offices')->onDelete('cascade');

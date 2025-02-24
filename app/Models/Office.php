@@ -14,7 +14,7 @@ class Office extends Model
         return $this->hasMany(Product::class);
     }
 
-    public function user_office()
+    public function user_offices()
     {
         return $this->hasMany(UserOffice::class);
     }

@@ -49,6 +49,12 @@ class OfficeController extends Controller
             ]);
 
             if ($result) {
+                //For super admin
+                DB::table('user_offices')->insert([
+                    'user_id' => 1,
+                    'office_id' => Office::latest()->first()->id,
+                ]);
+
                 return redirect()->route('offices.index')->with('success', 'Office created successfully');
             } else {
                 throw new \Exception('Failed to insert data');

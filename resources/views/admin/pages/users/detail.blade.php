@@ -234,7 +234,7 @@
                             @endif
                         </div>
                         <div class="card-body">
-                            @foreach ($user->user_office as $user_office)
+                            @foreach ($user->user_offices as $user_office)
                                 <div class="d-flex align-items-center justify-content-between">
                                     <p class="mb-0">{{ $user_office->office->name }}</p>
                                     @if (Auth::user()->role == "superadmin")

@@ -26,143 +26,21 @@
 
     <script>
         $(document).ready(function() {
-            let selectedProducts = [];
-
-            // DataTable initialization
             let table = $("#example1").DataTable({
                 "responsive": false,
                 "lengthChange": false,
                 "scrollX": true,
                 "searching": true,
                 "autoWidth": false,
+                "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
             });
 
-            table.buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)');
-
-            // Select all products
-            $("#select_all").on("change", function() {
-                let isChecked = this.checked;
-                table.rows().nodes().to$().find(".product-checkbox").prop("checked", isChecked);
-                updateSelectedProducts();
-            });
-
-            // Track individual checkbox changes
-            $("#example1 tbody").on("change", ".product-checkbox", function() {
-                updateSelectedProducts();
-            });
-
-            // Update the selected products list
-            function updateSelectedProducts() {
-                selectedProducts = [];
-
-                $(".product-checkbox:checked").each(function() {
-                    let productId = $(this).val();
-                    let productName = $(this).closest("tr").find("td:eq(2)")
-                .text(); 
-                    let productType = $(this).closest("tr").find("td:eq(3)")
-                .text(); 
-
-                    selectedProducts.push({
-                        id: productId,
-                        name: productName,
-                        type: productType
-                    });
-                });
-
-                displayCartList();
-            }
-
-            function displayCartList() {
-                $("#cartList").empty(); 
-
-                selectedProducts.forEach(product => {
-                    $("#cartList").append(`
-                <li class="list-group-item">
-                    ${product.name} (${product.type})
-                </li>
-            `);
-                });
-
-                if (selectedProducts.length > 0) {
-                    $("#submitCartBtn").show();
-                    $("#statusModal").modal("show");
-                } else {
-                    $("#submitCartBtn").hide();
-                }
-            }
-
-            $("#addToCartBtn").on("click", function() {
-                let selectedStatus = $("#statusSelect").val();
-                selectedProducts.forEach(product => {
-                    product.status =
-                    selectedStatus; 
-                });
-
-                console.log("Products added to cart with status:", selectedStatus);
-                $("#statusModal").modal("hide");
-            });
-
-            $("#submitCartBtn").on("click", function() {
-                $.ajax({
-                    url: "/submit-cart", 
-                    type: "POST",
-                    data: {
-                        products: selectedProducts
-                    },
-                    success: function(response) {
-                        alert("Cart submitted successfully!");
-                        selectedProducts = []; 
-                        $("#cartList").empty();
-                        $("#submitCartBtn").hide();
-                    },
-                    error: function(error) {
-                        alert("Error submitting the cart.");
-                    }
-                });
-            });
+            table.buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)')
         });
     </script>
 @endpush
 
 @section('container')
-
-    <!-- Modal for status change -->
-    <div class="modal fade" id="statusModal" tabindex="-1" aria-labelledby="statusModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="statusModalLabel">Change Product Status</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label for="statusSelect">Select Status</label>
-                        <select class="form-control" id="statusSelect">
-                            <option value="active">Active</option>
-                            <option value="inactive">Inactive</option>
-                            <option value="pending">Pending</option>
-                        </select>
-                    </div>
-
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary" id="addToCartBtn">Add to Cart</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <ul id="cartList" class="list-group mt-3">
-        <!-- Cart items will be added here -->
-    </ul>
-
-    <!-- Cart Submit Button -->
-    <div class="mt-3">
-        <button type="button" class="btn btn-success" id="submitCartBtn" style="display: none;">Submit Cart</button>
-    </div>
-
-
     <!--begin::App Content Header-->
     <div class="app-content-header">
         <!--begin::Container-->
@@ -195,6 +73,17 @@
                             <!-- card header -->
                             <div class="card-header">
                                 <h3 class="card-title">Available Products</h3>
+                                <div class="mb-3 float-end">
+                                    <button class="btn btn-warning"><i class="bi bi-cart me-2"></i>Order</button>
+                                    <label for="officeFilter" class="form-label">Filter by Office</label>
+                                    <select id="officeFilter" class="form-control">
+                                        @foreach ($offices as $office)
+                                            <option value="{{ $office->id }}" {{ $selectedOffice == $office->id ? 'selected' : '' }}>
+                                                {{ $office->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body ">
@@ -209,25 +98,8 @@
                                             <th>Action</th>
                                         </tr>
                                     </thead>
-                                    <tbody>
-                                        @foreach ($products as $product)
-                                            <tr>
-                                                <td><input type="checkbox" class="product-checkbox"
-                                                    value="{{ $product->id }}">
-                                                </td>
-                                                <td>{{ $product->code }}</td>
-                                                <td>{{ $product->name }}</td>
-                                                <td>{{ $product->product_category->name }}</td>
-                                                <td class="text-capitalize">{{ $product->type }}</td>
-                                                <td>
-                                                    <div class="d-flex ">
-                                                        <a href="{{ route('products.show', $product) }}"
-                                                            class="btn btn-primary mx-1" id="detail">
-                                                            Detail</a>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        @endforeach
+                                    <tbody id="productTable">
+                                        @include('admin.pages.transaction.partials.table', ['products' => $products])
                                     </tbody>
                                     <tfoot>
                                         <tr>
@@ -257,10 +129,108 @@
 
 @push('addon-script')
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            document.getElementById("select_all").addEventListener("change", function() {
-                let checkboxes = document.querySelectorAll(".product-checkbox");
+        document.addEventListener("DOMContentLoaded", function () {
+            let selectAll = document.getElementById("select_all");
+            let productTable = document.getElementById("productTable");
+            let orderButton = document.querySelector(".btn-warning");
+
+            document.getElementById("officeFilter").addEventListener("change", function() {
+                selectAll.checked = false; 
+            });
+
+            selectAll.addEventListener("change", function () {
+                let checkboxes = productTable.querySelectorAll(".product-checkbox");
                 checkboxes.forEach(checkbox => checkbox.checked = this.checked);
+            });
+
+            productTable.addEventListener("change", function (event) {
+                if (event.target.classList.contains("product-checkbox")) {
+                    let checkboxes = productTable.querySelectorAll(".product-checkbox");
+                    let checkedBoxes = productTable.querySelectorAll(".product-checkbox:checked");
+
+                    selectAll.checked = checkboxes.length === checkedBoxes.length;
+                }
+            });
+
+            orderButton.addEventListener("click", function () {
+                let selectedProducts = [];
+                document.querySelectorAll("#productTable .product-checkbox:checked").forEach(checkbox => {
+                    let row = checkbox.closest("tr");
+                    let productData = {
+                        id: checkbox.value,
+                        code: row.cells[1].innerText,
+                        name: row.cells[2].innerText,
+                        category: row.cells[3].innerText,
+                        type: row.cells[4].innerText
+                    };
+                    selectedProducts.push(productData);
+                });
+
+                if (selectedProducts.length === 0) {
+                    Swal.fire("Error!", "Silakan pilih setidaknya satu produk!", "error");
+                    return;
+                }
+
+                let productListHtml = "<ul>";
+                selectedProducts.forEach(product => {
+                    productListHtml += `<li>${product.code} - ${product.name} (${product.type})</li>`;
+                });
+                productListHtml += "</ul>";
+
+                Swal.fire({
+                    title: "Konfirmasi Transaksi",
+                    icon: "warning",
+                    html: `
+                        <p>Apakah Anda ingin membuat transaksi ini?</p>
+                        ${productListHtml}
+                        <select id="transactionType" class="swal2-select">
+                            <option value="maintenance">Maintenance</option>
+                            <option value="borrowed">Borrowed</option>
+                            <option value="sold">Sold</option>
+                            <option value="damaged">Damaged</option>
+                        </select>
+                    `,
+                    showCancelButton: true,
+                    confirmButtonText: "Submit",
+                    cancelButtonText: "Batal",
+                    preConfirm: () => {
+                        let transactionType = document.getElementById("transactionType").value;
+                        return { products: selectedProducts, status: transactionType, office_id: "{{ $selectedOffice }}" };
+                    }
+                }).then(result => {
+                    if (result.isConfirmed) {
+                        fetch("/transactions/create", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute("content")
+                            },
+                            body: JSON.stringify(result.value)
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            Swal.fire("Sukses!", "Transaksi berhasil dibuat!", "success").then(() => {
+                                location.reload();
+                            });
+                        })
+                        .catch(error => {
+                            Swal.fire("Error!", "Terjadi kesalahan saat membuat transaksi!", "error");
+                        });
+                    }
+                });
+            });
+
+            document.getElementById('officeFilter').addEventListener('change', function() {
+                let officeId = this.value;
+                fetch(`/transactions?office_id=${officeId}`, {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                })
+                .then(response => response.text())
+                .then(html => {
+                    productTable.innerHTML = html;
+                    selectAll.checked = false;
+                })
+                .catch(error => console.error('Error:', error));
             });
         });
     </script>

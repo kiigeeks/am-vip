@@ -60,7 +60,7 @@
                     </ul>
                 </li>
                 <li
-                    class="nav-item {{ Request::is('transaction*') ? 'menu-open' : '' }}">
+                    class="nav-item {{ Request::is('transactions*') ? 'menu-open' : '' }}">
                     <a href="#" class="nav-link">
                         <i class="nav-icon bi bi-box-seam"></i>
                         <p>
@@ -70,8 +70,8 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="{{ route('transaction.index') }}"
-                                class="nav-link {{ Request::is('transaction') ? 'active bg-white text-dark' : '' }}">
+                            <a href="{{ route('transactions.index') }}"
+                                class="nav-link {{ Request::is('transactions') ? 'active bg-white text-dark' : '' }}">
                                 <i class="nav-icon bi bi-circle "></i>
                                 <p>Manage Products</p>
                             </a>
