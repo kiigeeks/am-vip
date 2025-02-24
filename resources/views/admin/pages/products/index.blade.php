@@ -86,13 +86,12 @@
                     <div class="col-12">
                         <div class="card">
                             <!-- card header -->
-                            <div class="card-header">
+                            <div class="card-header d-flex justify-content-between align-items-center">
                                 <h3 class="card-title">List Datas</h3>
-                                <div class="d-flex gap-2 float-end">
-                                    <button class="btn btn-secondary"><i class="bi bi-cart me-2"></i>Order</button>
+                                <div class="d-flex gap-2" style="position: absolute; right:10px;">
                                     <button class="btn btn-warning" id="printQr"><i
                                             class="bi bi-printer-fill me-2"></i>Print QR</button>
-                                    <a href="" class="btn btn-success"><i class="bi bi-plus-lg me-2"></i>Add New</a>
+                                    <a href="{{ route('products.create') }}" class="btn btn-success"><i class="bi bi-plus-lg me-2"></i>Add New</a>
                                 </div>
                             </div>
                             <!-- /.card-header -->

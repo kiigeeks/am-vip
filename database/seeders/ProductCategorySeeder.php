@@ -14,16 +14,17 @@ class ProductCategorySeeder extends Seeder
     public function run(): void
     {
         $categories = [
-            ['name' => 'Electronics', 'description' => 'Gadgets and electronic devices'],
-            ['name' => 'Furniture', 'description' => 'Home and office furniture'],
-            ['name' => 'Clothing', 'description' => 'Men and women apparel'],
-            ['name' => 'Sports', 'description' => 'Sports equipment and accessories'],
-            ['name' => 'Books', 'description' => 'Educational and leisure books'],
+            ['name' => 'Electronics', 'code'=>'ETR', 'description' => 'Gadgets and electronic devices'],
+            ['name' => 'Furniture', 'code'=>'FRN', 'description' => 'Home and office furniture'],
+            ['name' => 'Clothing', 'code'=>'CLO', 'description' => 'Men and women apparel'],
+            ['name' => 'Sports', 'code'=>'SPT', 'description' => 'Sports equipment and accessories'],
+            ['name' => 'Books', 'code'=>'BKS', 'description' => 'Educational and leisure books'],
         ];
 
         foreach ($categories as $category) {
             DB::table('product_categories')->insert([
                 'name' => $category['name'],
+                'code' => $category['code'],
                 'slug' => Str::slug($category['name']), 
                 'description' => $category['description'],
                 'is_active' => true,

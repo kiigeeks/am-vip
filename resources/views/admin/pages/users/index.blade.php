@@ -68,10 +68,10 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="card">
-                            <div class="card-header">
+                            <div class="card-header d-flex justify-content-between align-items-center">
                                 <h3 class="card-title">List Datas</h3>
                                 @if (Auth::user()->role == "superadmin" || Auth::user()->role == "manager")
-                                    <a href="{{ route('users.create') }}" class="btn btn-success float-end" style="w-auto"><i
+                                    <a href="{{ route('users.create') }}" class="btn btn-success" style="position: absolute; right: 10px; "><i
                                         class="bi bi-plus-lg me-2"></i>Add New</a>
                                 @endif
                             </div>

@@ -14,6 +14,7 @@
 
     @include('admin.includes.styles')
 
+    
     @stack('styles')
 </head>
 

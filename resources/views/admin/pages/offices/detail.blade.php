@@ -9,9 +9,9 @@
 
 @push('styles')
     <style>
-    .form-control{
-        appearance: auto;
-    }
+        .form-control {
+            appearance: auto;
+        }
     </style>
 @endpush
 @section('container')
@@ -49,74 +49,92 @@
                         </div>
                         <!-- /.card-header -->
                         <!-- form start -->
-                        <form action="{{ route("offices.update", $office) }}" method="POST" enctype="multipart/form-data">
+                        <form action="{{ route('offices.update', $office) }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             @method('PUT')
                             <div class="card-body">
-                                    <div class="row mb-2">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="name">Name</label>
-                                                <input type="text" class="form-control @error('name') is-invalid @enderror"
-                                                    id="name" name="name" placeholder="Name" required
-                                                    value="{{ old('name', $office->name) }}">
-                                                @error('name')
-                                                    <div class="invalid-feedback">
-                                                        {{ $message }}
-                                                    </div>
-                                                @enderror
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="slug">Slug</label>
-                                                <input type="text"
-                                                    class="form-control @error('slug') is-invalid @enderror" id="slug"
-                                                    name="slug" placeholder="Slug" required value="{{ old('slug', $office->slug) }}">
-                                                @error('slug')
-                                                    <div class="invalid-feedback">
-                                                        {{ $message }}
-                                                    </div>
-                                                @enderror
-                                            </div>
+                                <div class="row mb-2">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="name">Name</label>
+                                            <input type="text" class="form-control @error('name') is-invalid @enderror"
+                                                id="name" name="name" placeholder="Name" required
+                                                value="{{ old('name', $office->name) }}">
+                                            @error('name')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="address">Address</label>
-                                                <input type="text"
-                                                    class="form-control @error('address') is-invalid @enderror"
-                                                    id="address" name="address" placeholder="Address" required
-                                                    value="{{ old('address', $office->address) }}">
-                                                @error('address')
-                                                    <div class="invalid-feedback">
-                                                        {{ $message }}
-                                                    </div>
-                                                @enderror
-                                            </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="code">Code</label>
+                                            <input type="text" class="form-control @error('code') is-invalid @enderror"
+                                                id="code" name="code" placeholder="code" required
+                                                value="{{ old('code', $office->code) }}">
+                                            @error('code')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
                                         </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="is_active">Status</label>
-                                                <select class="form-control @error('is_active') is-invalid @enderror" id="is_active" name="is_active" required>
-                                                    <option value="">Choose a status</option>
-                                                    <option value="1" {{ old('is_active', $office->is_active) == '1' ? 'selected' : '' }}>Active</option>
-                                                    <option value="0" {{ old('is_active', $office->is_active) == '0' ? 'selected' : '' }}>Inactive</option>
-                                                </select>
-                                                @error('is_active')
-                                                    <div class="invalid-feedback">
-                                                        {{ $message }}
-                                                    </div>
-                                                @enderror
-                                            </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="slug">Slug</label>
+                                            <input type="text" class="form-control @error('slug') is-invalid @enderror"
+                                                id="slug" name="slug" placeholder="Slug" required
+                                                value="{{ old('slug', $office->slug) }}">
+                                            @error('slug')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
                                         </div>
                                     </div>
                                 </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="address">Address</label>
+                                            <input type="text"
+                                                class="form-control @error('address') is-invalid @enderror" id="address"
+                                                name="address" placeholder="Address" required
+                                                value="{{ old('address', $office->address) }}">
+                                            @error('address')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="is_active">Status</label>
+                                            <select class="form-control @error('is_active') is-invalid @enderror"
+                                                id="is_active" name="is_active" required>
+                                                <option value="">Choose a status</option>
+                                                <option value="1"
+                                                    {{ old('is_active', $office->is_active) == '1' ? 'selected' : '' }}>
+                                                    Active</option>
+                                                <option value="0"
+                                                    {{ old('is_active', $office->is_active) == '0' ? 'selected' : '' }}>
+                                                    Inactive</option>
+                                            </select>
+                                            @error('is_active')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                             <!-- /.card-body -->
                             <div class="card-footer">
                                 <button type="submit" class="btn btn-primary">Update</button>
-                                <a href={{ route("offices.index") }} class="btn btn-danger">Back</a>
+                                <a href={{ route('offices.index') }} class="btn btn-danger">Back</a>
                             </div>
                         </form>
                     </div>

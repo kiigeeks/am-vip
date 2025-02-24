@@ -29,8 +29,9 @@ class ProductCategoryController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'name' => 'required',
+            'code' => 'required|unique:product_categories,code|regex:/^[A-Za-z]+$/|min:3|max:4',
             'slug' => 'required|unique:product_categories,slug',
-            'description' => 'nullable' 
+            'description' => 'nullable'
         ]);
 
         if ($validator->fails()) {
@@ -42,6 +43,7 @@ class ProductCategoryController extends Controller
         try {
             $result = DB::table('product_categories')->insert([
                 'name' => $request->name,
+                'code' => strtoupper($request->code),
                 'slug' => $request->slug,
                 'description' => $request->description,
                 'is_active' => $request->is_active,
@@ -71,7 +73,8 @@ class ProductCategoryController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'name' => 'required',
-            'slug' => 'required|unique:product_categories,slug,'. $productCategory->id,
+            'code' => 'required|unique:product_categories,code,' . $productCategory->id . '|regex:/^[A-Za-z]+$/|min:3|max:4',
+            'slug' => 'required|unique:product_categories,slug,' . $productCategory->id,
             'description' => 'nullable',
         ]);
 
@@ -80,9 +83,10 @@ class ProductCategoryController extends Controller
                 ->withErrors($validator)
                 ->withInput();
         }
-        try {   
+        try {
             $result = DB::table('product_categories')->where('id', $productCategory->id)->update([
                 'name' => $request->name,
+                'code' => strtoupper($request->code),
                 'slug' => $request->slug,
                 'description' => $request->description,
                 'is_active' => $request->is_active,

@@ -23,10 +23,6 @@
 
 @push('styles')
     <style>
-        .form-control {
-            appearance: auto;
-        }
-
         .office-item {
             background: #f8f9fa;
             padding: 8px;
@@ -223,25 +219,31 @@
             {{-- Office --}}
             <div class="row">
                 <div class="col-12">
-                    <div class="card card-secondary">
-                        <div class="card-header position-relative d-flex align-items-center">
-                            <h3 class="card-title mb-0 w-100 ">Detail User's Office</h3>
-                            @if (Auth::user()->role == "superadmin")
-                                <button class="btn btn-primary" style="position: absolute; right: 10px;" data-toggle="modal"
+                    <div class="card card-secondary shadow-sm rounded">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h3 class="card-title mb-0">Detail User's Office</h3>
+                            @if (Auth::user()->role == 'superadmin')
+                                <button class="btn btn-success"
+                                    style="position: absolute; right: 10px;" data-toggle="modal"
                                     data-target="#addOfficeModal">
-                                    Add Office
+                                    <i class="bi bi-plus-lg me-2"></i>Add New
                                 </button>
                             @endif
                         </div>
                         <div class="card-body">
                             @foreach ($user->user_offices as $user_office)
-                                <div class="d-flex align-items-center justify-content-between">
-                                    <p class="mb-0">{{ $user_office->office->name }}</p>
-                                    @if (Auth::user()->role == "superadmin")
-                                        <form action="{{ route('user_office.destroy', $user_office->id) }}" method="POST" class="delete-office-form">
+                                <div
+                                    class="d-flex align-items-center justify-content-between border rounded shadow-sm  p-2 mb-2">
+                                    <div class="d-flex align-items-center ">
+                                        <span class="font-weight-medium"
+                                            class="mb-0">{{ $user_office->office->name }}</span>
+                                    </div>
+                                    @if (Auth::user()->role == 'superadmin')
+                                        <form action="{{ route('user_office.destroy', $user_office->id) }}"
+                                            method="POST" class="delete-office-form">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="button" class="btn btn-danger btn-sm delete-office-btn">
+                                            <button type="button" class="btn btn-danger btn-md  delete-office-btn">
                                                 <i class="bi bi-trash"></i>
                                             </button>
                                         </form>
@@ -252,34 +254,35 @@
                     </div>
                 </div>
             </div>
+
         </div><!-- /.container-fluid -->
     </section>
     <!-- /.content -->
 @endsection
 
 @push('addon-script')
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        document.querySelectorAll(".delete-office-btn").forEach(button => {
-            button.addEventListener("click", function () {
-                let form = this.closest(".delete-office-form");
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            document.querySelectorAll(".delete-office-btn").forEach(button => {
+                button.addEventListener("click", function() {
+                    let form = this.closest(".delete-office-form");
 
-                Swal.fire({
-                    title: "Apakah Anda yakin?",
-                    text: "Data ini akan dihapus secara permanen!",
-                    icon: "warning",
-                    showCancelButton: true,
-                    confirmButtonColor: "#d33",
-                    cancelButtonColor: "#3085d6",
-                    confirmButtonText: "Ya, hapus!",
-                    cancelButtonText: "Batal"
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        form.submit();
-                    }
+                    Swal.fire({
+                        title: "Apakah Anda yakin?",
+                        text: "Data ini akan dihapus secara permanen!",
+                        icon: "warning",
+                        showCancelButton: true,
+                        confirmButtonColor: "#d33",
+                        cancelButtonColor: "#3085d6",
+                        confirmButtonText: "Ya, hapus!",
+                        cancelButtonText: "Batal"
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            form.submit();
+                        }
+                    });
                 });
             });
         });
-    });
-</script>
+    </script>
 @endpush

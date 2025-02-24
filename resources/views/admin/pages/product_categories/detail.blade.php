@@ -8,9 +8,9 @@
 @endpush
 @push('styles')
     <style>
-    .form-control{
-        appearance: auto;
-    }
+        .form-control {
+            appearance: auto;
+        }
     </style>
 @endpush
 
@@ -56,7 +56,7 @@
                             @method('PUT')
                             <div class="card-body">
                                 <div class="row mb-2">
-                                    <div class="col-md-6">
+                                    <div class="col-md-4">
                                         <div class="form-group">
                                             <label for="name">Name</label>
                                             <input type="text" class="form-control @error('name') is-invalid @enderror"
@@ -69,7 +69,20 @@
                                             @enderror
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="code">Code</label>
+                                            <input type="text" class="form-control @error('code') is-invalid @enderror"
+                                                id="code" name="code" placeholder="code" required
+                                                value="{{ old('code', $product_category->code) }}">
+                                            @error('code')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
                                         <div class="form-group">
                                             <label for="slug">Slug</label>
                                             <input type="text" class="form-control @error('slug') is-invalid @enderror"

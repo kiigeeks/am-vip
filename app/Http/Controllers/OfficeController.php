@@ -9,9 +9,10 @@ use Illuminate\Support\Facades\Validator;
 
 class OfficeController extends Controller
 {
-    public function index(){
+    public function index()
+    {
         $offices = Office::all();
-        return view ('admin.pages.offices.index', [
+        return view('admin.pages.offices.index', [
             'menu' => 'Offices',
             'offices' => $offices
         ]);
@@ -28,6 +29,7 @@ class OfficeController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'name' => 'required',
+            'code' => 'required|unique:offices,code|regex:/^[A-Za-z]+$/|min:3|max:4',
             'slug' => 'required|unique:offices,slug',
             'address' => 'required'
         ]);
@@ -41,6 +43,7 @@ class OfficeController extends Controller
         try {
             $result = DB::table('offices')->insert([
                 'name' => $request->name,
+                'code' => strtoupper($request->code),
                 'slug' => $request->slug,
                 'address' => $request->address,
                 'is_active' => $request->is_active,
@@ -59,7 +62,8 @@ class OfficeController extends Controller
             } else {
                 throw new \Exception('Failed to insert data');
             }
-        } catch (\Exception $e) {;
+        } catch (\Exception $e) {
+            ;
             return redirect()->back()->withInput()->with('error', 'Failed to create office');
         }
     }
@@ -76,6 +80,7 @@ class OfficeController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'name' => 'required',
+            'code' => 'required|unique:offices,code,' . $office->id . '|regex:/^[A-Za-z]+$/|min:3|max:4',
             'slug' => 'required|unique:offices,slug,' . $office->id,
             'address' => 'required',
         ]);
@@ -89,13 +94,14 @@ class OfficeController extends Controller
         try {
             $result = DB::table('offices')->where('id', $office->id)->update([
                 'name' => $request->name,
+                'code' => strtoupper($request->code),
                 'slug' => $request->slug,
                 'address' => $request->address,
                 'is_active' => $request->is_active,
                 'updated_at' => now(),
             ]);
 
-            if($result) {
+            if ($result) {
                 return redirect()->route('offices.index')->with('success', 'Office updated successfully');
             } else {
                 throw new \Exception('Failed to update data');

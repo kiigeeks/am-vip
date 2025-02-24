@@ -62,7 +62,7 @@
                 <li
                     class="nav-item {{ Request::is('transactions*') ? 'menu-open' : '' }}">
                     <a href="#" class="nav-link">
-                        <i class="nav-icon bi bi-box-seam"></i>
+                        <i class="nav-icon bi bi-file-earmark-text"></i>
                         <p>
                             Transactions
                             <i class="nav-arrow bi bi-chevron-right"></i>
