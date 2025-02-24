@@ -204,18 +204,28 @@
                                             <th><input type="checkbox" id="select_all"></th>
                                             <th>Code</th>
                                             <th>Name</th>
-                                            <th>Status</th>
+                                            <th>Category</th>
+                                            <th>Type</th>
+                                            <th>Action</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         @foreach ($products as $product)
                                             <tr>
                                                 <td><input type="checkbox" class="product-checkbox"
-                                                        value="{{ $product->id }}">
+                                                    value="{{ $product->id }}">
                                                 </td>
                                                 <td>{{ $product->code }}</td>
                                                 <td>{{ $product->name }}</td>
-                                                <td class="text-capitalize">{{ $product->status }}</td>
+                                                <td>{{ $product->product_category->name }}</td>
+                                                <td class="text-capitalize">{{ $product->type }}</td>
+                                                <td>
+                                                    <div class="d-flex ">
+                                                        <a href="{{ route('products.show', $product) }}"
+                                                            class="btn btn-primary mx-1" id="detail">
+                                                            Detail</a>
+                                                    </div>
+                                                </td>
                                             </tr>
                                         @endforeach
                                     </tbody>
@@ -224,7 +234,9 @@
                                             <th></th>
                                             <th>Code</th>
                                             <th>Name</th>
-                                            <th>Status</th>
+                                            <th>Category</th>
+                                            <th>Type</th>
+                                            <th>Action</th>
                                         </tr>
                                     </tfoot>
                                 </table>

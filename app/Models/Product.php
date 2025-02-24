@@ -10,7 +10,7 @@ class Product extends Model
     use HasFactory;
 
     public function product_category(){
-        return $this->belongsTo(ProductCategory::class);
+        return $this->belongsTo(ProductCategory::class, 'category_id', 'id');
     }
 
     public function product_galleries(){
