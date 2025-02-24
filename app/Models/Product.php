@@ -20,4 +20,8 @@ class Product extends Model
     public function office(){
         return $this->belongsTo(Office::class);
     }
+
+    public function detail_transactions(){
+        return $this->hasMany(DetailTransaction::class);
+    }
 }

@@ -6,6 +6,7 @@ use App\Models\Office;
 use App\Models\Product;
 use App\Models\Transaction;
 use DB;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -80,18 +81,32 @@ class TransactionController extends Controller
 
         $code = $office->code . '-' . $initial . '-' . now() -> format('Y') . '-' . now() -> format('m') . '-' . str_pad($transaction + 1, 4, '0', STR_PAD_LEFT);
 
-        $result = DB::table('transactions')->insert([
-            'code' => $code,
-            'status' => $request->status,
-            'user_id' => Auth::user()->id,
-            'office_id' => $request->office_id,
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
+        DB::beginTransaction();
 
-        if ($result) {
+        try {
+            $transaction = Transaction::create([
+                'code' => $code,
+                'status' => $request->status,
+                'user_id' => Auth::id(),
+                'office_id' => $request->office_id,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+    
+            foreach($request->products as $product) {
+                DB::table('detail_transactions')->insert([
+                    'transaction_id' => $transaction->id,
+                    'product_id' => $product['id'],
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+
+            DB::commit();
+
             return response()->json(['status' => 'success', 'message' => 'Transaction created successfully.']);
-        } else {
+        } catch (Exception $e) {
+            DB::rollBack();
             return response()->json(['status' => 'error', 'message' => 'Failed to create transaction.']);
         }
     }
