@@ -37,7 +37,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/print-qr', [ProductController::class, 'printQr'])->name('print.qr');
     Route::resource('/users', UserController::class); 
     Route::resource('/user_office', UserOfficeController::class);
-
+    Route::get('/transaction_detail', [TransactionController::class,'detail'])->name('transaction.detail');
     Route::get('/transactions', [TransactionController::class, 'index'])->name('transactions.index');
     Route::post('/transactions/create', [TransactionController::class, 'store'])->name('transaction.store');
     Route::get('transaction_history', [TransactionController::class, 'history'])->name('transaction.history');

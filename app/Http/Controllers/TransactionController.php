@@ -9,7 +9,10 @@ use DB;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-
+use Illuminate\Support\Facades\Storage;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\Encoders\AutoEncoder;
+use Intervention\Image\ImageManager;
 class TransactionController extends Controller
 {
     /**
@@ -58,16 +61,63 @@ class TransactionController extends Controller
         //
     }
 
+    // public function store(Request $request)
+    // {
+    //     $office = Office::where('id', $request->office_id)->first();
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    //     $initial = null;
+    //     if ($request->status == 'maintenance') {
+    //         $initial = 'MTC';
+    //     } else if ($request->status == 'borrowed') {
+    //         $initial = 'BRW';
+    //     } else if ($request->status == 'sold') {
+    //         $initial = 'SLD';
+    //     } else if ($request->status == 'damaged') {
+    //         $initial = 'DMG';
+    //     }
+
+    //     $transaction = Transaction::count();
+
+    //     $code = $office->code . '-' . $initial . '-' . now()->format('Y') . '-' . now()->format('m') . '-' . str_pad($transaction + 1, 4, '0', STR_PAD_LEFT);
+
+    //     DB::beginTransaction();
+
+    //     try {
+    //         $transaction = Transaction::create([
+    //             'code' => $code,
+    //             'status' => $request->status,
+    //             'user_id' => Auth::id(),
+    //             'office_id' => $request->office_id,
+    //             'created_at' => now(),
+    //             'updated_at' => now(),
+    //         ]);
+
+    //         foreach ($request->products as $product) {
+    //             DB::table('detail_transactions')->insert([
+    //                 'transaction_id' => $transaction->id,
+    //                 'product_id' => $product['id'],
+    //                 'created_at' => now(),
+    //                 'updated_at' => now(),
+    //             ]);
+    //         }
+
+    //         DB::commit();
+
+    //         return response()->json(['status' => 'success', 'message' => 'Transaction created successfully.']);
+    //     } catch (Exception $e) {
+    //         DB::rollBack();
+    //         return response()->json(['status' => 'error', 'message' => 'Failed to create transaction.']);
+    //     }
+    // }
+
+
     public function store(Request $request)
-    {   
+    {
+        $photos = $request->file('photos');
         $office = Office::where('id', $request->office_id)->first();
-
         $initial = null;
-        if($request->status == 'maintenance') {
+
+        if ($request->status == 'maintenance') {
             $initial = 'MTC';
         } else if ($request->status == 'borrowed') {
             $initial = 'BRW';
@@ -77,38 +127,51 @@ class TransactionController extends Controller
             $initial = 'DMG';
         }
 
-        $transaction = Transaction::count();
+        $transactionCount = Transaction::count();
+        $code = $office->code . '-' . $initial . '-' . now()->format('Y') . '-' . now()->format('m') . '-' . str_pad($transactionCount + 1, 4, '0', STR_PAD_LEFT);
 
-        $code = $office->code . '-' . $initial . '-' . now() -> format('Y') . '-' . now() -> format('m') . '-' . str_pad($transaction + 1, 4, '0', STR_PAD_LEFT);
+        $transaction = Transaction::create([
+            'code' => $code,
+            'status' => $request->status,
+            'user_id' => Auth::id(),
+            'office_id' => $request->office_id,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
 
-        DB::beginTransaction();
+        foreach ($photos as $productId => $photo) {
+            $manager = new ImageManager(new Driver());
 
-        try {
-            $transaction = Transaction::create([
-                'code' => $code,
-                'status' => $request->status,
-                'user_id' => Auth::id(),
-                'office_id' => $request->office_id,
+            $image = $manager->read($photo);
+            $encodedImage = $image->encodeByMediaType('image/jpeg', progressive: true, quality: 60);
+            $filename = 'transactions/' . uniqid() . '.jpg';
+
+            Storage::disk('public')->put($filename, $encodedImage);
+
+            $photoPath = $filename;
+
+            DB::table('detail_transactions')->insert([
+                'transaction_id' => $transaction->id,
+                'product_id' => $productId,
+                'photo' => $photoPath,
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
-    
-            foreach($request->products as $product) {
-                DB::table('detail_transactions')->insert([
-                    'transaction_id' => $transaction->id,
-                    'product_id' => $product['id'],
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]);
-            }
-
-            DB::commit();
-
-            return response()->json(['status' => 'success', 'message' => 'Transaction created successfully.']);
-        } catch (Exception $e) {
-            DB::rollBack();
-            return response()->json(['status' => 'error', 'message' => 'Failed to create transaction.']);
         }
+
+        return redirect()->route('transactions.index')->with('success', 'Transaction saved successfully');
+    }
+
+
+
+    public function detail(Request $request)
+    {
+
+        $productIds = $request->input('product_id', []);
+        $officeId = $request->input('office_id');
+        $status = $request->input('status');
+        $products = Product::whereIn('id', $productIds)->get();
+        return view('admin.pages.transaction.detail', compact('products', 'officeId', 'status'));
     }
 
     /**

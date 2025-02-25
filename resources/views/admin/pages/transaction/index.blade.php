@@ -1,6 +1,6 @@
 @extends('admin.layouts.main')
 
-@section('title', 'Products')
+@section('title', 'Transactions')
 
 @push('scripts')
     <!-- DataTables CSS -->
@@ -33,7 +33,6 @@
                 "searching": true,
                 "autoWidth": false,
             });
-
             table.buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)')
         });
     </script>
@@ -71,12 +70,13 @@
                         <div class="card">
                             <!-- card header -->
                             <div class="card-header d-flex justify-content-between align-items-center ">
-                                    <h3 class="card-title">Available Products</h3>
+                                <h3 class="card-title">Available Products</h3>
                                 <div class="d-flex gap-2 " style="position: absolute; right: 10px;">
                                     <button class="btn btn-warning text-nowrap"><i
                                             class="bi bi-cart me-2"></i>Order</button>
                                     <div class="form-group position-relative">
-                                        <select id="officeFilter" class="form-control pe-4" style="padding-inline-start: 35px">
+                                        <select id="officeFilter" class="form-control pe-4"
+                                            style="padding-inline-start: 35px">
                                             @foreach ($offices as $office)
                                                 <option value="{{ $office->id }}"
                                                     {{ $selectedOffice == $office->id ? 'selected' : '' }}>
@@ -140,23 +140,62 @@
             let productTable = document.getElementById("productTable");
             let orderButton = document.querySelector(".btn-warning");
 
-            document.getElementById("officeFilter").addEventListener("change", function() {
-                selectAll.checked = false;
+            let defaultOfficeId = officeFilter.value || "{{ $selectedOffice }}";
+
+            officeFilter.value = defaultOfficeId;
+            orderButton.setAttribute("data-office-id", defaultOfficeId);
+            document.getElementById('officeFilter').addEventListener('change', function() {
+                let officeId = this.value;
+                fetch(`/transactions?office_id=${officeId}`, {
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest'
+                        }
+                    })
+                    .then(response => response.text())
+                    .then(html => {
+                        let table = $("#example1").DataTable();
+                        table.destroy();
+
+                        productTable.innerHTML = html;
+
+                        $("#example1").DataTable({
+                            "responsive": false,
+                            "lengthChange": false,
+                            "scrollX": true,
+                            "searching": true,
+                            "autoWidth": false,
+                        });
+
+                        selectAll.checked = false;
+                        document.querySelector(".btn-warning").setAttribute("data-office-id", officeId);
+                    })
+                    .catch(error => console.error('Error:', error));
             });
 
             selectAll.addEventListener("change", function() {
-                let checkboxes = productTable.querySelectorAll(".product-checkbox");
-                checkboxes.forEach(checkbox => checkbox.checked = this.checked);
+                let table = $("#example1").DataTable();
+
+                table.rows({
+                    search: "applied"
+                }).nodes().to$().find(".product-checkbox").prop("checked", this.checked);
             });
+
 
             productTable.addEventListener("change", function(event) {
                 if (event.target.classList.contains("product-checkbox")) {
-                    let checkboxes = productTable.querySelectorAll(".product-checkbox");
-                    let checkedBoxes = productTable.querySelectorAll(".product-checkbox:checked");
+                    let table = $("#example1").DataTable();
+
+                    let checkboxes = table.rows({
+                        search: "applied"
+                    }).nodes().to$().find(".product-checkbox");
+                    let checkedBoxes = table.rows({
+                        search: "applied"
+                    }).nodes().to$().find(".product-checkbox:checked");
 
                     selectAll.checked = checkboxes.length === checkedBoxes.length;
                 }
             });
+
 
             orderButton.addEventListener("click", function() {
                 let officeId = document.querySelector(".btn-warning").getAttribute("data-office-id");
@@ -179,62 +218,47 @@
                     return;
                 }
 
-                let productListHtml = "<ul>";
-                selectedProducts.forEach(product => {
-                    productListHtml +=
-                        `<li>${product.code} - ${product.name} (${product.type})</li>`;
-                });
-                productListHtml += "</ul>";
-
+                // Show confirmation modal for selecting transaction status
                 Swal.fire({
                     title: "Konfirmasi Transaksi",
                     icon: "warning",
                     html: `
-                        <p>Apakah Anda ingin membuat transaksi ini?</p>
-                        ${productListHtml}
-                        <select id="transactionType" class="swal2-select">
-                            <option value="maintenance">Maintenance</option>
-                            <option value="borrowed">Borrowed</option>
-                            <option value="sold">Sold</option>
-                            <option value="damaged">Damaged</option>
-                        </select>
-                    `,
+            <p>Apakah Anda ingin membuat transaksi ini?</p>
+            <ul>
+                ${selectedProducts.map(product => `<li>${product.code} - ${product.name} (${product.type})</li>`).join('')}
+            </ul>
+            <select id="transactionStatus" class="swal2-select">
+                <option value="maintenance">Maintenance</option>
+                <option value="borrowed">Borrowed</option>
+                <option value="sold">Sold</option>
+                <option value="damaged">Damaged</option>
+            </select>
+        `,
                     showCancelButton: true,
-                    confirmButtonText: "Submit",
+                    confirmButtonText: "Lanjutkan",
                     cancelButtonText: "Batal",
                     preConfirm: () => {
-                        let transactionType = document.getElementById("transactionType").value;
+                        let transactionStatus = document.getElementById("transactionStatus")
+                            .value;
                         return {
                             products: selectedProducts,
-                            status: transactionType,
+                            status: transactionStatus,
                             office_id: officeId
                         };
                     }
                 }).then(result => {
                     if (result.isConfirmed) {
-                        fetch("/transactions/create", {
-                                method: "POST",
-                                headers: {
-                                    "Content-Type": "application/json",
-                                    "X-CSRF-TOKEN": document.querySelector(
-                                        'meta[name="csrf-token"]').getAttribute("content")
-                                },
-                                body: JSON.stringify(result.value)
-                            })
-                            .then(response => response.json())
-                            .then(data => {
-                                Swal.fire("Sukses!", "Transaksi berhasil dibuat!", "success")
-                                    .then(() => {
-                                        location.reload();
-                                    });
-                            })
-                            .catch(error => {
-                                Swal.fire("Error!", "Terjadi kesalahan saat membuat transaksi!",
-                                    "error");
-                            });
+                        // Prepare the query parameters
+                        let queryParams = result.value.products.map(product =>
+                            `product_id[]=${product.id}`).join('&');
+                        let url =`{{ route('transaction.detail') }}?${queryParams}&office_id=${result.value.office_id}&status=${result.value.status}`;
+
+                        // Redirect to the URL with status and selected products as query parameters
+                        window.location.href = url;
                     }
                 });
             });
+
 
             document.getElementById('officeFilter').addEventListener('change', function() {
                 let officeId = this.value;
