@@ -60,7 +60,7 @@
                     </ul>
                 </li>
                 <li
-                    class="nav-item {{ Request::is('transactions*') ? 'menu-open' : '' }}">
+                    class="nav-item {{ Request::is('transaction*') ? 'menu-open' : '' }}">
                     <a href="#" class="nav-link">
                         <i class="nav-icon bi bi-file-earmark-text"></i>
                         <p>
@@ -85,8 +85,8 @@
                         </li>
                         @if (Auth::user()->role != 'user')
                             <li class="nav-item">
-                                <a href="{{ route('product_categories.index') }}"
-                                    class="nav-link {{ Request::is('product_categories') ? 'active bg-white text-dark' : '' }}">
+                                <a href="{{ route('transaction.approval.index') }}"
+                                    class="nav-link {{ Request::is('transaction_approval') ? 'active bg-white text-dark' : '' }}">
                                     <i class="nav-icon bi bi-circle"></i>
                                     <p>Transaction Approval</p>
                                 </a>

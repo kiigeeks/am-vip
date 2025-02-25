@@ -142,4 +142,27 @@ class TransactionController extends Controller
     {
         //
     }
+
+    public function approvalIndex(Request $request) {
+        $user = Auth::user();
+        $offices = $user->user_offices()->with('office')->get()->pluck('office');
+
+        $selectedOffice = $request->input('office_id', $offices->first()->id ?? null);
+
+        $transactions = Transaction::where('status_transaction', 'pending')
+            ->whereHas('office', function ($query) use ($selectedOffice) {
+                $query->where('id', $selectedOffice);
+            })->get();
+
+        if ($request->ajax()) {
+            return view('admin.pages.transaction.approval.partials.table', compact('transactions'))->render();
+        }
+
+        return view('admin.pages.transaction.approval.index', [
+            'menu' => 'Transaction Approval',
+            'transactions' => $transactions,
+            'offices' => $offices,
+            'selectedOffice' => $selectedOffice
+        ]);
+    }
 }

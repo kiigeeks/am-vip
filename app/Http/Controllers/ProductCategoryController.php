@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ProductCategory;
 use DB;
+use Illuminate\Database\Capsule\Manager;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
@@ -62,7 +63,7 @@ class ProductCategoryController extends Controller
         }
     }
     public function show(ProductCategory $product_category)
-    {
+    {   
         return view('admin.pages.product_categories.detail', [
             'menu' => 'Detail Product Category',
             'product_category' => $product_category
