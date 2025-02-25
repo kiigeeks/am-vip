@@ -90,99 +90,73 @@
                 <!--end::Col-->
             </div>
             <!--end::Row-->
-            <!--begin::Row-->
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="card mb-4">
-                        <div class="card-header">
-                            <h5 class="card-title">Products Report</h5>
-                            <div class="card-tools">
-                                <button type="button" class="btn btn-tool" data-lte-toggle="card-collapse">
-                                    <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
-                                    <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <!-- /.card-header -->
-                        <div class="card-body">
-                            <!--begin::Row-->
-                            <div class="row">
-                                <!-- /.col -->
-                                <div class="col-md-4">
-                                    <div class="progress-group">
-                                        Available
-                                        <span class="float-end"><b>{{ $available }}</b>/{{ $products }}</span>
-                                        <div class="progress progress-sm">
-                                            <div class="progress-bar text-bg-success"
-                                                style="width: {{ $available / $products * 100 }}%"></div>
-                                        </div>
-                                    </div>
-                                    <!-- /.progress-group -->
-                                    <div class="progress-group">
-                                        Borrowed
-                                        <span class="float-end"><b>{{ $borrowed }}</b>/{{ $products }}</span>
-                                        <div class="progress progress-sm">
-                                            <div class="progress-bar text-bg-info"
-                                                style="width: {{ $borrowed / $products * 100 }}%"></div>
-                                        </div>
-                                    </div>
-                                    <!-- /.progress-group -->
-                                    <div class="progress-group">
-                                        Maintenence
-                                        <span class="float-end"><b>{{ $maintenance }}</b>/{{ $products }}</span>
-                                        <div class="progress progress-sm">
-                                            <div class="progress-bar text-bg-warning"
-                                                style="width: {{ $maintenance / $products * 100 }}%"></div>
-                                        </div>
-                                    </div>
-                                    <!-- /.progress-group -->
-                                    <div class="progress-group">
-                                        <span class="progress-text">Sold</span>
-                                        <span class="float-end"><b>{{ $sold }}</b>/{{ $products }}</span>
-                                        <div class="progress progress-sm">
-                                            <div class="progress-bar text-bg-secondary"
-                                                style="width: {{ $sold / $products * 100 }}%"></div>
-                                        </div>
-                                    </div>
-                                    <!-- /.progress-group -->
-                                    <div class="progress-group">
-                                        Damaged
-                                        <span class="float-end"><b>{{ $damaged }}</b>/{{ $products }}</span>
-                                        <div class="progress progress-sm">
-                                            <div class="progress-bar text-bg-danger"
-                                                style="width: {{ $damaged / $products * 100 }}%"></div>
-                                        </div>
-                                    </div>
-                                    <!-- /.progress-group -->
-                                </div>
-                                <!-- /.col -->
-                                <div class="col-md-8">
-                                    <div class="card-body p-0">
-                                        <p class="px-2">Recently Added Products</p>
-                                        <div class="px-2">
-                                            @foreach ($newest_products as $product)
-                                            <div class="d-flex border-top py-2 px-1">
-                                                <div class="col-12">
-                                                    <a href="{{ route('products.show', $product) }}" class="fw-bold">
-                                                        {{ $product->name }}
-                                                    </a>
-                                                    <div class="text-truncate">{{ $product->description }}</div>
-                                                </div>
-                                            </div>
-                                            @endforeach
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!--end::Row-->
-                        </div>
-                        <!-- ./card-body -->
-                    </div>
-                    <!-- /.card -->
+            <!--begin::Latest Order Widget-->
+            <div class="card">
+                <div class="card-header">
+                <h3 class="card-title">Latest Transactions</h3>
+                <div class="card-tools">
+                    <button type="button" class="btn btn-tool" data-lte-toggle="card-collapse">
+                    <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
+                    <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
+                    </button>
                 </div>
-                <!-- /.col -->
+                </div>
+                <!-- /.card-header -->
+                <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table m-0">
+                    <thead>
+                        <tr>
+                        <th>Date</th>
+                        <th>Code</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($transactions as $transaction)
+                            <tr>
+                                <td>{{ $transaction->created_at }}</td>
+                                <td>
+                                <a
+                                href="pages/examples/invoice.html"
+                                class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">{{ $transaction->code }}</a>
+                                </td>
+                                <td>{{ $transaction->user->fullname }}</td>
+                                <td>
+                                    @if ($transaction->status == 'available')
+                                        <span
+                                            class="badge d-inline-block text-center bg-success rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $transaction->status }}</span>
+                                    @elseif ($transaction->status == 'maintenance')
+                                        <span
+                                            class="badge d-inline-block text-center bg-warning rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $transaction->status }}</span>
+                                    @elseif ($transaction->status == 'borrowed')
+                                        <span
+                                            class="badge d-inline-block text-center bg-info rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $transaction->status }}</span>
+                                    @elseif($transaction->status == 'sold')
+                                        <span
+                                            class="badge d-inline-block text-center bg-secondary rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $transaction->status }}</span>
+                                    @elseif($transaction->status == 'damaged')
+                                        <span
+                                            class="badge d-inline-block text-center bg-danger rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $transaction->status }}</span>
+                                    @endif
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                    </table>
+                </div>
+                <!-- /.table-responsive -->
+                </div>
+                <!-- /.card-body -->
+                <div class="card-footer clearfix">
+                <a href="{{ route('transaction.approval.index') }}" class="btn btn-sm btn-secondary float-end">
+                    View All Pending Transactions
+                </a>
+                </div>
+                <!-- /.card-footer -->
             </div>
-            <!--end::Row-->
+            <!-- /.card -->
         </div>
         <!--end::Container-->
     </div>

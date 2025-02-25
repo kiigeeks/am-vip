@@ -5,34 +5,38 @@ namespace App\Http\Controllers;
 use App\Models\Office;
 use App\Models\Product;
 use App\Models\User;
-use Illuminate\Http\Request;
+use App\Models\Transaction;
+use Illuminate\Support\Facades\Auth;
 
 class PublicController extends Controller
 {
     public function index(){
-        $offices = Office::count();
-        $products = Product::count();
-        $users = User::count();
+        $user_office = Auth::user()->user_offices()->with('office')->get()->pluck('office.id');
 
-        $available = Product::where('status', 'available')->count();
-        $borrowed = Product::where('status', 'borrowed')->count();
-        $maintenance = Product::where('status', 'maintenance')->count();
-        $sold = Product::where('status', 'sold')->count();
-        $damaged = Product::where('status', 'damaged')->count();
+        $offices = Auth::user()->user_offices()->count();
+        $products = Product::with('office')
+            ->whereIn('office_id', $user_office)
+            ->count();
+        $users = User::with('user_offices')
+            ->whereHas('user_offices', function ($query) use ($user_office) {
+                $query->whereIn('office_id', $user_office);
+            })
+            ->count();
+    
 
-        $newest_products = Product::orderBy('created_at', 'desc')->limit(3)->get();
+        $transactions = Transaction::with('office')
+            ->whereIn('office_id', $user_office)
+            ->where('status_transaction', 'pending')
+            ->orderBy('created_at', 'desc')
+            ->limit(5)
+            ->get();
 
         return view('admin.pages.index', [
             'menu' => 'Dashboard',
             'offices' => $offices,
             'products' => $products,
             'users' => $users,
-            'available' => $available,
-            'borrowed' => $borrowed,
-            'maintenance' => $maintenance,
-            'sold' => $sold,
-            'damaged' => $damaged,
-            'newest_products' => $newest_products
+            'transactions' => $transactions
         ]);
     }
 }

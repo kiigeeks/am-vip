@@ -32,6 +32,7 @@
                 "scrollX": true,
                 "searching": true,
                 "autoWidth": false,
+                "order": [0, 'desc'],
             });
 
             table.buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)')
