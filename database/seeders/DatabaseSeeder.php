@@ -17,7 +17,8 @@ class DatabaseSeeder extends Seeder
             ProductCategorySeeder::class,
             ProductSeeder::class,
             UserSeeder::class,
-            UserOfficeSeeder::class
+            UserOfficeSeeder::class,
+            SpecificationSeeder::class
         ]);
     }
 }

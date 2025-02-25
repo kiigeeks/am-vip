@@ -102,7 +102,7 @@
                                             <th><input type="checkbox" id="select_all"></th>
                                             <th>Code</th>
                                             <th>Name</th>
-                                            <th>Type</th>
+                                            <th>Office</th>
                                             <th>Status</th>
                                             <th>Action</th>
                                         </tr>
@@ -115,7 +115,7 @@
                                                 </td>
                                                 <td>{{ $product->code }}</td>
                                                 <td>{{ $product->name }}</td>
-                                                <td class="text-capitalize">{{ $product->type }}</td>
+                                                <td>{{ $product->office->name }}</td>
                                                 <td>
                                                     @if ($product->is_active == true)
                                                         <span class="badge d-inline-block text-center bg-success rounded-pill py-2" style="min-width: 90px">ACTIVE</span>
@@ -125,7 +125,7 @@
                                                     @if ($product->status == 'available')
                                                         <span
                                                             class="badge d-inline-block text-center bg-success rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
-                                                    @elseif ($product->status == 'maintenence')
+                                                    @elseif ($product->status == 'maintenance')
                                                         <span
                                                             class="badge d-inline-block text-center bg-warning rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
                                                     @elseif ($product->status == 'borrowed')
@@ -154,7 +154,7 @@
                                             <th></th>
                                             <th>Code</th>
                                             <th>Name</th>
-                                            <th>Type</th>
+                                            <th>Office</th>
                                             <th>Status</th>
                                             <th>Action</th>
                                         </tr>

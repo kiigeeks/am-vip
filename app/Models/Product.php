@@ -9,6 +9,22 @@ class Product extends Model
 {
     use HasFactory;
 
+    protected $table = 'products';
+
+    protected $fillable = [
+        'name',
+        'code',
+        'description',
+        'photo',
+        'type',
+        'status',
+        'is_active',
+        'category_id',
+        'office_id',
+        'created_at',
+        'updated_at'
+    ];
+
     public function product_category(){
         return $this->belongsTo(ProductCategory::class, 'category_id', 'id');
     }
@@ -23,5 +39,9 @@ class Product extends Model
 
     public function detail_transactions(){
         return $this->hasMany(DetailTransaction::class);
+    }
+
+    public function spesification(){
+        return $this->hasOne(Specification::class);
     }
 }

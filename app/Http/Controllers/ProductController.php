@@ -5,14 +5,19 @@ namespace App\Http\Controllers;
 use App\Models\Office;
 use App\Models\Product;
 use App\Models\ProductCategory;
+use DB;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class ProductController extends Controller
 {
     public function index()
-    {
-        $products = Product::all();
+    {   
+        $offices = Auth::user()->user_offices()->with('office')->get()->pluck('office.id'); 
+        $products = Product::with('office')->whereIn('office_id', $offices)->get();
+
         return view(
             'admin.pages.products.index',
             [
@@ -26,10 +31,15 @@ class ProductController extends Controller
     {   
         $qr = QrCode::format('svg')->size(1500)->generate(env('APP_URL') . '/products/public-detail/' . $product->code);
 
+        $categories = ProductCategory::all();
+        $offices = Auth::user()->user_offices()->with('office')->get()->pluck('office');
+
         return view('admin.pages.products.detail', [
             'menu' => 'Detail Product',
             'product' => $product,
-            'qr' => $qr
+            'qr' => $qr,
+            'categories' => $categories,
+            'offices' => $offices
         ]);
     }
 
@@ -50,7 +60,7 @@ class ProductController extends Controller
     public function create()
     {
         $categories = ProductCategory::all();
-        $offices = Office::all();
+        $offices = Auth::user()->user_offices()->with('office')->get()->pluck('office');
         return view('admin.pages.products.create', [
             'menu' => 'Create Product',
             'categories' => $categories,
@@ -61,13 +71,9 @@ class ProductController extends Controller
 
      public function store(Request $request)
     {
-
-        dd($request->all());
         $validator = Validator::make($request->all(), [
-            'fullname' => 'required',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|min:5',
-            'role' => 'required'
+            'name' => 'required',
+            'photo' => 'image|file',
         ]);
 
         if ($validator->fails()) {
@@ -76,24 +82,118 @@ class ProductController extends Controller
                 ->withInput();
         }
 
+        $office = Office::where('id', $request->office_id)->first();
+        $category = ProductCategory::where('id', $request->category_id)->first();
+        
+        $count = Product::count();
+
+        $code = $office->code . '-' . $category->code . '-' . now()->format('y') . '-' . str_pad($count + 1, 4, '0', STR_PAD_LEFT);
+
+        DB::beginTransaction();
+
         try {
-            $result = DB::table('users')->insert([
-                'fullname' => $request->fullname,
-                'email' => $request->email,
-                'password' => bcrypt($request->password),
-                'role' => $request->role,
-                'is_active' => $request->is_active,
+            if($request->file('photo')) {
+                $validateData = $request->file('photo')->store('products');
+            } else {
+                $validateData = null;
+            }
+
+            $product = Product::create([
+                'name' => $request->name,
+                'code' => $code,
+                'photo' => $validateData,
+                'category_id' => $request->category_id,
+                'office_id' => $request->office_id,
+                'type' => $request->product_type,
+                'status' => $request->status,
+                'description' => $request->description,
+                'is_active' => $request->is_active ?? false,
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
 
-            if ($result) {;
-                return redirect()->route('users.index')->with('success', 'User created successfully');
+            DB::table('specifications')->insert([
+                'merk' => $request->merk,
+                'type' => $request->type,
+                'model' => $request->model,
+                'serial_number' => $request->serial_number,
+                'price' => $request->price,
+                'due_date' => $request->due_date,
+                'purchase_date' => $request->purchase_date,
+                'warranty_date' => $request->warranty_date,
+                'supplier_notes' => $request->supplier_notes,
+                'product_id' => $product->id
+            ]);
+
+            DB::commit();
+
+            if ($product) {
+                return redirect()->route('products.index')->with('success', 'Product created successfully');
             } else {
                 throw new \Exception('Failed to insert data');
             }
-        } catch (\Exception $e) {;
-            return redirect()->back()->withInput()->with('error', 'Failed to create user');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->withInput()->with('error', 'Failed to create product' . $e->getMessage());
+        }
+    }
+
+    public function update(Request $request, Product $product)
+    {
+        $validator = Validator::make($request->all(), [
+            'name' => 'required',
+            'photo' => 'image|file'
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
+
+        DB::beginTransaction();
+
+        try {
+            if($request->file('photo')) {
+                $validateData['photo'] = $request->file('photo')->store('products');
+            } else {
+                $validateData['photo'] = $product->photo;
+            }            
+
+            $product->update([
+                'name' => $request->name,
+                'photo' => $validateData['photo'],
+                'category_id' => $request->category_id,
+                'office_id' => $request->office_id,
+                'type' => $request->product_type,
+                'status' => $request->status,
+                'description' => $request->description,
+                'is_active' => $request->is_active ?? false,
+                'updated_at' => now(),
+            ]);
+
+            DB::table('specifications')->where('product_id', $product->id)->update([
+                'merk' => $request->merk,
+                'type' => $request->type,
+                'model' => $request->model,
+                'serial_number' => $request->serial_number,
+                'price' => $request->price,
+                'due_date' => $request->due_date,
+                'purchase_date' => $request->purchase_date,
+                'warranty_date' => $request->warranty_date,
+                'supplier_notes' => $request->supplier_notes
+            ]);
+
+            DB::commit();
+
+            if ($product) {
+                return redirect()->back()->with('success', 'Product updated successfully');
+            } else {
+                throw new \Exception('Failed to insert data');
+            }
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->withInput()->with('error', 'Failed to update product');
         }
     }
 }

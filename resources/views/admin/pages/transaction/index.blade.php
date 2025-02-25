@@ -87,8 +87,6 @@
                                         <i class="bi bi-funnel position-absolute"
                                             style="top: 50%; left: 10px; transform: translateY(-50%); font-size: 1.2rem; color: #6c757d;"></i>
                                     </div>
-
-
                                 </div>
                             </div>
                             <!-- /.card-header -->

@@ -180,20 +180,21 @@
                 <div class="card-header">
                     <h3 class="card-title">Product's Data</h3>
                 </div>
-                <form action="{{ route('users.store') }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('products.update', $product->id) }}" method="POST" enctype="multipart/form-data">
                     @csrf
+                    @method('PUT')
                     <div class="card-body pt-4">
                         <div class="row mb-2">
                             <div class="col-12 col-lg-4 d-flex justify-content-center align-items-center">
-                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkaFSazWmYrieiiZHXPmQ10eKOazMD_a0qsA&s"
-                                    alt="Product Image" class="rounded-5 img-fluid main-image ">
+                                <img src="{{ asset('storage/' . $product->photo) }}"
+                                    alt="{{ $product->name }}" class="rounded-5 img-fluid main-image ">
                             </div>
                             <div class="col-12 col-lg-4 ">
                                 <div class="form-group">
                                     <label for="name">Name</label>
                                     <input type="text" class="form-control @error('name') is-invalid @enderror"
                                         id="name" name="name" placeholder="Name" required
-                                        value="{{ old('name') }}">
+                                        value="{{ old('name', $product->name) }}">
                                     @error('name')
                                         <div class="invalid-feedback">
                                             {{ $message }}
@@ -205,7 +206,7 @@
                                     <label for="code">Code</label>
                                     <input type="text" class="form-control @error('code') is-invalid @enderror"
                                         id="code" name="code" placeholder="Code" required
-                                        value="{{ old('code') }}">
+                                        value="{{ old('code', $product->code) }}">
                                     @error('code')
                                         <div class="invalid-feedback">
                                             {{ $message }}
@@ -216,7 +217,7 @@
                                 <div class="form-group">
                                     <label for="description">Description</label>
                                     <textarea class="form-control @error('description') is-invalid @enderror" id="description" name="description"
-                                        placeholder="Description" required>{{ old('description') }}</textarea>
+                                        placeholder="Description" required>{{ old('description', $product->description) }}</textarea>
                                     @error('description')
                                         <div class="invalid-feedback">
                                             {{ $message }}
@@ -227,7 +228,7 @@
                                 <div class="form-group">
                                     <label for="photo">Photo</label>
                                     <input type="file" class="form-control @error('photo') is-invalid @enderror"
-                                        id="photo" name="photo" required>
+                                        id="photo" name="photo" accept="image/*">
                                     @error('photo')
                                         <div class="invalid-feedback">
                                             {{ $message }}
@@ -236,61 +237,41 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="category">Category</label>
-                                    <select class="form-control @error('category') is-invalid @enderror" id="category"
-                                        name="category" required>
-                                        <option value="">Choose a category</option>
-                                        <option value="IT" {{ old('category') == 'IT' ? 'selected' : '' }}>IT
+                                    <label for="categorySelect">Select an Category:</label>
+                                    <select class="form-control" id="categorySelect" name="category_id">
+                                        <option disabled selected>Choose an category</option>
+                                        @foreach ($categories as $category)
+                                        <option value="{{ $category->id }}" {{ old('category_id', $product->category_id) == $category->id ? 'selected' : '' }}>
+                                            {{ $category->name }}
                                         </option>
-                                        <option value="HR" {{ old('category') == 'HR' ? 'selected' : '' }}>HR
-                                        </option>
-                                        <option value="Finance" {{ old('category') == 'Finance' ? 'selected' : '' }}>
-                                            Finance
-                                        </option>
-                                        <option value="Marketing" {{ old('category') == 'Marketing' ? 'selected' : '' }}>
-                                            Marketing
-                                        </option>
+                                        @endforeach
                                     </select>
-                                    @error('category')
-                                        <div class="invalid-feedback">
-                                            {{ $message }}
-                                        </div>
-                                    @enderror
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="office">Office</label>
-                                    <select class="form-control @error('office') is-invalid @enderror" id="office"
-                                        name="office" required>
-                                        <option value="">Choose an office</option>
-                                        <option value="New York" {{ old('office') == 'New York' ? 'selected' : '' }}>
-                                            New York
+                                    <label for="officeSelect">Select an Office:</label>
+                                    <select class="form-control" id="officeSelect" name="office_id">
+                                        <option disabled selected>Choose an office</option>
+                                        @foreach ($offices as $office)
+                                        <option value="{{ $office->id }}" {{ old('office_id', $product->office_id) == $office->id ? 'selected' : '' }}>
+                                            {{ $office->name }}
                                         </option>
-                                        <option value="London" {{ old('office') == 'London' ? 'selected' : '' }}>
-                                            London</option>
-                                        <option value="Tokyo" {{ old('office') == 'Tokyo' ? 'selected' : '' }}>
-                                            Tokyo</option>
-                                        <option value="Singapore" {{ old('office') == 'Singapore' ? 'selected' : '' }}>
-                                            Singapore
-                                        </option>
+                                        @endforeach
                                     </select>
-                                    @error('office')
-                                        <div class="invalid-feedback">
-                                            {{ $message }}
-                                        </div>
-                                    @enderror
                                 </div>
 
-
-                                <div class="form-group">
-                                    <label for="type">Type</label>
-                                    <input type="text" class="form-control @error('type') is-invalid @enderror"
-                                        id="type" name="type" placeholder="Type" required
-                                        value="{{ old('type') }}">
-                                    @error('type')
-                                        <div class="invalid-feedback">
-                                            {{ $message }}
-                                        </div>
+                                <div class="form-group mt-2">
+                                    <label for="product_type">Type</label>
+                                    <select class="form-control @error('product_type') is-invalid @enderror" id="product_type"
+                                        name="product_type" required>
+                                        <option value="">Choose Type</option>
+                                        <option value="software" {{ old('product_type', $product->type) == 'software' ? 'selected' : '' }}>Software
+                                        </option>
+                                        <option value="hardware" {{ old('product_type', $product->type) == 'hardware' ? 'selected' : '' }}>Hardware
+                                        </option>
+                                    </select>
+                                    @error('product_type')
+                                        <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
                                 </div>
 
@@ -299,18 +280,18 @@
                                     <select class="form-control @error('status') is-invalid @enderror" id="status"
                                         name="status" required>
                                         <option value="">Choose a status</option>
-                                        <option value="available" {{ old('status') == 'available' ? 'selected' : '' }}>
+                                        <option value="available" {{ old('status', $product->status) == 'available' ? 'selected' : '' }}>
                                             Available</option>
                                         <option value="maintenance"
-                                            {{ old('status') == 'maintenance' ? 'selected' : '' }}>
+                                            {{ old('status', $product->status) == 'maintenance' ? 'selected' : '' }}>
                                             Maintenance
                                         </option>
-                                        <option value="borrowed" {{ old('status') == 'borrowed' ? 'selected' : '' }}>
+                                        <option value="borrowed" {{ old('status', $product->status) == 'borrowed' ? 'selected' : '' }}>
                                             Borrowed
                                         </option>
-                                        <option value="sold" {{ old('status') == 'sold' ? 'selected' : '' }}>
+                                        <option value="sold" {{ old('status', $product->status) == 'sold' ? 'selected' : '' }}>
                                             Sold</option>
-                                        <option value="damaged" {{ old('status') == 'damaged' ? 'selected' : '' }}>
+                                        <option value="damaged" {{ old('status', $product->status) == 'damaged' ? 'selected' : '' }}>
                                             Damaged
                                         </option>
 
@@ -327,9 +308,9 @@
                                     <select class="form-control @error('is_active') is-invalid @enderror" id="is_active"
                                         name="is_active" required>
                                         <option value="">Choose status</option>
-                                        <option value="1" {{ old('is_active') == 1 ? 'selected' : '' }}>Yes
+                                        <option value="1" {{ old('is_active', $product->is_active) == 1 ? 'selected' : '' }}>Yes
                                         </option>
-                                        <option value="0" {{ old('is_active') == 0 ? 'selected' : '' }}>No
+                                        <option value="0" {{ old('is_active', $product->is_active) == 0 ? 'selected' : '' }}>No
                                         </option>
                                     </select>
                                     @error('is_active')
@@ -345,8 +326,8 @@
                                 <div class="form-group">
                                     <label for="merk">Merk</label>
                                     <input type="text" class="form-control @error('merk') is-invalid @enderror"
-                                        id="merk" name="merk" placeholder="Merk" required
-                                        value="{{ old('merk') }}">
+                                        id="merk" name="merk" placeholder="Merk"
+                                        value="{{ old('merk', $product->spesification->merk) }}">
                                     @error('merk')
                                         <div class="invalid-feedback">
                                             {{ $message }}
@@ -357,9 +338,21 @@
                                 <div class="form-group">
                                     <label for="model">Model</label>
                                     <input type="text" class="form-control @error('model') is-invalid @enderror"
-                                        id="model" name="model" placeholder="Model" required
-                                        value="{{ old('model') }}">
+                                        id="model" name="model" placeholder="Model"
+                                        value="{{ old('model', $product->spesification->model) }}">
                                     @error('model')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="type">Type</label>
+                                    <input type="text" class="form-control @error('type') is-invalid @enderror"
+                                        id="type" name="type" placeholder="type"
+                                        value="{{ old('type', $product->spesification->type) }}">
+                                    @error('type')
                                         <div class="invalid-feedback">
                                             {{ $message }}
                                         </div>
@@ -370,8 +363,8 @@
                                     <label for="serial_number">Serial Number</label>
                                     <input type="text"
                                         class="form-control @error('serial_number') is-invalid @enderror"
-                                        id="serial_number" name="serial_number" placeholder="Serial Number" required
-                                        value="{{ old('serial_number') }}">
+                                        id="serial_number" name="serial_number" placeholder="Serial Number"
+                                        value="{{ old('serial_number', $product->spesification->serial_number) }}">
                                     @error('serial_number')
                                         <div class="invalid-feedback">
                                             {{ $message }}
@@ -382,8 +375,8 @@
                                 <div class="form-group">
                                     <label for="price">Price</label>
                                     <input type="number" class="form-control @error('price') is-invalid @enderror"
-                                        id="price" name="price" placeholder="Price" required
-                                        value="{{ old('price') }}">
+                                        id="price" name="price" placeholder="Price"
+                                        value="{{ old('price', $product->spesification->price) }}">
                                     @error('price')
                                         <div class="invalid-feedback">
                                             {{ $message }}
@@ -394,7 +387,7 @@
                                 <div class="form-group">
                                     <label for="due_date">Due Date</label>
                                     <input type="date" class="form-control @error('due_date') is-invalid @enderror"
-                                        id="due_date" name="due_date" required value="{{ old('due_date') }}">
+                                        id="due_date" name="due_date" value="{{ old('due_date', $product->spesification->due_date) }}">
                                     @error('due_date')
                                         <div class="invalid-feedback">
                                             {{ $message }}
@@ -406,8 +399,8 @@
                                     <label for="purchase_date">Purchase Date</label>
                                     <input type="date"
                                         class="form-control @error('purchase_date') is-invalid @enderror"
-                                        id="purchase_date" name="purchase_date" required
-                                        value="{{ old('purchase_date') }}">
+                                        id="purchase_date" name="purchase_date"
+                                        value="{{ old('purchase_date', $product->spesification->purchase_date) }}">
                                     @error('purchase_date')
                                         <div class="invalid-feedback">
                                             {{ $message }}
@@ -419,8 +412,8 @@
                                     <label for="warranty_date">Warranty Date</label>
                                     <input type="date"
                                         class="form-control @error('warranty_date') is-invalid @enderror"
-                                        id="warranty_date" name="warranty_date" required
-                                        value="{{ old('warranty_date') }}">
+                                        id="warranty_date" name="warranty_date"
+                                        value="{{ old('warranty_date', $product->spesification->warranty_date) }}">
                                     @error('warranty_date')
                                         <div class="invalid-feedback">
                                             {{ $message }}
@@ -429,10 +422,10 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="supplier_note">Supplier Note</label>
-                                    <textarea class="form-control @error('supplier_note') is-invalid @enderror" id="supplier_note" name="supplier_note"
-                                        placeholder="Supplier Note" required>{{ old('supplier_note') }}</textarea>
-                                    @error('supplier_note')
+                                    <label for="supplier_notes">Supplier Notes</label>
+                                    <textarea class="form-control @error('supplier_notes') is-invalid @enderror" id="supplier_notes" name="supplier_notes"
+                                        placeholder="Supplier Notes">{{ old('supplier_notes', $product->spesification->supplier_notes) }}</textarea>
+                                    @error('supplier_notes')
                                         <div class="invalid-feedback">
                                             {{ $message }}
                                         </div>
@@ -444,7 +437,7 @@
                         <!-- /.card-body -->
                         <div class="card-footer mt-4">
                             <button type="submit" class="btn btn-success">Submit</button>
-                            <a href={{ route('users.index') }} class="btn btn-danger">Back</a>
+                            <a href={{ route('products.index') }} class="btn btn-danger">Back</a>
                         </div>
                     </div>
                 </form>
