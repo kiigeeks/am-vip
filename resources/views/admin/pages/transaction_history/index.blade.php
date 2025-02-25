@@ -83,7 +83,7 @@
                                             <tr>
                                                 <td>{{ $transaction->created_at }}</td>
                                                 <td>{{ $transaction->code }}</td>
-                                                <td>{{ $transaction->due_date }}</td>
+                                                <td>{{ $transaction->due_date ?? '-' }}</td>
                                                 <td>
                                                     @if ($transaction->status_transaction == 'pending')
                                                         <span class="badge d-inline-block text-center bg-warning text-dark rounded-pill text-uppercase py-2" style="min-width: 90px">Pending</span>
