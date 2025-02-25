@@ -25,16 +25,19 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
 
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             let table = $("#example1").DataTable({
                 "responsive": false,
                 "lengthChange": false,
                 "scrollX": true,
                 "searching": true,
                 "autoWidth": false,
+                "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"],
+                "order": [0, 'desc'],
             });
 
             table.buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)')
+        });
     </script>
 @endpush
 
@@ -67,8 +70,8 @@
                                 <table id="example1" class="table table-bordered table-striped">
                                     <thead>
                                         <tr>
+                                            <th>Date</th>
                                             <th>Code</th>
-                                            <th>Products</th>
                                             <th>Due Date</th>
                                             <th>Status</th>
                                             <th>Return Date</th>
@@ -76,19 +79,27 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @foreach ($products as $product)
+                                        @foreach ($transactions as $transaction)
                                             <tr>
-                                                <td>{{ $product->code }}</td>
-                                                <td>{{ $product->name }}</td>
-                                                <td class="text-capitalize">21-02-2025</td>
-                                                <td class="text-capitalize">{{ $product->status }}</td>
-                                                <td class="text-capitalize">21-02-2025</td>
-
+                                                <td>{{ $transaction->created_at }}</td>
+                                                <td>{{ $transaction->code }}</td>
+                                                <td>{{ $transaction->due_date }}</td>
+                                                <td>
+                                                    @if ($transaction->status_transaction == 'pending')
+                                                        <span class="badge d-inline-block text-center bg-warning text-dark rounded-pill text-uppercase py-2" style="min-width: 90px">Pending</span>
+                                                    @elseif ($transaction->status_transaction == 'success')
+                                                        <span class="badge d-inline-block text-center bg-success rounded-pill text-uppercase py-2" style="min-width: 90px">Success</span>
+                                                    @elseif ($transaction->status_transaction == 'returned')
+                                                        <span class="badge d-inline-block text-center bg-secondary rounded-pill text-uppercase py-2" style="min-width: 90px">Returned</span>
+                                                    @else
+                                                        <span class="badge d-inline-block text-center bg-danger rounded-pill text-uppercase py-2" style="min-width: 90px">Canceled</span>
+                                                    @endif
+                                                </td>
+                                                <td>{{ $transaction->return_date ?? '-' }}</td>
                                                 <td>
                                                     <div class="d-flex ">
-                                                        <a href="{{ route('products.show', 1) }}"
-                                                            class="btn btn-info text-light  mx-1" id="reserve">
-                                                            Reserve</a>
+                                                        <a href="" class="btn btn-primary mx-1" id="detail">
+                                                            Detail</a>
                                                     </div>
                                                 </td>
                                             </tr>
@@ -96,8 +107,8 @@
                                     </tbody>
                                     <tfoot>
                                         <tr>
+                                            <th>Date</th>
                                             <th>Code</th>
-                                            <th>Products</th>
                                             <th>Due Date</th>
                                             <th>Status</th>
                                             <th>Return Date</th>
@@ -116,8 +127,8 @@
 
 @push('addon-script')
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            document.getElementById("select_all").addEventListener("change", function() {
+        document.addEventListener("DOMContentLoaded", function () {
+            document.getElementById("select_all").addEventListener("change", function () {
                 let checkboxes = document.querySelectorAll(".product-checkbox");
                 checkboxes.forEach(checkbox => checkbox.checked = this.checked);
             });

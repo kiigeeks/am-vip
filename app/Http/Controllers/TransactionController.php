@@ -49,11 +49,10 @@ class TransactionController extends Controller
      */
     public function history()
     {
-        // $transaction = Transaction::where('user_id', Auth::user()->id)->get();
-        $transaction = Product::all();
+        $transactions = Transaction::where('user_id', Auth::user()->id)->orderBy('created_at', 'desc')->get();
         return view('admin.pages.transaction_history.index', [
             'menu' => 'Transaction History',
-            'products' => $transaction
+            'transactions' => $transactions
         ]);
     }
     public function create()
@@ -215,7 +214,7 @@ class TransactionController extends Controller
         $transactions = Transaction::where('status_transaction', 'pending')
             ->whereHas('office', function ($query) use ($selectedOffice) {
                 $query->where('id', $selectedOffice);
-            })->get();
+            })->orderBy('created_at', 'desc')->get();
 
         if ($request->ajax()) {
             return view('admin.pages.transaction.approval.partials.table', compact('transactions'))->render();
