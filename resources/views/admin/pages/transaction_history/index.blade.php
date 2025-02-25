@@ -35,22 +35,6 @@
             });
 
             table.buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)')
-
-            $("#select_all").on("change", function() {
-                let isChecked = this.checked;
-
-                table.rows().nodes().to$().find(".product-checkbox").prop("checked", isChecked);
-            });
-
-            $("#example1 tbody").on("change", ".product-checkbox", function() {
-                if (!this.checked) {
-                    $("#select_all").prop("checked", false);
-                } else if ($("#example1 tbody .product-checkbox:checked").length === table.rows().nodes()
-                    .length) {
-                    $("#select_all").prop("checked", true);
-                }
-            });
-        });
     </script>
 @endpush
 
@@ -77,7 +61,7 @@
                     <div class="col-12">
                         <div class="card">
                             <div class="card-header">
-                                <h3 class="card-title">Available Products</h3>
+                                <h3 class="card-title">List Datas</h3>
                             </div>
                             <div class="card-body ">
                                 <table id="example1" class="table table-bordered table-striped">

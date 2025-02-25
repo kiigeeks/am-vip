@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\Transaction;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +22,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        View::composer('admin.includes.sidebar', function ($view) {
+            $offices = Auth::user()->user_offices()->with('office')->get()->pluck('office.id')->toArray();
+
+            $pendingTransactions = Transaction::where('status_transaction', 'pending')
+                ->whereHas('office', function ($query) use ($offices) {
+                    $query->whereIn('id', $offices);
+                })->count();
+
+            $view->with('pendingTransactions', $pendingTransactions);
+        });
     }
 }

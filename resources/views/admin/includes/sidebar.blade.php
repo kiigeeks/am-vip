@@ -65,6 +65,9 @@
                         <i class="nav-icon bi bi-file-earmark-text"></i>
                         <p>
                             Transactions
+                            @if (Auth::user()->role != 'employee' && $pendingTransactions > 0)
+                                <span class="nav-badge badge text-bg-secondary me-3">{{ $pendingTransactions }}</span>
+                            @endif
                             <i class="nav-arrow bi bi-chevron-right"></i>
                         </p>
                     </a>
@@ -83,12 +86,15 @@
                                 <p>Transaction History</p>
                             </a>
                         </li>
-                        @if (Auth::user()->role != 'user')
+                        @if (Auth::user()->role != 'employee')
                             <li class="nav-item">
                                 <a href="{{ route('transaction.approval.index') }}"
                                     class="nav-link {{ Request::is('transaction_approval') ? 'active bg-white text-dark' : '' }}">
                                     <i class="nav-icon bi bi-circle"></i>
                                     <p>Transaction Approval</p>
+                                    @if ($pendingTransactions > 0)
+                                        <span class="nav-badge badge text-bg-secondary">{{ $pendingTransactions }}</span>
+                                    @endif
                                 </a>
                             </li>
                         @endif

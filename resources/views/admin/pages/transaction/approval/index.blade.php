@@ -92,19 +92,21 @@
                                 <table id="example1" class="table table-bordered table-striped">
                                     <thead>
                                         <tr>
+                                            <th>Date</th>
                                             <th>Code</th>
                                             <th>Name</th>
                                             <th>Status</th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="productTable">
+                                    <tbody id="transactionTable">
                                         @include('admin.pages.transaction.approval.partials.table', [
                                             'transactions' => $transactions,
                                         ])
                                     </tbody>
                                     <tfoot>
                                         <tr>
+                                            <th>Date</th>
                                             <th>Code</th>
                                             <th>Name</th>
                                             <th>Status</th>
@@ -130,6 +132,7 @@
 @push('addon-script')
     <script>
         $(document).ready(function() {
+            let transactionTable = document.getElementById("transactionTable");
             $('#officeFilter').on('change', function() {
                 let officeId = $(this).val();
                 fetch(`/transaction_approval?office_id=${officeId}`, {
@@ -137,7 +140,18 @@
                 })
                 .then(response => response.text())
                 .then(html => {
-                    $('#transactionTableBody').html(html);
+                    let table = $("#example1").DataTable();
+                    table.destroy();
+
+                    transactionTable.innerHTML = html;
+
+                    $("#example1").DataTable({
+                        "responsive": false,
+                        "lengthChange": false,
+                        "scrollX": true,
+                        "searching": true,
+                        "autoWidth": false,
+                    });
                 })
                 .catch(error => console.error('Error:', error));
             });

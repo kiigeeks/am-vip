@@ -27,6 +27,8 @@ class ProductGalleryController extends Controller
             'name' => $request->name,
             'product_id' => $request->product_id,
             'photo' => $validateData['photo'],
+            'created_at' => now(),
+            'updated_at' => now(),
         ]);
 
         if ($result) {
