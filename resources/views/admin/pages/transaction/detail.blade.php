@@ -3,88 +3,176 @@
 @section('title', 'Detail Transaction')
 
 @section('container')
-    <form action="{{ route('transaction.store') }}" method="POST" enctype="multipart/form-data">
-        @csrf
-        <input type="hidden" name='status' value="{{ $status }}">
-        <input type="hidden" name="office_id" value="{{ $officeId }}">
-        
-        @foreach ($products as $index => $product)
-            <div class="product-item">
-                <p>{{ $product->name }} ({{ $product->type }})</p>
-                <input type="file" id="productPhoto{{ $index }}" name="photos[{{ $product->id }}]" accept="image/*" max-file-size="2MB">
+
+    <div class="app-content-header">
+        <!--begin::Container-->
+        <div class="container-fluid">
+            <!--begin::Row-->
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="mb-0">{{ $menu }}</h3>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-end">
+                        <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ $menu }}</li>
+                    </ol>
+                </div>
             </div>
-        @endforeach
+            <!--end::Row-->
+        </div>
+        <!--end::Container-->
+    </div>
 
-        <button type="submit" class="btn btn-success">Save Transaction</button>
-    </form>
+    <div class="content-wrapper mt-2">
+        <section class="content">
+            <div class="container-fluid">
+                <div class="card card-secondary mb-4">
+                    <div class="card-header">
+                        <h3 class="card-title">Transaction Details</h3>
+                    </div>
+
+                    <div class="card-body container-fluid">
+                        <div class="row mb-2">
+                            <div class="col-md-6">
+                                <label class="form-label"><strong>Code</strong></label>
+                                <input type="text" class="text-capitalize form-control"
+                                    value="{{ $transaction->code ?? '-' }}" readonly>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label"><strong>Status</strong></label>
+                                <input type="text" class="text-capitalize form-control"
+                                    value="{{ $transaction->status ?? '-' }}" readonly>
+                            </div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-md-6">
+                                <label class="form-label"><strong>User ID</strong></label>
+                                <input type="text" class="text-capitalize form-control"
+                                    value="{{ $transaction->user->fullname ?? '-' }}" readonly>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label"><strong>Approve ID</strong></label>
+                                <input type="text" class="text-capitalize form-control"
+                                    value="{{ $transaction->approve_id ?? '-' }}" readonly>
+                            </div>
+                        </div>
+
+                        <div class="row mb-2">
+
+                            <div class="col-md-6">
+                                <label class="form-label"><strong>Returned Date</strong></label>
+                                <input type="date" class="form-control" value="{{ $transaction->returned_date ?? '-' }}"
+                                    readonly>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label"><strong>Due Date</strong></label>
+                                <input type="date" class="form-control" value="{{ $transaction->due_date ?? '-' }}"
+                                    readonly>
+                            </div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-md-6">
+                                <label class="form-label"><strong>Office ID</strong></label>
+                                <input type="text" class="text-capitalize form-control"
+                                    value="{{ $transaction->office->name ?? '-' }}" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label"><strong>Status Transaction</strong></label>
+                                <input type="text" class="text-capitalize form-control"
+                                    value="{{ $transaction->status_transaction ?? '-' }}" readonly>
+                            </div>
+                        </div>
+                        <div class="row mb-2">
+
+                            <div class="col-md-6">
+                                <label class="form-label"><strong>Note</strong></label>
+                                <textarea class="form-control" rows="3" readonly>{{ $transaction->note ?? '-' }}</textarea>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="card card-secondary">
+                    <div class="card-header">
+                        <h3 class="card-title">Product Details</h3>
+                    </div>
+
+                    <div class="card-body">
+                        @foreach ($detailTransactions as $detailTransaction)
+                            <h3 class="text-capitalize fw-bold mb-4">{{ $detailTransaction->product->code }} - {{ $detailTransaction->product->name }}</h3>
+
+
+                            <div class="row mb-2">
+                                <div class="col-md-6">
+                                    <label class="form-label"><strong>Is Return</strong></label>
+                                    @if ($detailTransaction->is_return == true)
+                                        <input type="text " class="form-control text-muted" value="Product Has Been Returned"
+                                            readonly>
+                                    @elseif ($detailTransaction->is_return == false)
+                                        <input type="text " class="form-control text-muted" value="Product Has Not Been Returned"
+                                            readonly>
+                                    @endif
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label"><strong>User Returned ID</strong></label>
+                                    <input type="text" class="form-control"
+                                        value="{{ $detailTransaction->user_returned_id ?? '-' }}" readonly>
+                                </div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-md-6">
+                                    <label class="form-label"><strong>Returned Date</strong></label>
+                                    <input type="text" class="form-control"
+                                        value="{{ $detailTransaction->returned_date ?? '-' }}" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label"><strong>Note</strong></label>
+                                    <input type="text" class="form-control"
+                                        value="{{ $detailTransaction->note ?? '-' }}" readonly>
+                                </div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-md-6">
+                                    <label class="form-label"><strong>Photo Returned</strong></label>
+                                    @if ($detailTransaction->photo_returned)
+                                        <img src="{{ asset('storage/' . $detailTransaction->photo_returned) }}"
+                                            alt="Returned Photo" class="img-fluid rounded mb-2 d-block"
+                                            style="max-width: 200px;">
+                                    @else
+                                        <input type="text" class="form-control text-muted" value="No photo available"
+                                            readonly>
+                                    @endif
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label"><strong>Initial Condition Photo</strong></label>
+                                    @if ($detailTransaction->photo)
+                                        <img src="{{ asset('storage/' . $detailTransaction->photo) }}"
+                                            alt="Product Photo" class="img-fluid rounded mb-2 d-block"
+                                            style="max-height: 40rem;">
+                                    @else
+                                        <input type="text" class="form-control text-muted" value="No photo available"
+                                            readonly>
+                                    @endif
+                                </div>
+                            </div>
+
+                            <hr class="my-4"> {{-- Separator for each transaction detail --}}
+                        @endforeach
+                    </div>
+
+                </div>
+
+                        <a href={{ route('transaction.approval.index') }} class="btn btn-danger my-4">Back</a>
+            </div>
+        </section>
+    </div>
 @endsection
-
-
-
-@push('scripts')
-
-<script>
-    document.getElementById('productPhoto').addEventListener('change', function(event) {
-        let file = event.target.files[0];
-
-        if (file) {
-            let img = new Image();
-            let reader = new FileReader();
-
-            reader.onload = function(e) {
-                img.onload = function() {
-                    let canvas = document.createElement('canvas');
-                    let ctx = canvas.getContext('2d');
-
-                    const MAX_WIDTH = 800; 
-                    const MAX_HEIGHT = 800; 
-
-                    let width = img.width;
-                    let height = img.height;
-
-                    if (width > height) {
-                        if (width > MAX_WIDTH) {
-                            height = Math.round(height * (MAX_WIDTH / width));
-                            width = MAX_WIDTH;
-                        }
-                    } else {
-                        if (height > MAX_HEIGHT) {
-                            width = Math.round(width * (MAX_HEIGHT / height));
-                            height = MAX_HEIGHT;
-                        }
-                    }
-
-                    canvas.width = width;
-                    canvas.height = height;
-
-                    ctx.drawImage(img, 0, 0, width, height);
-                    let resizedDataUrl = canvas.toDataURL('image/jpeg', 0.7); // You can set the quality here (0.7 for 70%)
-
-                    fetch(resizedDataUrl)
-                        .then(res => res.blob())
-                        .then(blob => {
-                            let resizedFile = new File([blob], file.name, { type: 'image/jpeg' });
-                            let formData = new FormData();
-                            formData.append('photo', resizedFile);
-                            formData.append('office_id', document.querySelector('[name="office_id"]').value);
-
-                            fetch('/your-upload-endpoint', {
-                                method: 'POST',
-                                body: formData
-                            }).then(response => response.json()).then(data => {
-                                console.log('Upload success:', data);
-                            }).catch(error => {
-                                console.error('Error uploading resized image:', error);
-                            });
-                        });
-                };
-
-                img.src = e.target.result;
-            };
-
-            reader.readAsDataURL(file);
-        }
-    });
-</script>
-
-@endpush

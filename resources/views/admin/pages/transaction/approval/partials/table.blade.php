@@ -6,7 +6,7 @@
         <td class="text-capitalize">{{ $transaction->status }}</td>
         <td>
             <div class="d-flex">
-                <a href="" class="btn btn-primary mx-1" id="detail">
+                <a href="{{ route('transactions.show', $transaction) }}" class="btn btn-primary mx-1" id="detail">
                     Detail
                 </a>
                 <form action="" method="POST" class="mx-1">

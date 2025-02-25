@@ -251,7 +251,7 @@
                         // Prepare the query parameters
                         let queryParams = result.value.products.map(product =>
                             `product_id[]=${product.id}`).join('&');
-                        let url =`{{ route('transaction.detail') }}?${queryParams}&office_id=${result.value.office_id}&status=${result.value.status}`;
+                        let url =`{{ route('transaction.confirmation') }}?${queryParams}&office_id=${result.value.office_id}&status=${result.value.status}`;
 
                         // Redirect to the URL with status and selected products as query parameters
                         window.location.href = url;

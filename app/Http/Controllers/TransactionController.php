@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DetailTransaction;
 use App\Models\Office;
 use App\Models\Product;
 use App\Models\Transaction;
@@ -164,14 +165,14 @@ class TransactionController extends Controller
 
 
 
-    public function detail(Request $request)
+    public function confirmation(Request $request)
     {
 
         $productIds = $request->input('product_id', []);
         $officeId = $request->input('office_id');
         $status = $request->input('status');
         $products = Product::whereIn('id', $productIds)->get();
-        return view('admin.pages.transaction.detail', compact('products', 'officeId', 'status'));
+        return view('admin.pages.transaction.order_confirmation', ['menu' => 'Order Confirmation', 'products' => $products, 'officeId' => $officeId, 'status' => $status]);
     }
 
     /**
@@ -179,7 +180,8 @@ class TransactionController extends Controller
      */
     public function show(Transaction $transaction)
     {
-
+        $detailTransactions = DetailTransaction::class::where('transaction_id', $transaction->id)->get();   
+        return view('admin.pages.transaction.detail', ['menu' => 'Detail Transaction', 'transaction' => $transaction, 'detailTransactions' => $detailTransactions]);
     }
 
     /**
@@ -206,7 +208,8 @@ class TransactionController extends Controller
         //
     }
 
-    public function approvalIndex(Request $request) {
+    public function approvalIndex(Request $request)
+    {
         $user = Auth::user();
         $offices = $user->user_offices()->with('office')->get()->pluck('office');
 
