@@ -4,18 +4,18 @@
         <td>{{ $transaction->code }}</td>
         <td>{{ $transaction->user->fullname }}</td>
         <td>
-            @if ($transaction->status_transaction == 'pending')
-                <span class="badge d-inline-block text-center bg-warning text-dark rounded-pill text-uppercase py-2"
-                    style="min-width: 90px">Pending</span>
-            @elseif ($transaction->status_transaction == 'success')
-                <span class="badge d-inline-block text-center bg-success rounded-pill text-uppercase py-2"
-                    style="min-width: 90px">Success</span>
-            @elseif ($transaction->status_transaction == 'returned')
+            @if ($transaction->status == 'maintenance')
+                <span class="badge d-inline-block text-center bg-warning rounded-pill text-uppercase py-2"
+                    style="min-width: 90px">{{ $transaction->status }}</span>
+            @elseif ($transaction->status == 'borrowed')
+                <span class="badge d-inline-block text-center bg-info rounded-pill text-uppercase py-2"
+                    style="min-width: 90px">{{ $transaction->status }}</span>
+            @elseif($transaction->status == 'sold')
                 <span class="badge d-inline-block text-center bg-secondary rounded-pill text-uppercase py-2"
-                    style="min-width: 90px">Returned</span>
-            @else
+                    style="min-width: 90px">{{ $transaction->status }}</span>
+            @elseif($transaction->status == 'damaged')
                 <span class="badge d-inline-block text-center bg-danger rounded-pill text-uppercase py-2"
-                    style="min-width: 90px">Canceled</span>
+                    style="min-width: 90px">{{ $transaction->status }}</span>
             @endif
         </td>
         <td>
