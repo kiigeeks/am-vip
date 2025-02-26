@@ -90,8 +90,8 @@
                         </li>
                         @if (Auth::user()->role != 'employee')
                             <li class="nav-item">
-                                <a href="{{ route('transaction.approval.index') }}"
-                                    class="nav-link d-flex align-items-center {{ Request::is('transaction_approval') ? 'active bg-white text-dark' : '' }}">
+                                <a href="{{ route('transaction_approval.index') }}"
+                                    class="nav-link d-flex align-items-center {{ Request::is('transaction_approval*') ? 'active bg-white text-dark' : '' }}">
                                     <i class="nav-icon bi bi-circle position-relative">
                                         @if ($pendingTransactions > 0)
                                         <span class="nav-badge badge text-bg-danger position-absolute p-1"
@@ -107,8 +107,8 @@
                         @endif
                         @if(Auth::user()->role != 'employee')
                             <li class="nav-item">
-                                <a href="{{ route('transaction.in.progress.index') }}"
-                                    class="nav-link {{ Request::is('transaction_in_progress') ? 'active bg-white text-dark' : '' }}">
+                                <a href="{{ route('transaction_in_progress.index') }}"
+                                    class="nav-link {{ Request::is('transaction_in_progress*') ? 'active bg-white text-dark' : '' }}">
                                     <i class="nav-icon bi bi-circle"></i>
                                     <p>Transactions In-Progress</p>
                                 </a>

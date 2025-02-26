@@ -166,8 +166,8 @@
                                 </div>
                                 <div class="col-md-6 mb-2">
                                     <label class="form-label">Note</label>
-                                    <input type="text" class="form-control"
-                                        value="{{ $detailTransaction->note ?? '-' }}" readonly>
+                                    <input type="text" class="form-control" value="{{ $detailTransaction->note ?? '-' }}"
+                                        readonly>
                                 </div>
                             </div>
                             <div class="row">
@@ -220,7 +220,7 @@
 
                 </div>
 
-
+                        <a href={{ route('transaction.approval.index') }} class="btn btn-danger my-4">Back</a>
             </div>
         </section>
     </div>
