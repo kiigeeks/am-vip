@@ -43,6 +43,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/transactions/create', [TransactionController::class, 'store'])->name('transaction.store');
     Route::get('transaction_history', [TransactionController::class, 'history'])->name('transaction.history');
     Route::get('/transaction_approval', [TransactionController::class, 'approvalIndex'])->name('transaction.approval.index');
+    Route::get('/transaction_in_progress', [TransactionController::class, 'inProgressIndex'])->name('transaction.in.progress.index');
 });
 
 Route::get('/products/public-detail/{code}', [ProductController::class, 'publicDetail'])->name('product.public.detail');

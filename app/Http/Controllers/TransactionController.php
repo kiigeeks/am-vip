@@ -37,7 +37,7 @@ class TransactionController extends Controller
         }
 
         return view('admin.pages.transaction.index', [
-            'menu' => 'Transaction',
+            'menu' => 'Transactions',
             'products' => $products,
             'offices' => $offices,
             'selectedOffice' => $selectedOffice
@@ -51,8 +51,8 @@ class TransactionController extends Controller
     public function history()
     {
         $transactions = Transaction::where('user_id', Auth::user()->id)->orderBy('created_at', 'desc')->get();
-        return view('admin.pages.transaction_history.index', [
-            'menu' => 'Transaction History',
+        return view('admin.pages.transaction.history.index', [
+            'menu' => 'Transactions History',
             'transactions' => $transactions
         ]);
     }
@@ -60,56 +60,6 @@ class TransactionController extends Controller
     {
         //
     }
-
-    // public function store(Request $request)
-    // {
-    //     $office = Office::where('id', $request->office_id)->first();
-
-    //     $initial = null;
-    //     if ($request->status == 'maintenance') {
-    //         $initial = 'MTC';
-    //     } else if ($request->status == 'borrowed') {
-    //         $initial = 'BRW';
-    //     } else if ($request->status == 'sold') {
-    //         $initial = 'SLD';
-    //     } else if ($request->status == 'damaged') {
-    //         $initial = 'DMG';
-    //     }
-
-    //     $transaction = Transaction::count();
-
-    //     $code = $office->code . '-' . $initial . '-' . now()->format('Y') . '-' . now()->format('m') . '-' . str_pad($transaction + 1, 4, '0', STR_PAD_LEFT);
-
-    //     DB::beginTransaction();
-
-    //     try {
-    //         $transaction = Transaction::create([
-    //             'code' => $code,
-    //             'status' => $request->status,
-    //             'user_id' => Auth::id(),
-    //             'office_id' => $request->office_id,
-    //             'created_at' => now(),
-    //             'updated_at' => now(),
-    //         ]);
-
-    //         foreach ($request->products as $product) {
-    //             DB::table('detail_transactions')->insert([
-    //                 'transaction_id' => $transaction->id,
-    //                 'product_id' => $product['id'],
-    //                 'created_at' => now(),
-    //                 'updated_at' => now(),
-    //             ]);
-    //         }
-
-    //         DB::commit();
-
-    //         return response()->json(['status' => 'success', 'message' => 'Transaction created successfully.']);
-    //     } catch (Exception $e) {
-    //         DB::rollBack();
-    //         return response()->json(['status' => 'error', 'message' => 'Failed to create transaction.']);
-    //     }
-    // }
-
 
     public function store(Request $request)
     {
@@ -127,7 +77,7 @@ class TransactionController extends Controller
             $initial = 'DMG';
         }
 
-        $transactionCount = Transaction::count();
+        $transactionCount = Transaction::where('office_id', $request->office_id)->count();
         $code = $office->code . '-' . $initial . '-' . now()->format('Y') . '-' . now()->format('m') . '-' . str_pad($transactionCount + 1, 4, '0', STR_PAD_LEFT);
 
         $transaction = Transaction::create([
@@ -224,7 +174,33 @@ class TransactionController extends Controller
         }
 
         return view('admin.pages.transaction.approval.index', [
-            'menu' => 'Transaction Approval',
+            'menu' => 'Transactions Approval',
+            'transactions' => $transactions,
+            'offices' => $offices,
+            'selectedOffice' => $selectedOffice
+        ]);
+    }
+
+    public function inProgressIndex(Request $request)
+    {
+        $user = Auth::user();
+        $offices = $user->user_offices()->with('office')->get()->pluck('office');
+
+        $selectedOffice = $request->input('office_id', $offices->first()->id ?? null);
+
+        $transactions = Transaction::where('returned_date', null)
+            ->whereIn('status', ['maintenance', 'borrowed'])
+            ->where('status_transaction', 'success')
+            ->whereHas('office', function ($query) use ($selectedOffice) {
+                $query->where('id', $selectedOffice);
+            })->orderBy('created_at', 'desc')->get();
+
+        if ($request->ajax()) {
+            return view('admin.pages.transaction.inprogress.partials.table', compact('transactions'))->render();
+        }
+
+        return view('admin.pages.transaction.inprogress.index', [
+            'menu' => 'Transactions In-Progress',
             'transactions' => $transactions,
             'offices' => $offices,
             'selectedOffice' => $selectedOffice
