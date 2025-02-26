@@ -36,7 +36,7 @@
                             @csrf
                             <div class="card-body">
                                 <div class="row">
-                                    <div class="col-md-6">
+                                    <div class="col-md-6 mb-2">
                                         <div class="form-group">
                                             <label for="name">Product Name</label>
                                             <input type="text" class="form-control @error('name') is-invalid @enderror"
@@ -48,7 +48,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-6">
+                                    <div class="col-md-6 mb-2">
                                         <div class="form-group">
                                             <label for="photo">Photo</label>
                                             <input type="file" class="form-control @error('photo') is-invalid @enderror"
@@ -60,7 +60,7 @@
                                     </div>
                                 </div>
 
-                                <div class="form-group mt-2">
+                                <div class="form-group">
                                     <label for="description">Description</label>
                                     <textarea class="form-control @error('description') is-invalid @enderror" id="description" name="description"
                                         placeholder="Product Description">{{ old('description') }}</textarea>
@@ -69,8 +69,8 @@
                                     @enderror
                                 </div>
 
-                                <div class="row mt-2">
-                                    <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-6 mb-2">
                                         <div class="form-group">
                                             <label for="categorySelect">Select a Category:</label>
                                             <select class="form-control @error('category_id') is-invalid @enderror" id="categorySelect" name="category_id">
@@ -87,7 +87,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-6">
+                                    <div class="col-md-6 mb-2">
                                         <div class="form-group">
                                             <label for="officeSelect">Select an Office:</label>
                                             <select class="form-control @error('office_id') is-invalid @enderror" id="officeSelect" name="office_id">
@@ -105,7 +105,7 @@
                                     </div>
                                 </div>
 
-                                <div class="form-group mt-2">
+                                <div class="form-group">
                                     <label for="product_type">Type</label>
                                     <select class="form-control @error('product_type') is-invalid @enderror" id="product_type"
                                         name="product_type" required>
@@ -120,7 +120,7 @@
                                     @enderror
                                 </div>
 
-                                <div class="form-group mt-2">
+                                <div class="form-group">
                                     <label for="status">Status</label>
                                     <select class="form-control @error('status') is-invalid @enderror" id="status" name="status" required>
                                         <option value="">Choose Status</option>
@@ -136,7 +136,7 @@
                                 </div>
 
                                 @if (Auth::user()->role == 'superadmin' || Auth::user()->role == 'manager')
-                                    <div class="form-group mt-2">
+                                    <div class="form-group">
                                         <label for="is_active">Is Active</label>
                                         <select class="form-control @error('is_active') is-invalid @enderror" id="is_active" name="is_active" required>
                                             <option value="1" {{ old('is_active') == '1' ? 'selected' : '' }}>Yes</option>
@@ -148,7 +148,7 @@
                                 <h3 class="my-4">Specification</h3>
                                 <div class="row">
                                     @foreach (['merk', 'type', 'model', 'serial_number', 'price', 'due_date', 'purchase_date', 'warranty_date'] as $field)
-                                        <div class="col-md-6 mt-2">
+                                        <div class="col-md-6 mb-2">
                                             <div class="form-group">
                                                 <label for="{{ $field }}">{{ ucfirst(str_replace('_', ' ', $field)) }}</label>
                                                 <input 
@@ -166,7 +166,7 @@
                                     @endforeach
                                 </div>
 
-                                <div class="form-group mt-2">
+                                <div class="form-group">
                                     <label for="supplier_notes">Supplier Notes</label>
                                     <textarea class="form-control @error('supplier_notes') is-invalid @enderror" id="supplier_notes"
                                         name="supplier_notes">{{ old('supplier_notes') }}</textarea>

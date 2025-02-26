@@ -33,65 +33,65 @@
                     </div>
 
                     <div class="card-body container-fluid">
-                        <div class="row mb-2">
-                            <div class="col-md-6">
-                                <label class="form-label"><strong>Code</strong></label>
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">Code</label>
                                 <input type="text" class="text-capitalize form-control"
                                     value="{{ $transaction->code ?? '-' }}" readonly>
                             </div>
 
-                            <div class="col-md-6">
-                                <label class="form-label"><strong>Status</strong></label>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">Status</label>
                                 <input type="text" class="text-capitalize form-control"
                                     value="{{ $transaction->status ?? '-' }}" readonly>
                             </div>
                         </div>
 
-                        <div class="row mb-2">
-                            <div class="col-md-6">
-                                <label class="form-label"><strong>User ID</strong></label>
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">User ID</label>
                                 <input type="text" class="text-capitalize form-control"
                                     value="{{ $transaction->user->fullname ?? '-' }}" readonly>
                             </div>
 
-                            <div class="col-md-6">
-                                <label class="form-label"><strong>Approve ID</strong></label>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">Approve ID</label>
                                 <input type="text" class="text-capitalize form-control"
                                     value="{{ $transaction->approve_id ?? '-' }}" readonly>
                             </div>
                         </div>
 
-                        <div class="row mb-2">
+                        <div class="row">
 
-                            <div class="col-md-6">
-                                <label class="form-label"><strong>Returned Date</strong></label>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">Returned Date</label>
                                 <input type="date" class="form-control" value="{{ $transaction->returned_date ?? '-' }}"
                                     readonly>
                             </div>
 
-                            <div class="col-md-6">
-                                <label class="form-label"><strong>Due Date</strong></label>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">Due Date</label>
                                 <input type="date" class="form-control" value="{{ $transaction->due_date ?? '-' }}"
                                     readonly>
                             </div>
                         </div>
 
-                        <div class="row mb-2">
-                            <div class="col-md-6">
-                                <label class="form-label"><strong>Office ID</strong></label>
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">Office ID</label>
                                 <input type="text" class="text-capitalize form-control"
                                     value="{{ $transaction->office->name ?? '-' }}" readonly>
                             </div>
-                            <div class="col-md-6">
-                                <label class="form-label"><strong>Status Transaction</strong></label>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">Status Transaction</label>
                                 <input type="text" class="text-capitalize form-control"
                                     value="{{ $transaction->status_transaction ?? '-' }}" readonly>
                             </div>
                         </div>
-                        <div class="row mb-2">
+                        <div class="row">
 
-                            <div class="col-md-6">
-                                <label class="form-label"><strong>Note</strong></label>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">Note</label>
                                 <textarea class="form-control" rows="3" readonly>{{ $transaction->note ?? '-' }}</textarea>
                             </div>
                         </div>
@@ -109,9 +109,9 @@
                             <h3 class="text-capitalize fw-bold mb-4">{{ $detailTransaction->product->code }} - {{ $detailTransaction->product->name }}</h3>
 
 
-                            <div class="row mb-2">
-                                <div class="col-md-6">
-                                    <label class="form-label"><strong>Is Return</strong></label>
+                            <div class="row">
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Is Return</label>
                                     @if ($detailTransaction->is_return == true)
                                         <input type="text " class="form-control text-muted" value="Product Has Been Returned"
                                             readonly>
@@ -120,43 +120,43 @@
                                             readonly>
                                     @endif
                                 </div>
-                                <div class="col-md-6">
-                                    <label class="form-label"><strong>User Returned ID</strong></label>
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">User Returned ID</label>
                                     <input type="text" class="form-control"
                                         value="{{ $detailTransaction->user_returned_id ?? '-' }}" readonly>
                                 </div>
                             </div>
 
-                            <div class="row mb-2">
-                                <div class="col-md-6">
-                                    <label class="form-label"><strong>Returned Date</strong></label>
+                            <div class="row">
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Returned Date</label>
                                     <input type="text" class="form-control"
                                         value="{{ $detailTransaction->returned_date ?? '-' }}" readonly>
                                 </div>
-                                <div class="col-md-6">
-                                    <label class="form-label"><strong>Note</strong></label>
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Note</label>
                                     <input type="text" class="form-control"
                                         value="{{ $detailTransaction->note ?? '-' }}" readonly>
                                 </div>
                             </div>
 
-                            <div class="row mb-2">
-                                <div class="col-md-6">
-                                    <label class="form-label"><strong>Photo Returned</strong></label>
+                            <div class="row">
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Photo Returned</label>
                                     @if ($detailTransaction->photo_returned)
                                         <img src="{{ asset('storage/' . $detailTransaction->photo_returned) }}"
-                                            alt="Returned Photo" class="img-fluid rounded mb-2 d-block"
+                                            alt="Returned Photo" class="img-fluid rounded d-block"
                                             style="max-width: 200px;">
                                     @else
                                         <input type="text" class="form-control text-muted" value="No photo available"
                                             readonly>
                                     @endif
                                 </div>
-                                <div class="col-md-6">
-                                    <label class="form-label"><strong>Initial Condition Photo</strong></label>
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Initial Condition Photo</label>
                                     @if ($detailTransaction->photo)
                                         <img src="{{ asset('storage/' . $detailTransaction->photo) }}"
-                                            alt="Product Photo" class="img-fluid rounded mb-2 d-block"
+                                            alt="Product Photo" class="img-fluid rounded d-block"
                                             style="max-height: 40rem;">
                                     @else
                                         <input type="text" class="form-control text-muted" value="No photo available"

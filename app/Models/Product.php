@@ -41,7 +41,7 @@ class Product extends Model
         return $this->hasMany(DetailTransaction::class);
     }
 
-    public function spesification(){
+    public function specification(){
         return $this->hasOne(Specification::class);
     }
 }

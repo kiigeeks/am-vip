@@ -60,7 +60,7 @@
                                     </label>
                                     <input type="file" id="productPhoto{{ $index }}"
                                         class="form-control @error('photo') is-invalid @enderror"
-                                        name="photos[{{ $product->id }}]" accept="image/*" max-file-size="2MB">
+                                        name="photos[{{ $product->id }}]" accept="image/*" max-file-size="2MB" required>
                                 </div>
                             @endforeach
                             <button type="submit" class="btn btn-success">Submit</button>

@@ -59,16 +59,18 @@
                         </li>
                     </ul>
                 </li>
-                <li
-                    class="nav-item {{ Request::is('transaction*') ? 'menu-open' : '' }}">
+                <li class="nav-item {{ Request::is('transaction*') ? 'menu-open' : '' }}">
                     <a href="#" class="d-flex align-items-center nav-link">
-                        <i class="nav-icon bi bi-file-earmark-text"></i>
-                            Transactions
+                        <i class="nav-icon bi bi-file-earmark-text position-relative">
                             @if (Auth::user()->role != 'employee' && $pendingTransactions > 0)
-                                <span class="nav-badge badge text-bg-secondary " style="margin-right: 1.3rem">{{ $pendingTransactions }}</span>
+                                <span class="nav-badge badge text-bg-secondary position-absolute p-1"
+                                    style="font-size: 0.65rem; font-style: normal; bottom: 0.4rem; left: 0.6rem;">{{ $pendingTransactions }}</span>
                             @endif
-                            <i class="nav-arrow bi bi-chevron-right"></i>
+                        </i>
+                        <p>Transactions</p>
+                        <i class="nav-arrow bi bi-chevron-right"></i>
                     </a>
+
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
                             <a href="{{ route('transactions.index') }}"
@@ -88,13 +90,17 @@
                             <li class="nav-item">
                                 <a href="{{ route('transaction.approval.index') }}"
                                     class="nav-link d-flex align-items-center {{ Request::is('transaction_approval') ? 'active bg-white text-dark' : '' }}">
-                                    <i class="nav-icon bi bi-circle"></i>
+                                    <i class="nav-icon bi bi-circle position-relative">
+                                        @if ($pendingTransactions > 0)
+                                            <span class="nav-badge badge text-bg-secondary position-absolute p-1"
+                                                style="font-size: 0.65rem; font-style: normal; bottom: 0.4rem; left:0.6rem ">{{ $pendingTransactions }}</span>
+                                        @endif
+                                    </i>
                                     <p>Transaction Approval</p>
-                                    @if ($pendingTransactions > 0)
-                                        <span class="nav-badge badge text-bg-secondary">{{ $pendingTransactions }}</span>
-                                    @endif
                                 </a>
                             </li>
+
+
                         @endif
                     </ul>
                 </li>
