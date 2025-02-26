@@ -119,7 +119,7 @@
                                 <td>{{ $transaction->created_at }}</td>
                                 <td>
                                 <a
-                                href="pages/examples/invoice.html"
+                                href="{{ route('transactions.show', $transaction) }}"
                                 class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">{{ $transaction->code }}</a>
                                 </td>
                                 <td>{{ $transaction->user->fullname }}</td>

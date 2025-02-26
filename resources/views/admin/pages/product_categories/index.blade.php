@@ -93,10 +93,10 @@
                                                 <td>{{ $category->slug }}</td>
                                                 <td>{{ $category->description }}</td>
                                                 <td>
-                                                    @if($category->is_active == true)
-                                                        <span class="badge bg-success rounded-pill">ACTIVE</span>
+                                                    @if ($category->is_active == true)
+                                                        <span class="badge d-inline-block text-center bg-success rounded-pill py-2" style="min-width: 90px">ACTIVE</span>
                                                     @else
-                                                        <span class="badge bg-danger rounded-pill">INACTIVE</span>
+                                                        <span class="badge d-inline-block text-center bg-danger rounded-pill py-2" style="min-width: 90px">INACTIVE</span>
                                                     @endif
                                                 </td>
                                                 <td>
