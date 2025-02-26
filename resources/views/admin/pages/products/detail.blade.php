@@ -93,7 +93,7 @@
 
                     <!--begin::Footer-->
                     <div class="modal-footer">
-                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <button type="submit" class="btn btn-success">Submit</button>
                         <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
                     </div>
                     <!--end::Footer-->
@@ -454,7 +454,7 @@
 
                         <!-- /.card-body -->
                         <div class="card-footer mt-4">
-                            <button type="submit" class="btn btn-success">Submit</button>
+                            <button type="submit" class="btn btn-primary">Update</button>
                             <a href={{ route('products.index') }} class="btn btn-danger">Back</a>
                         </div>
                     </div>

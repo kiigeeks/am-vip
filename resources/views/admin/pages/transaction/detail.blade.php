@@ -2,7 +2,37 @@
 
 @section('title', 'Detail Transaction')
 
+@push('styles')
+    <style>
+        .gallery-photo:hover {
+            transform: scale(0.95);
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+@endpush
 @section('container')
+
+    <div class="modal fade" id="viewPhotoModal" tabindex="-1" aria-labelledby="viewPhotoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <!-- Header -->
+                <div class="modal-header">
+                    <h5 class="modal-title" id="viewPhotoModalLabel">Product Gallery</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Body -->
+                <div class="modal-body text-center">
+                    <img id="modalPhoto" src="" class="img-fluid rounded" style="max-width: 80%; height: auto;"
+                        alt="Photo Preview">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div class="app-content-header">
         <!--begin::Container-->
@@ -106,18 +136,19 @@
 
                     <div class="card-body">
                         @foreach ($detailTransactions as $detailTransaction)
-                            <h3 class="text-capitalize fw-bold mb-4">{{ $detailTransaction->product->code }} - {{ $detailTransaction->product->name }}</h3>
+                            <h3 class="text-capitalize fw-bold mb-4">{{ $detailTransaction->product->code }} -
+                                {{ $detailTransaction->product->name }}</h3>
 
 
                             <div class="row">
                                 <div class="col-md-6 mb-2">
                                     <label class="form-label">Is Return</label>
                                     @if ($detailTransaction->is_return == true)
-                                        <input type="text " class="form-control text-muted" value="Product Has Been Returned"
-                                            readonly>
+                                        <input type="text " class="form-control text-muted"
+                                            value="Product Has Been Returned" readonly>
                                     @elseif ($detailTransaction->is_return == false)
-                                        <input type="text " class="form-control text-muted" value="Product Has Not Been Returned"
-                                            readonly>
+                                        <input type="text " class="form-control text-muted"
+                                            value="Product Has Not Been Returned" readonly>
                                     @endif
                                 </div>
                                 <div class="col-md-6 mb-2">
@@ -139,40 +170,83 @@
                                         value="{{ $detailTransaction->note ?? '-' }}" readonly>
                                 </div>
                             </div>
+                            <div class="row">
+                                <div class="col-12 mb-2 d-flex flex-column">
+                                    <label class="form-label">Photo Returned</label>
+                                    <form class="photoUploadForm mb-2"
+                                        action="{{ route('transaction.store.returnedPhoto') }}" method="POST"
+                                        enctype="multipart/form-data" id="photoUploadForm">
+                                        @csrf
+                                        <input type="hidden" name="detail_transaction_id"
+                                            value="{{ $detailTransaction->id }}">
+
+                                        <input type="file"
+                                            class="form-control @error('photo') is-invalid @enderror returnedPhoto"
+                                            name="returned_photo" accept="image/*" required id="returnedPhotoInput">
+                                    </form>
+                                </div>
+                            </div>
+
 
                             <div class="row">
-                                <div class="col-md-6 mb-2">
-                                    <label class="form-label">Photo Returned</label>
-                                    @if ($detailTransaction->photo_returned)
-                                        <img src="{{ asset('storage/' . $detailTransaction->photo_returned) }}"
-                                            alt="Returned Photo" class="img-fluid rounded d-block"
-                                            style="max-width: 200px;">
-                                    @else
-                                        <input type="text" class="form-control text-muted" value="No photo available"
-                                            readonly>
-                                    @endif
+                                <div class="col-md-6 mb-4 d-flex flex-column align-items-start justify-content-center">
+                                    <label class="form-label">Returned Photo</label>
+                                    <img src="{{ asset('storage/' . $detailTransaction->photo_returned) }}"
+                                        class="gallery-photo rounded shadow-sm"
+                                        style="height: 20rem; object-fit: contain; transition: transform 0.3s ease-in-out; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);"
+                                        data-photo="{{ asset('storage/' . $detailTransaction->photo_returned) }}"
+                                        data-bs-toggle="modal" data-bs-target="#viewPhotoModal">
                                 </div>
-                                <div class="col-md-6 mb-2">
+                                <div class="col-md-6 mb-4 d-flex flex-column align-items-start justify-content-center">
                                     <label class="form-label">Initial Condition Photo</label>
                                     @if ($detailTransaction->photo)
                                         <img src="{{ asset('storage/' . $detailTransaction->photo) }}"
-                                            alt="Product Photo" class="img-fluid rounded d-block"
-                                            style="max-height: 40rem;">
+                                            class="gallery-photo rounded shadow-sm"
+                                            style="height: 20rem; object-fit: contain; transition: transform 0.3s ease-in-out; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);"
+                                            data-photo="{{ asset('storage/' . $detailTransaction->photo) }}"
+                                            data-bs-toggle="modal" data-bs-target="#viewPhotoModal">
                                     @else
-                                        <input type="text" class="form-control text-muted" value="No photo available"
-                                            readonly>
+                                        <div class="text-center bg-light p-4 rounded shadow-sm">
+                                            <p class="text-muted mb-0">No photo available</p>
+                                        </div>
                                     @endif
                                 </div>
                             </div>
 
-                            <hr class="my-4"> {{-- Separator for each transaction detail --}}
+                            <hr class="my-4">
                         @endforeach
+                        <a href={{ route('transaction.approval.index') }} class=" btn btn-danger my-4 updateBtn">Back</a>
                     </div>
 
                 </div>
 
-                        <a href={{ route('transaction.approval.index') }} class="btn btn-danger my-4">Back</a>
+
             </div>
         </section>
     </div>
 @endsection
+
+@push('addon-script')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Image gallery modal
+            document.querySelectorAll(".gallery-photo").forEach(photo => {
+                photo.addEventListener("click", function() {
+                    let imageUrl = this.getAttribute("data-photo");
+                    document.getElementById("modalPhoto").setAttribute("src", imageUrl);
+                });
+            });
+
+            // Auto-submit form when returned photo is selected
+            const returnedPhotoInput = document.getElementById('returnedPhotoInput');
+            if (returnedPhotoInput) {
+                returnedPhotoInput.addEventListener('change', function() {
+                    const photoUploadForm = document.querySelector('.photoUploadForm');
+                    if (photoUploadForm) {
+                        photoUploadForm.submit(); // Auto-submit the form
+                    }
+                });
+            }
+        });
+    </script>
+@endpush

@@ -45,7 +45,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/transaction_history', [TransactionController::class, 'history'])->name('transaction.history');
     Route::get('/transaction_approval', [TransactionController::class, 'approvalIndex'])->name('transaction.approval.index');
     Route::get('/transaction_in_progress', [TransactionController::class, 'inProgressIndex'])->name('transaction.in.progress.index');
-
+    Route::post('/transaction_store_returned_photo',[TransactionController::class, 'storeReturnedPhoto'])->name('transaction.store.returnedPhoto');
     Route::get('/pending-transactions-count', [UtilityController::class, 'pendingTransactionsCount'])->name('pending-transactions-count');
 
 });

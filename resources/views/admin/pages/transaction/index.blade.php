@@ -308,6 +308,7 @@
                         };
                     }
                 }).then(result => {
+                   
                     if (result.isConfirmed) {
                         // Prepare the query parameters
                         let queryParams = result.value.products.map(product =>

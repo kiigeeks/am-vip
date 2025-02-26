@@ -56,8 +56,8 @@ class TransactionController extends Controller
         $selectedOffice = $request->input('office_id', $offices->first()->id ?? null);
 
         $transactions = Transaction::whereHas('office', function ($query) use ($selectedOffice) {
-                $query->where('id', $selectedOffice);
-            })->orderBy('created_at', 'desc')->get();
+            $query->where('id', $selectedOffice);
+        })->orderBy('created_at', 'desc')->get();
 
         if ($request->ajax()) {
             return view('admin.pages.transaction.history.partials.table', compact('transactions'))->render();
@@ -77,6 +77,7 @@ class TransactionController extends Controller
 
     public function store(Request $request)
     {
+
         $photos = $request->file('photos');
         $office = Office::where('id', $request->office_id)->first();
         $initial = null;
@@ -99,7 +100,7 @@ class TransactionController extends Controller
             'status' => $request->status,
             'user_id' => Auth::id(),
             'office_id' => $request->office_id,
-            'due_date' => $request->due_date,   
+            'due_date' => $request->due_date,
             'created_at' => now(),
             'updated_at' => now(),
         ]);
@@ -129,20 +130,48 @@ class TransactionController extends Controller
 
 
 
+    public function storeReturnedPhoto(Request $request)
+    {
+        $user_id = Auth::user()->id;
+        $detailTransaction_id = $request->detail_transaction_id;
+        $photo = $request->file('returned_photo');
+        $manager = new ImageManager(new Driver());
+        $image = $manager->read($photo);
+        $encodedImage = $image->encodeByMediaType('image/jpeg', progressive: true, quality: 60);
+        $filename = 'transactions/' . uniqid() . '.jpg';
+        Storage::disk('public')->put($filename, $encodedImage);
+        $photoPath = $filename;
+
+        $product = DetailTransaction::where('id', $detailTransaction_id)->update([
+            'photo_returned' => $photoPath,
+            'user_returned_id' => $user_id,
+            'returned_date' => now(),
+        ]);
+
+        if ($product) {
+            return redirect()->back()->with('success', 'Product updated successfully');
+        } else {
+            throw new \Exception('Failed to insert data');
+        }
+    }
+
     public function confirmation(Request $request)
     {
-
         $productIds = $request->input('product_id', []);
         $officeId = $request->input('office_id');
         $status = $request->input('status');
         $due_date = $request->input('due_date');
         $products = Product::whereIn('id', $productIds)->get();
-        return view('admin.pages.transaction.order_confirmation', 
-        ['menu' => 'Order Confirmation', 
-        'products' => $products, 
-        'officeId' => $officeId, 
-        'status' => $status, 
-        'due_date'=>$due_date]);
+        return view(
+            'admin.pages.transaction.order_confirmation',
+            [
+                'menu' => 'Order Confirmation',
+                'products' => $products,
+                'officeId' => $officeId,
+                'status' => $status,
+                'due_date' => $due_date
+            ]
+        );
     }
 
     /**
@@ -150,9 +179,17 @@ class TransactionController extends Controller
      */
     public function show(Transaction $transaction)
     {
-        $detailTransactions = DetailTransaction::class::where('transaction_id', $transaction->id)->get();   
-        return view('admin.pages.transaction.detail', ['menu' => 'Detail Transaction', 'transaction' => $transaction, 'detailTransactions' => $detailTransactions]);
+        $detailTransactions = DetailTransaction::class::where('transaction_id', $transaction->id)->get();
+        return view(
+            'admin.pages.transaction.detail',
+            [
+                'menu' => 'Detail Transaction',
+                'transaction' => $transaction,
+                'detailTransactions' => $detailTransactions
+            ]
+        );
     }
+
 
     /**
      * Show the form for editing the specified resource.
