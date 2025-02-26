@@ -17,7 +17,7 @@
             <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu" data-accordion="false">
                 <li class="nav-item">
                     <a href="{{ route('dashboard') }}"
-                        class="nav-link {{ Request::is('/') || Request::is('dashboard') ? 'active bg-white text-dark bg-white text-dark' : '' }}">
+                        class="nav-link  {{ Request::is('/') || Request::is('dashboard') ? 'active bg-white text-dark bg-white text-dark' : '' }}">
                         <i class="nav-icon bi bi-speedometer"></i>
                         <p>
                             Dashboard
@@ -61,15 +61,13 @@
                 </li>
                 <li
                     class="nav-item {{ Request::is('transaction*') ? 'menu-open' : '' }}">
-                    <a href="#" class="nav-link">
+                    <a href="#" class="d-flex align-items-center nav-link">
                         <i class="nav-icon bi bi-file-earmark-text"></i>
-                        <p>
                             Transactions
                             @if (Auth::user()->role != 'employee' && $pendingTransactions > 0)
-                                <span class="nav-badge badge text-bg-secondary me-3">{{ $pendingTransactions }}</span>
+                                <span class="nav-badge badge text-bg-secondary " style="margin-right: 1.3rem">{{ $pendingTransactions }}</span>
                             @endif
                             <i class="nav-arrow bi bi-chevron-right"></i>
-                        </p>
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
@@ -89,7 +87,7 @@
                         @if (Auth::user()->role != 'employee')
                             <li class="nav-item">
                                 <a href="{{ route('transaction.approval.index') }}"
-                                    class="nav-link {{ Request::is('transaction_approval') ? 'active bg-white text-dark' : '' }}">
+                                    class="nav-link d-flex align-items-center {{ Request::is('transaction_approval') ? 'active bg-white text-dark' : '' }}">
                                     <i class="nav-icon bi bi-circle"></i>
                                     <p>Transaction Approval</p>
                                     @if ($pendingTransactions > 0)

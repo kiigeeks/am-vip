@@ -21,8 +21,8 @@
       <!--begin::User Menu Dropdown-->
       <li class="nav-item dropdown user-menu">
           <a href="#" class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown">
-              <div class="avatar-initials d-flex align-items-center justify-content-center me-md-2" style="width: 35px;
-                height: 35px;
+              <div class="avatar-initials d-flex align-items-center justify-content-center me-md-2" style="width: 40px;
+                height: 40px;
                 background-color: #ffffff; /* Putih */
                 color: #007bff; /* Biru */
                 font-weight: bold;
