@@ -167,15 +167,15 @@
     </div>
 
     <div class="container-fluid ">
-        {{-- Spec --}}
         <div class=" app-content-header">
             <div class="d-flex align-items-center justify-content-between">
-                <h3 class="mb-0">Specification</h3>
+                <h3 class="mb-0">{{ old('name', $product->name) }}</h3>
                 <a href="#" class="btn btn-success" style="width: auto;" data-bs-toggle="modal"
                     data-bs-target="#qrModal">
                     <i class="bi-qr-code fs-4"></i>
                 </a>
             </div>
+            
         </div>
         <div class=" app-content mb-5">
             <!-- Details Section -->

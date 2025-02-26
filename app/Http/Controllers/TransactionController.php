@@ -85,6 +85,7 @@ class TransactionController extends Controller
             'status' => $request->status,
             'user_id' => Auth::id(),
             'office_id' => $request->office_id,
+            'due_date' => $request->due_date,   
             'created_at' => now(),
             'updated_at' => now(),
         ]);
@@ -120,8 +121,14 @@ class TransactionController extends Controller
         $productIds = $request->input('product_id', []);
         $officeId = $request->input('office_id');
         $status = $request->input('status');
+        $due_date = $request->input('due_date');
         $products = Product::whereIn('id', $productIds)->get();
-        return view('admin.pages.transaction.order_confirmation', ['menu' => 'Order Confirmation', 'products' => $products, 'officeId' => $officeId, 'status' => $status]);
+        return view('admin.pages.transaction.order_confirmation', 
+        ['menu' => 'Order Confirmation', 
+        'products' => $products, 
+        'officeId' => $officeId, 
+        'status' => $status, 
+        'due_date'=>$due_date]);
     }
 
     /**

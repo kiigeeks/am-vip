@@ -54,7 +54,7 @@
                     {{-- Spec --}}
                     <div class="app-content-header">
                         <div class="d-flex align-items-center justify-content-between">
-                            <h3 class="mb-0">Specification</h3>
+                            <h3 class="mb-0">{{ old('name', $product->name) }}</h3>
                         </div>
                     </div>
                     <div class="app-content  ">
@@ -347,7 +347,6 @@
                                         </div>
                                     </div>
                             </form>
-                            <button class="btn btn-warning text-nowrap"><i class="bi bi-cart me-2"></i>Order</button>
                         </div>
                     </div>
             </div>
@@ -494,50 +493,6 @@
                     document.getElementById("modalPhoto").setAttribute("src", imageUrl);
                 });
             });
-
-            let orderButton = document.querySelector(".btn-warning");
-            orderButton.addEventListener("click", function() {
-                event.preventDefault();
-                let selectedProducts = [];
-                    selectedProducts.push(@json($product));
-                Swal.fire({
-                    title: "Konfirmasi Transaksi",
-                    icon: "warning",
-                    html: `
-            <p>Apakah Anda ingin membuat transaksi ini?</p>
-            <ul>
-                ${selectedProducts.map(product => `<li>${product.code} - ${product.name} (${product.type})</li>`).join('')}
-            </ul>
-            <select id="transactionStatus" class="swal2-select">
-                <option value="maintenance">Maintenance</option>
-                <option value="borrowed">Borrowed</option>
-                <option value="sold">Sold</option>
-                <option value="damaged">Damaged</option>
-            </select>
-        `,
-                    showCancelButton: true,
-                    confirmButtonText: "Lanjutkan",
-                    cancelButtonText: "Batal",
-                    preConfirm: () => {
-                        let transactionStatus = document.getElementById("transactionStatus")
-                            .value;
-                        return {
-                            products: selectedProducts,
-                            status: transactionStatus,
-                            office_id: @json($product->office_id)
-                        };
-                    }
-                }).then(result => {
-                    if (result.isConfirmed) {
-                        let queryParams = result.value.products.map(product =>
-                            `product_id[]=${product.id}`).join('&');
-                        let url =
-                            `{{ route('transaction.confirmation') }}?${queryParams}&office_id=${result.value.office_id}&status=${result.value.status}`;
-                        window.location.href = url;
-                    }
-                });
-            });
-
         });
     </script>
 @endpush

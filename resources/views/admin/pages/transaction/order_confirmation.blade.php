@@ -33,25 +33,36 @@
                     <div class="card-body">
                         <form action="{{ route('transaction.store') }}" method="POST" enctype="multipart/form-data">
                             @csrf
-                            <input type="hidden" name='status' value="{{ $status }}">
-                            <label class="fw-light">Status:
-                            @if ($status == 'available')
-                                <span class="badge ms-2 d-inline-block text-center bg-success rounded-3 text-uppercase py-2"
-                                    style="min-width: 90px">{{ $status }}</span>
-                            @elseif ($status == 'maintenance')
-                                <span class="badge ms-2 d-inline-block text-center bg-warning rounded-3 text-uppercase py-2"
-                                    style="min-width: 90px">{{ $status }}</span>
-                            @elseif ($status == 'borrowed')
-                                <span class="badge ms-2 d-inline-block text-center bg-info rounded-3 text-uppercase py-2"
-                                    style="min-width: 90px">{{ $status }}</span>
-                            @elseif($status == 'sold')
-                                <span class="badge ms-2 d-inline-block text-center bg-secondary rounded-3 text-uppercase py-2"
-                                    style="min-width: 90px">{{ $status }}</span>
-                            @elseif($status == 'damaged')
-                                <span class="badge ms-2 d-inline-block text-center bg-danger rounded-3 text-uppercase py-2"
-                                    style="min-width: 90px">{{ $status }}</span>
-                            @endif
-                            </label>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <input type="hidden" name='status' value="{{ $status }}">
+                                    <label class="fw-light">Status:
+                                        @if ($status == 'maintenance')
+                                            <span
+                                                class="badge ms-2 d-inline-block text-center bg-warning rounded-3 text-uppercase py-2"
+                                                style="min-width: 90px">{{ $status }}</span>
+                                        @elseif ($status == 'borrowed')
+                                            <span
+                                                class="badge ms-2 d-inline-block text-center bg-info rounded-3 text-uppercase py-2"
+                                                style="min-width: 90px">{{ $status }}</span>
+                                        @elseif($status == 'sold')
+                                            <span
+                                                class="badge ms-2 d-inline-block text-center bg-secondary rounded-3 text-uppercase py-2"
+                                                style="min-width: 90px">{{ $status }}</span>
+                                        @elseif($status == 'damaged')
+                                            <span
+                                                class="badge ms-2 d-inline-block text-center bg-danger rounded-3 text-uppercase py-2"
+                                                style="min-width: 90px">{{ $status }}</span>
+                                        @endif
+                                    </label>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                <label for="due_date">Tanggal Pengembalian:</label>
+                                <input type="date" name="due_date" value ="{{ $due_date }}" id="" readonly
+                                    class="form-control" style="width: fit-content">
+                                </div>
+                            </div>
+
 
                             <input type="hidden" name="office_id" value="{{ $officeId }}">
                             @foreach ($products as $index => $product)
@@ -64,7 +75,7 @@
                                 </div>
                             @endforeach
                             <button type="submit" class="btn btn-success">Submit</button>
-                            <a href="{{ route('products.index') }}" class="btn btn-danger">Back</a>
+                            <a href="{{ route('transactions.index') }}" class="btn btn-danger">Back</a>
                         </form>
                     </div>
 

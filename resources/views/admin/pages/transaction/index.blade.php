@@ -218,32 +218,93 @@
                     return;
                 }
 
-                // Show confirmation modal for selecting transaction status
                 Swal.fire({
                     title: "Konfirmasi Transaksi",
                     icon: "warning",
                     html: `
-            <p>Apakah Anda ingin membuat transaksi ini?</p>
-            <ul>
-                ${selectedProducts.map(product => `<li>${product.code} - ${product.name} (${product.type})</li>`).join('')}
-            </ul>
-            <select id="transactionStatus" class="swal2-select">
-                <option value="maintenance">Maintenance</option>
-                <option value="borrowed">Borrowed</option>
-                <option value="sold">Sold</option>
-                <option value="damaged">Damaged</option>
-            </select>
+            <style>
+                        .swal2-html-container {
+                            text-align: center; 
+                        }
+                        .product-list {
+                            background: #f8f9fa;
+                            padding: 10px;
+                            border-radius: 8px;
+                            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+                            margin-bottom: 10px;
+                            display: inline-block;
+                            text-align: left;
+                        }
+                        .swal-label, .swal2-select, .swal2-input {
+                            display: block;
+                            margin: 10px auto; 
+                            text-align: center;
+                        }
+                        #dueDateContainer {
+                            margin-top: 15px;
+                            padding: 10px;
+                            text-align: center;
+                        }
+                        .swal2-select, .swal2-input {
+                            width: 80%; /* Perkecil agar terlihat rapi */
+                            max-width: 300px; /* Batasi lebar maksimal */
+                        }
+                    </style>
+
+                    <p style="font-size: 16px; font-weight: 500;">Apakah Anda ingin membuat transaksi ini?</p>
+
+                    <div class="product-list">
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            ${selectedProducts.map(product => `<li>✅ ${product.code} - ${product.name} (${product.type})</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <label for="transactionStatus" class="swal-label">Pilih Status:</label>
+                    <select id="transactionStatus" class="swal2-select">
+                        <option value="maintenance">Maintenance</option>
+                        <option value="borrowed">Borrowed</option>
+                        <option value="sold">Sold</option>
+                        <option value="damaged">Damaged</option>
+                    </select>
+
+                    <div id="dueDateContainer">
+                        <label for="dueDate" class="swal-label">Pilih Tanggal Pengembalian:</label>
+                        <input type="date" id="dueDate" class="swal2-input">
+                    </div>
+
         `,
                     showCancelButton: true,
                     confirmButtonText: "Lanjutkan",
                     cancelButtonText: "Batal",
+                    didOpen: () => {
+                        let statusSelect = document.getElementById("transactionStatus");
+                        let dueDateContainer = document.getElementById("dueDateContainer");
+
+                        statusSelect.addEventListener("change", function() {
+                            if (this.value === "maintenance" || this.value ===
+                                "borrowed") {
+                                dueDateContainer.style.display = "block";
+                            } else {
+                                dueDateContainer.style.display = "none";
+                            }
+                        });
+                    },
                     preConfirm: () => {
                         let transactionStatus = document.getElementById("transactionStatus")
                             .value;
+                        let dueDate = document.getElementById("dueDate").value;
+
+                        if ((transactionStatus === "maintenance" || transactionStatus ===
+                                "borrowed") && !dueDate) {
+                            Swal.showValidationMessage("Silakan pilih tanggal pengembalian!");
+                            return false;
+                        }
+
                         return {
                             products: selectedProducts,
                             status: transactionStatus,
-                            office_id: officeId
+                            office_id: officeId,
+                            due_date: dueDate
                         };
                     }
                 }).then(result => {
@@ -251,8 +312,12 @@
                         // Prepare the query parameters
                         let queryParams = result.value.products.map(product =>
                             `product_id[]=${product.id}`).join('&');
-                        let url =`{{ route('transaction.confirmation') }}?${queryParams}&office_id=${result.value.office_id}&status=${result.value.status}`;
-
+                        let url =
+                            `{{ route('transaction.confirmation') }}?${queryParams}&office_id=${result.value.office_id}&status=${result.value.status}`;
+                        if (result.value.status === "maintenance" || result.value.status ===
+                            "borrowed") {
+                            url += `&due_date=${result.value.due_date}`;
+                        }
                         // Redirect to the URL with status and selected products as query parameters
                         window.location.href = url;
                     }
