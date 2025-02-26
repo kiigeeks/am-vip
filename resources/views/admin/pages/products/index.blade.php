@@ -103,6 +103,7 @@
                                             <th>Code</th>
                                             <th>Name</th>
                                             <th>Office</th>
+                                            <th>Availability</th>
                                             <th>Status</th>
                                             <th>Action</th>
                                         </tr>
@@ -122,6 +123,8 @@
                                                     @else
                                                         <span class="badge d-inline-block text-center bg-danger rounded-pill py-2" style="min-width: 90px">INACTIVE</span>
                                                     @endif
+                                                </td>
+                                                <td>
                                                     @if ($product->status == 'available')
                                                         <span
                                                             class="badge d-inline-block text-center bg-success rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
@@ -155,6 +158,7 @@
                                             <th>Code</th>
                                             <th>Name</th>
                                             <th>Office</th>
+                                            <th>Availability</th>
                                             <th>Status</th>
                                             <th>Action</th>
                                         </tr>
