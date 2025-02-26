@@ -76,3 +76,28 @@
         });
     </script>
 @endif
+<script>
+    function updatePendingTransactions() {
+        $.ajax({
+            url: "{{ route('pending-transactions-count') }}",
+            type: "GET",
+            success: function (data) {
+                let count = data.pendingTransactions;
+
+                let badge = $(".nav-badge");
+                if (count > 0) {
+                    badge.text(count).show();
+                } else {
+                    badge.hide();
+                }
+            },
+            error: function () {
+                console.error("Failed to fetch pending transactions.");
+            }
+        });
+    }
+
+    updatePendingTransactions();
+
+    setInterval(updatePendingTransactions, 5000);
+</script>

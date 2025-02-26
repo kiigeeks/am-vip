@@ -48,12 +48,26 @@ class TransactionController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function history()
+    public function history(Request $request)
     {
-        $transactions = Transaction::where('user_id', Auth::user()->id)->orderBy('created_at', 'desc')->get();
+        $user = Auth::user();
+        $offices = $user->user_offices()->with('office')->get()->pluck('office');
+
+        $selectedOffice = $request->input('office_id', $offices->first()->id ?? null);
+
+        $transactions = Transaction::whereHas('office', function ($query) use ($selectedOffice) {
+                $query->where('id', $selectedOffice);
+            })->orderBy('created_at', 'desc')->get();
+
+        if ($request->ajax()) {
+            return view('admin.pages.transaction.history.partials.table', compact('transactions'))->render();
+        }
+
         return view('admin.pages.transaction.history.index', [
             'menu' => 'Transactions History',
-            'transactions' => $transactions
+            'transactions' => $transactions,
+            'offices' => $offices,
+            'selectedOffice' => $selectedOffice
         ]);
     }
     public function create()

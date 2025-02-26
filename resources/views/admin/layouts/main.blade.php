@@ -29,6 +29,7 @@
         @include('admin.includes.footer')
     </div>
 
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     @stack('scripts')
     @include('admin.includes.scripts')
     @stack('addon-script')

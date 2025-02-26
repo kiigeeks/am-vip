@@ -92,7 +92,7 @@
             <!--end::Row-->
             @if (Auth::user()->role != 'employee')
                 <!--begin::Latest Transactions Widget-->
-                <div class="card">
+                <div class="card mb-2">
                     <div class="card-header">
                     <h3 class="card-title">Transactions Awaiting Approval</h3>
                     <div class="card-tools">
@@ -165,6 +165,81 @@
                 </div>
                 <!-- /.card -->
             @endif
+            <!--begin::Latest Transactions Widget-->
+            <div class="card">
+                <div class="card-header">
+                <h3 class="card-title">Expiring Products</h3>
+                <div class="card-tools">
+                    <button type="button" class="btn btn-tool" data-lte-toggle="card-collapse">
+                    <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
+                    <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
+                    </button>
+                </div>
+                </div>
+                @if ($expiring_products->count() > 0)
+                    <!-- /.card-header -->
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table m-0">
+                                <thead>
+                                    <tr>
+                                    <th>Due Date</th>
+                                    <th>Code</th>
+                                    <th>Name</th>
+                                    <th>Office</th>
+                                    <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($expiring_products as $product)
+                                        <tr>
+                                            <td>{{ $product->specification->due_date }}</td>
+                                            <td>
+                                            <a
+                                            href="{{ route('products.show', $product) }}"
+                                            class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">{{ $product->code }}</a>
+                                            </td>
+                                            <td>{{ $product->name }}</td>
+                                            <td>{{ $product->office->name }}</td>
+                                            <td>
+                                                @if ($product->status == 'available')
+                                                    <span
+                                                        class="badge d-inline-block text-center bg-success rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
+                                                @elseif ($product->status == 'maintenance')
+                                                    <span
+                                                        class="badge d-inline-block text-center bg-warning rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
+                                                @elseif ($product->status == 'borrowed')
+                                                    <span
+                                                        class="badge d-inline-block text-center bg-info rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
+                                                @elseif($product->status == 'sold')
+                                                    <span
+                                                        class="badge d-inline-block text-center bg-secondary rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
+                                                @elseif($product->status == 'damaged')
+                                                    <span
+                                                        class="badge d-inline-block text-center bg-danger rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
+                                                @endif
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    <!-- /.table-responsive -->
+                    </div>
+                    <!-- /.card-body -->
+                @else
+                    <div class="card-body items-center">
+                        <p class="text-center">No data available</p>
+                    </div>
+                @endif
+                <div class="card-footer clearfix">
+                <a href="{{ route('products.index') }}" class="btn btn-sm btn-secondary float-end">
+                    View All Products
+                </a>
+                </div>
+                <!-- /.card-footer -->
+            </div>
+            <!-- /.card -->
         </div>
         <!--end::Container-->
     </div>

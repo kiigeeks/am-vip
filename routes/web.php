@@ -9,6 +9,7 @@ use App\Http\Controllers\PublicController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserOfficeController;
+use App\Http\Controllers\UtilityController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -41,9 +42,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/transaction_confirmation', [TransactionController::class,'confirmation'])->name('transaction.confirmation');
     Route::get('/transactions', [TransactionController::class, 'index'])->name('transactions.index');
     Route::post('/transactions/create', [TransactionController::class, 'store'])->name('transaction.store');
-    Route::get('transaction_history', [TransactionController::class, 'history'])->name('transaction.history');
+    Route::get('/transaction_history', [TransactionController::class, 'history'])->name('transaction.history');
     Route::get('/transaction_approval', [TransactionController::class, 'approvalIndex'])->name('transaction.approval.index');
     Route::get('/transaction_in_progress', [TransactionController::class, 'inProgressIndex'])->name('transaction.in.progress.index');
+
+    Route::get('/pending-transactions-count', [UtilityController::class, 'pendingTransactionsCount'])->name('pending-transactions-count');
+
 });
 
 Route::get('/products/public-detail/{code}', [ProductController::class, 'publicDetail'])->name('product.public.detail');
