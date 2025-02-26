@@ -157,7 +157,7 @@
                         </div>
                     @endif
                     <div class="card-footer clearfix">
-                    <a href="{{ route('transaction.approval.index') }}" class="btn btn-sm btn-secondary float-end">
+                    <a href="{{ route('transaction_approval.index') }}" class="btn btn-sm btn-secondary float-end">
                         View All Pending Transactions
                     </a>
                     </div>
@@ -166,6 +166,7 @@
                 <!-- /.card -->
             @endif
             <!--begin::Latest Transactions Widget-->
+            
             <div class="card">
                 <div class="card-header">
                 <h3 class="card-title">Expiring Products</h3>

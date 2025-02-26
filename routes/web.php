@@ -6,6 +6,7 @@ use App\Http\Controllers\ProductCategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductGalleryController;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\TransactionApprovalController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserOfficeController;
@@ -30,20 +31,22 @@ Route::controller(AuthController::class)->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('/', [PublicController::class, 'index'])->name('dashboard'); 
-    Route::resource('/offices', OfficeController::class); 
+    Route::get('/', [PublicController::class, 'index'])->name('dashboard');
+    Route::resource('/offices', OfficeController::class);
     Route::resource('/product_categories', ProductCategoryController::class);
-    Route::resource('/product_galleries', ProductGalleryController::class); 
-    Route::resource('/products', ProductController::class); 
+    Route::resource('/product_galleries', ProductGalleryController::class);
+    Route::resource('/products', ProductController::class);
     Route::get('/print-qr', [ProductController::class, 'printQr'])->name('print.qr');
-    Route::resource('/users', UserController::class); 
+    Route::resource('/users', UserController::class);
     Route::resource('/user_office', UserOfficeController::class);
     Route::resource('/transactions', TransactionController::class);
-    Route::get('/transaction_confirmation', [TransactionController::class,'confirmation'])->name('transaction.confirmation');
+    Route::get('/transaction_confirmation', [TransactionController::class, 'confirmation'])->name('transaction.confirmation');
     Route::get('/transactions', [TransactionController::class, 'index'])->name('transactions.index');
     Route::post('/transactions/create', [TransactionController::class, 'store'])->name('transaction.store');
     Route::get('/transaction_history', [TransactionController::class, 'history'])->name('transaction.history');
-    Route::get('/transaction_approval', [TransactionController::class, 'approvalIndex'])->name('transaction.approval.index');
+    Route::post('/transaction_approval/{transaction}/accept', [TransactionApprovalController::class, 'accept'])->name('transaction_approval.accept');
+    Route::post('/transaction_approval/{transaction}/reject', [TransactionApprovalController::class, 'reject'])->name('transaction_approval.reject');
+    Route::resource('/transaction_approval', TransactionApprovalController::class);
     Route::get('/transaction_in_progress', [TransactionController::class, 'inProgressIndex'])->name('transaction.in.progress.index');
 
     Route::get('/pending-transactions-count', [UtilityController::class, 'pendingTransactionsCount'])->name('pending-transactions-count');

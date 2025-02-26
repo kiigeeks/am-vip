@@ -149,7 +149,7 @@ class TransactionController extends Controller
      * Display the specified resource.
      */
     public function show(Transaction $transaction)
-    {
+    {   
         $detailTransactions = DetailTransaction::class::where('transaction_id', $transaction->id)->get();   
         return view('admin.pages.transaction.detail', ['menu' => 'Detail Transaction', 'transaction' => $transaction, 'detailTransactions' => $detailTransactions]);
     }
@@ -176,30 +176,6 @@ class TransactionController extends Controller
     public function destroy(Transaction $transaction)
     {
         //
-    }
-
-    public function approvalIndex(Request $request)
-    {
-        $user = Auth::user();
-        $offices = $user->user_offices()->with('office')->get()->pluck('office');
-
-        $selectedOffice = $request->input('office_id', $offices->first()->id ?? null);
-
-        $transactions = Transaction::where('status_transaction', 'pending')
-            ->whereHas('office', function ($query) use ($selectedOffice) {
-                $query->where('id', $selectedOffice);
-            })->orderBy('created_at', 'desc')->get();
-
-        if ($request->ajax()) {
-            return view('admin.pages.transaction.approval.partials.table', compact('transactions'))->render();
-        }
-
-        return view('admin.pages.transaction.approval.index', [
-            'menu' => 'Transactions Approval',
-            'transactions' => $transactions,
-            'offices' => $offices,
-            'selectedOffice' => $selectedOffice
-        ]);
     }
 
     public function inProgressIndex(Request $request)

@@ -106,7 +106,8 @@
 
                     <div class="card-body">
                         @foreach ($detailTransactions as $detailTransaction)
-                            <h3 class="text-capitalize fw-bold mb-4">{{ $detailTransaction->product->code }} - {{ $detailTransaction->product->name }}</h3>
+                            <h3 class="text-capitalize fw-bold mb-4">{{ $detailTransaction->product->code }} -
+                                {{ $detailTransaction->product->name }}</h3>
 
 
                             <div class="row">
@@ -135,8 +136,8 @@
                                 </div>
                                 <div class="col-md-6 mb-2">
                                     <label class="form-label">Note</label>
-                                    <input type="text" class="form-control"
-                                        value="{{ $detailTransaction->note ?? '-' }}" readonly>
+                                    <input type="text" class="form-control" value="{{ $detailTransaction->note ?? '-' }}"
+                                        readonly>
                                 </div>
                             </div>
 
@@ -144,23 +145,19 @@
                                 <div class="col-md-6 mb-2">
                                     <label class="form-label">Photo Returned</label>
                                     @if ($detailTransaction->photo_returned)
-                                        <img src="{{ asset('storage/' . $detailTransaction->photo_returned) }}"
-                                            alt="Returned Photo" class="img-fluid rounded d-block"
-                                            style="max-width: 200px;">
+                                        <img src="{{ asset('storage/' . $detailTransaction->photo_returned) }}" alt="Returned Photo"
+                                            class="img-fluid rounded d-block" style="max-width: 200px;">
                                     @else
-                                        <input type="text" class="form-control text-muted" value="No photo available"
-                                            readonly>
+                                        <input type="text" class="form-control text-muted" value="No photo available" readonly>
                                     @endif
                                 </div>
                                 <div class="col-md-6 mb-2">
                                     <label class="form-label">Initial Condition Photo</label>
                                     @if ($detailTransaction->photo)
-                                        <img src="{{ asset('storage/' . $detailTransaction->photo) }}"
-                                            alt="Product Photo" class="img-fluid rounded d-block"
-                                            style="max-height: 40rem;">
+                                        <img src="{{ asset('storage/' . $detailTransaction->photo) }}" alt="Product Photo"
+                                            class="img-fluid rounded d-block" style="max-height: 40rem;">
                                     @else
-                                        <input type="text" class="form-control text-muted" value="No photo available"
-                                            readonly>
+                                        <input type="text" class="form-control text-muted" value="No photo available" readonly>
                                     @endif
                                 </div>
                             </div>
@@ -170,8 +167,7 @@
                     </div>
 
                 </div>
-
-                        <a href={{ route('transaction.approval.index') }} class="btn btn-danger my-4">Back</a>
+                <a href={{ route('transactions.index') }} class="btn btn-danger my-4">Back</a>
             </div>
         </section>
     </div>
