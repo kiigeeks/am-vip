@@ -85,9 +85,18 @@ class ProductController extends Controller
         $office = Office::where('id', $request->office_id)->first();
         $category = ProductCategory::where('id', $request->category_id)->first();
         
-        $count = Product::count();
+        $lastProduct = Product::where('code', 'LIKE', $office->code . '-%-' . now()->format('y') . '-%')
+            ->orderByRaw("CAST(SUBSTRING_INDEX(code, '-', -1) AS UNSIGNED) DESC") 
+            ->first();
 
-        $code = $office->code . '-' . $category->code . '-' . now()->format('y') . '-' . str_pad($count + 1, 4, '0', STR_PAD_LEFT);
+        if ($lastProduct) {
+            $lastCode = explode('-', $lastProduct->code);
+            $lastNumber = intval(end($lastCode)); 
+        } else {
+            $lastNumber = 0; 
+        }
+
+        $code = $office->code . '-' . $category->code . '-' . now()->format('y') . '-' . str_pad($lastNumber + 1, 4, '0', STR_PAD_LEFT);
 
         DB::beginTransaction();
 
@@ -160,8 +169,30 @@ class ProductController extends Controller
                 $validateData['photo'] = $product->photo;
             }            
 
+            $code = $product->code;
+
+            //Update Code
+            if($product->office_id != $request->office_id  || $product->category_id != $request->category_id) {
+                $office = Office::where('id', $request->office_id)->first();
+                $category = ProductCategory::where('id', $request->category_id)->first();
+                        
+                $lastProduct = Product::where('code', 'LIKE', $office->code . '-%-' . now()->format('y') . '-%')
+                    ->orderByRaw("CAST(SUBSTRING_INDEX(code, '-', -1) AS UNSIGNED) DESC") 
+                    ->first();
+
+                if ($lastProduct) {
+                    $lastCode = explode('-', $lastProduct->code);
+                    $lastNumber = intval(end($lastCode)); 
+                } else {
+                    $lastNumber = 0; 
+                }
+
+                $code = $office->code . '-' . $category->code . '-' . now()->format('y') . '-' . str_pad($lastNumber + 1, 4, '0', STR_PAD_LEFT);
+            }
+
             $product->update([
                 'name' => $request->name,
+                'code' => $code,
                 'photo' => $validateData['photo'],
                 'category_id' => $request->category_id,
                 'office_id' => $request->office_id,

@@ -83,7 +83,7 @@
                             <a href="{{ route('transaction.history') }}"
                                 class="nav-link {{ Request::is('transaction_history') ? 'active bg-white text-dark' : '' }}">
                                 <i class="nav-icon bi bi-circle"></i>
-                                <p>Transaction History</p>
+                                <p>Transactions History</p>
                             </a>
                         </li>
                         @if (Auth::user()->role != 'employee')
@@ -96,11 +96,28 @@
                                                 style="font-size: 0.65rem; font-style: normal; bottom: 0.4rem; left:0.6rem ">{{ $pendingTransactions }}</span>
                                         @endif
                                     </i>
-                                    <p>Transaction Approval</p>
+                                    <p>Transactions Approval</p>
                                 </a>
                             </li>
 
-
+                        @endif
+                        @if(Auth::user()->role != 'employee')
+                            <li class="nav-item">
+                                <a href="{{ route('transaction.in.progress.index') }}"
+                                    class="nav-link {{ Request::is('transaction_in_progress') ? 'active bg-white text-dark' : '' }}">
+                                    <i class="nav-icon bi bi-circle"></i>
+                                    <p>Transactions In-Progress</p>
+                                </a>
+                            </li>
+                        @endif
+                        @if(Auth::user()->role != 'employee')
+                            <li class="nav-item">
+                                <a href="{{ route('transaction.in.progress.index') }}"
+                                    class="nav-link {{ Request::is('transaction_in_progress') ? 'active bg-white text-dark' : '' }}">
+                                    <i class="nav-icon bi bi-circle"></i>
+                                    <p>Transactions In-Progress</p>
+                                </a>
+                            </li>
                         @endif
                     </ul>
                 </li>

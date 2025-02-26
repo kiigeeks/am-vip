@@ -90,73 +90,81 @@
                 <!--end::Col-->
             </div>
             <!--end::Row-->
-            <!--begin::Latest Order Widget-->
-            <div class="card">
-                <div class="card-header">
-                <h3 class="card-title">Latest Transactions</h3>
-                <div class="card-tools">
-                    <button type="button" class="btn btn-tool" data-lte-toggle="card-collapse">
-                    <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
-                    <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
-                    </button>
+            @if (Auth::user()->role != 'employee')
+                <!--begin::Latest Transactions Widget-->
+                <div class="card">
+                    <div class="card-header">
+                    <h3 class="card-title">Transactions Awaiting Approval</h3>
+                    <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-lte-toggle="card-collapse">
+                        <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
+                        <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
+                        </button>
+                    </div>
+                    </div>
+                    @if ($transactions->count() > 0)
+                        <!-- /.card-header -->
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table m-0">
+                                    <thead>
+                                        <tr>
+                                        <th>Date</th>
+                                        <th>Code</th>
+                                        <th>Name</th>
+                                        <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($transactions as $transaction)
+                                            <tr>
+                                                <td>{{ $transaction->created_at }}</td>
+                                                <td>
+                                                <a
+                                                href="{{ route('transactions.show', $transaction) }}"
+                                                class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">{{ $transaction->code }}</a>
+                                                </td>
+                                                <td>{{ $transaction->user->fullname }}</td>
+                                                <td>
+                                                    @if ($transaction->status == 'available')
+                                                        <span
+                                                            class="badge d-inline-block text-center bg-success rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $transaction->status }}</span>
+                                                    @elseif ($transaction->status == 'maintenance')
+                                                        <span
+                                                            class="badge d-inline-block text-center bg-warning rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $transaction->status }}</span>
+                                                    @elseif ($transaction->status == 'borrowed')
+                                                        <span
+                                                            class="badge d-inline-block text-center bg-info rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $transaction->status }}</span>
+                                                    @elseif($transaction->status == 'sold')
+                                                        <span
+                                                            class="badge d-inline-block text-center bg-secondary rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $transaction->status }}</span>
+                                                    @elseif($transaction->status == 'damaged')
+                                                        <span
+                                                            class="badge d-inline-block text-center bg-danger rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $transaction->status }}</span>
+                                                    @endif
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        <!-- /.table-responsive -->
+                        </div>
+                        <!-- /.card-body -->
+                    @else
+                        <div class="card-body items-center">
+                            <p class="text-center">No data available</p>
+                        </div>
+                    @endif
+                    <div class="card-footer clearfix">
+                    <a href="{{ route('transaction.approval.index') }}" class="btn btn-sm btn-secondary float-end">
+                        View All Pending Transactions
+                    </a>
+                    </div>
+                    <!-- /.card-footer -->
                 </div>
-                </div>
-                <!-- /.card-header -->
-                <div class="card-body p-0">
-                <div class="table-responsive">
-                    <table class="table m-0">
-                    <thead>
-                        <tr>
-                        <th>Date</th>
-                        <th>Code</th>
-                        <th>Name</th>
-                        <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($transactions as $transaction)
-                            <tr>
-                                <td>{{ $transaction->created_at }}</td>
-                                <td>
-                                <a
-                                href="{{ route('transactions.show', $transaction) }}"
-                                class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">{{ $transaction->code }}</a>
-                                </td>
-                                <td>{{ $transaction->user->fullname }}</td>
-                                <td>
-                                    @if ($transaction->status == 'available')
-                                        <span
-                                            class="badge d-inline-block text-center bg-success rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $transaction->status }}</span>
-                                    @elseif ($transaction->status == 'maintenance')
-                                        <span
-                                            class="badge d-inline-block text-center bg-warning rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $transaction->status }}</span>
-                                    @elseif ($transaction->status == 'borrowed')
-                                        <span
-                                            class="badge d-inline-block text-center bg-info rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $transaction->status }}</span>
-                                    @elseif($transaction->status == 'sold')
-                                        <span
-                                            class="badge d-inline-block text-center bg-secondary rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $transaction->status }}</span>
-                                    @elseif($transaction->status == 'damaged')
-                                        <span
-                                            class="badge d-inline-block text-center bg-danger rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $transaction->status }}</span>
-                                    @endif
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                    </table>
-                </div>
-                <!-- /.table-responsive -->
-                </div>
-                <!-- /.card-body -->
-                <div class="card-footer clearfix">
-                <a href="{{ route('transaction.approval.index') }}" class="btn btn-sm btn-secondary float-end">
-                    View All Pending Transactions
-                </a>
-                </div>
-                <!-- /.card-footer -->
-            </div>
-            <!-- /.card -->
+                <!-- /.card -->
+            @endif
         </div>
         <!--end::Container-->
     </div>
