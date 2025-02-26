@@ -1,6 +1,6 @@
 @extends('admin.layouts.main')
 
-@section('title', 'Products')
+@section('title', 'Transactions')
 
 @push('scripts')
     <!-- DataTables CSS -->
@@ -25,14 +25,13 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
 
     <script>
-        $(document).ready(function () {
+        $(document).ready(function() {
             let table = $("#example1").DataTable({
                 "responsive": false,
                 "lengthChange": false,
                 "scrollX": true,
                 "searching": true,
                 "autoWidth": false,
-                "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"],
                 "order": [0, 'desc'],
             });
 
@@ -42,8 +41,11 @@
 @endpush
 
 @section('container')
+    <!--begin::App Content Header-->
     <div class="app-content-header">
+        <!--begin::Container-->
         <div class="container-fluid">
+            <!--begin::Row-->
             <div class="row">
                 <div class="col-sm-6">
                     <h3 class="mb-0">{{ $menu }}</h3>
@@ -55,82 +57,106 @@
                     </ol>
                 </div>
             </div>
+            <!--end::Row-->
         </div>
+        <!--end::Container-->
     </div>
+    <!--end::App Content Header-->
+
+    <!-- Content Wrapper. Contains page content -->
     <div class="content-wrapper mt-2">
         <section class="content">
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-12">
                         <div class="card">
-                            <div class="card-header">
-                                <h3 class="card-title">List Datas</h3>
+                            <!-- card header -->
+                            <div class="card-header d-flex justify-content-between align-items-center ">
+                                    <h3 class="card-title">List Datas</h3>
+                                <div class="d-flex gap-2 " style="position: absolute; right: 10px;">
+                                    <div class="form-group position-relative">
+                                        <select id="officeFilter" class="form-control pe-4" style="padding-inline-start: 35px">
+                                            @foreach ($offices as $office)
+                                                <option value="{{ $office->id }}"
+                                                    {{ $selectedOffice == $office->id ? 'selected' : '' }}>
+                                                    {{ $office->name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                        <i class="bi bi-funnel position-absolute"
+                                            style="top: 50%; left: 10px; transform: translateY(-50%); font-size: 1.2rem; color: #6c757d;"></i>
+                                    </div>
+                                </div>
                             </div>
+                            <!-- /.card-header -->
                             <div class="card-body ">
                                 <table id="example1" class="table table-bordered table-striped">
                                     <thead>
                                         <tr>
                                             <th>Date</th>
                                             <th>Code</th>
+                                            <th>Name</th>
                                             <th>Due Date</th>
                                             <th>Status</th>
-                                            <th>Returned Date</th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
-                                    <tbody>
-                                        @foreach ($transactions as $transaction)
-                                            <tr>
-                                                <td>{{ $transaction->created_at }}</td>
-                                                <td>{{ $transaction->code }}</td>
-                                                <td>{{ $transaction->due_date ?? '-' }}</td>
-                                                <td>
-                                                    @if ($transaction->status_transaction == 'pending')
-                                                        <span class="badge d-inline-block text-center bg-warning text-dark rounded-pill text-uppercase py-2" style="min-width: 90px">Pending</span>
-                                                    @elseif ($transaction->status_transaction == 'success')
-                                                        <span class="badge d-inline-block text-center bg-success rounded-pill text-uppercase py-2" style="min-width: 90px">Success</span>
-                                                    @elseif ($transaction->status_transaction == 'returned')
-                                                        <span class="badge d-inline-block text-center bg-secondary rounded-pill text-uppercase py-2" style="min-width: 90px">Returned</span>
-                                                    @else
-                                                        <span class="badge d-inline-block text-center bg-danger rounded-pill text-uppercase py-2" style="min-width: 90px">Canceled</span>
-                                                    @endif
-                                                </td>
-                                                <td>{{ $transaction->return_date ?? '-' }}</td>
-                                                <td>
-                                                    <div class="d-flex ">
-                                                        <a href="" class="btn btn-primary mx-1" id="detail">
-                                                            Detail</a>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        @endforeach
+                                    <tbody id="transactionTable">
+                                        @include('admin.pages.transaction.history.partials.table', [
+                                            'transactions' => $transactions,
+                                        ])
                                     </tbody>
                                     <tfoot>
                                         <tr>
                                             <th>Date</th>
                                             <th>Code</th>
+                                            <th>Name</th>
                                             <th>Due Date</th>
                                             <th>Status</th>
-                                            <th>Returned Date</th>
                                             <th>Action</th>
                                         </tr>
                                     </tfoot>
                                 </table>
                             </div>
+                            <!-- /.card-body -->
                         </div>
+                        <!-- /.card -->
                     </div>
+                    <!-- /.col -->
                 </div>
+                <!-- /.row -->
             </div>
+            <!-- /.container-fluid -->
         </section>
+        <!-- /.content -->
     </div>
 @endsection
 
 @push('addon-script')
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            document.getElementById("select_all").addEventListener("change", function () {
-                let checkboxes = document.querySelectorAll(".product-checkbox");
-                checkboxes.forEach(checkbox => checkbox.checked = this.checked);
+        $(document).ready(function() {
+            let transactionTable = document.getElementById("transactionTable");
+            $('#officeFilter').on('change', function() {
+                let officeId = $(this).val();
+                fetch(`/transaction_history?office_id=${officeId}`, {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                })
+                .then(response => response.text())
+                .then(html => {
+                    let table = $("#example1").DataTable();
+                    table.destroy();
+
+                    transactionTable.innerHTML = html;
+
+                    $("#example1").DataTable({
+                        "responsive": false,
+                        "lengthChange": false,
+                        "scrollX": true,
+                        "searching": true,
+                        "autoWidth": false,
+                    });
+                })
+                .catch(error => console.error('Error:', error));
             });
         });
     </script>

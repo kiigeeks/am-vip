@@ -63,8 +63,10 @@
                     <a href="#" class="d-flex align-items-center nav-link">
                         <i class="nav-icon bi bi-file-earmark-text position-relative">
                             @if (Auth::user()->role != 'employee' && $pendingTransactions > 0)
-                                <span class="nav-badge badge text-bg-secondary position-absolute p-1"
-                                    style="font-size: 0.65rem; font-style: normal; bottom: 0.4rem; left: 0.6rem;">{{ $pendingTransactions }}</span>
+                            <span class="nav-badge badge text-bg-danger position-absolute p-1"
+                                style="font-size: 0.65rem; font-style: normal; bottom: 0.4rem; left: 0.6rem;">
+                                {{ $pendingTransactions }}
+                            </span>
                             @endif
                         </i>
                         <p>Transactions</p>
@@ -92,23 +94,16 @@
                                     class="nav-link d-flex align-items-center {{ Request::is('transaction_approval') ? 'active bg-white text-dark' : '' }}">
                                     <i class="nav-icon bi bi-circle position-relative">
                                         @if ($pendingTransactions > 0)
-                                            <span class="nav-badge badge text-bg-secondary position-absolute p-1"
-                                                style="font-size: 0.65rem; font-style: normal; bottom: 0.4rem; left:0.6rem ">{{ $pendingTransactions }}</span>
+                                        <span class="nav-badge badge text-bg-danger position-absolute p-1"
+                                            style="font-size: 0.65rem; font-style: normal; bottom: 0.4rem; left: 0.6rem;">
+                                            {{ $pendingTransactions }}
+                                        </span>
                                         @endif
                                     </i>
                                     <p>Transactions Approval</p>
                                 </a>
                             </li>
 
-                        @endif
-                        @if(Auth::user()->role != 'employee')
-                            <li class="nav-item">
-                                <a href="{{ route('transaction.in.progress.index') }}"
-                                    class="nav-link {{ Request::is('transaction_in_progress') ? 'active bg-white text-dark' : '' }}">
-                                    <i class="nav-icon bi bi-circle"></i>
-                                    <p>Transactions In-Progress</p>
-                                </a>
-                            </li>
                         @endif
                         @if(Auth::user()->role != 'employee')
                             <li class="nav-item">
