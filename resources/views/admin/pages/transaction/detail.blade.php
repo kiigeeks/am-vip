@@ -108,8 +108,6 @@
                         @foreach ($detailTransactions as $detailTransaction)
                             <h3 class="text-capitalize fw-bold mb-4">{{ $detailTransaction->product->code }} -
                                 {{ $detailTransaction->product->name }}</h3>
-
-
                             <div class="row">
                                 <div class="col-md-6 mb-2">
                                     <label class="form-label">Is Return</label>

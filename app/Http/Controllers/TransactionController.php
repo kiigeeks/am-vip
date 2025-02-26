@@ -12,8 +12,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\Drivers\Gd\Driver;
-use Intervention\Image\Encoders\AutoEncoder;
 use Intervention\Image\ImageManager;
+
 class TransactionController extends Controller
 {
     /**
@@ -176,31 +176,5 @@ class TransactionController extends Controller
     public function destroy(Transaction $transaction)
     {
         //
-    }
-
-    public function inProgressIndex(Request $request)
-    {
-        $user = Auth::user();
-        $offices = $user->user_offices()->with('office')->get()->pluck('office');
-
-        $selectedOffice = $request->input('office_id', $offices->first()->id ?? null);
-
-        $transactions = Transaction::where('returned_date', null)
-            ->whereIn('status', ['maintenance', 'borrowed'])
-            ->where('status_transaction', 'success')
-            ->whereHas('office', function ($query) use ($selectedOffice) {
-                $query->where('id', $selectedOffice);
-            })->orderBy('created_at', 'desc')->get();
-
-        if ($request->ajax()) {
-            return view('admin.pages.transaction.inprogress.partials.table', compact('transactions'))->render();
-        }
-
-        return view('admin.pages.transaction.inprogress.index', [
-            'menu' => 'Transactions In-Progress',
-            'transactions' => $transactions,
-            'offices' => $offices,
-            'selectedOffice' => $selectedOffice
-        ]);
     }
 }

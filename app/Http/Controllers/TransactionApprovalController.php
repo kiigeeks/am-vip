@@ -53,11 +53,18 @@ class TransactionApprovalController extends Controller
 
             $productIds = $detailTransactions->pluck('product_id')->toArray();
 
+            if($transaction->status == 'damaged' || $transaction->status == 'sold') {
+                $is_active = false;
+            } else {
+                $is_active = true;
+            }
+
             //Update status semua product
             DB::table('products')
                 ->whereIn('id', $productIds)
                 ->update([
                     'status' => $transaction->status,
+                    'is_active' => $is_active,
                     'updated_at' => now()
                 ]);
 
