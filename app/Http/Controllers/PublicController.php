@@ -38,6 +38,24 @@ class PublicController extends Controller
             ->orderBy('created_at', 'desc')
             ->limit(5)
             ->get();
+        
+        $transactions_not_yet_overdue = Transaction::with('office')
+            ->whereIn('office_id', $user_office)
+            ->where('status_transaction', 'success')
+            ->whereDate('due_date', '>', now())
+            ->count();
+
+        $transactions_due_today = Transaction::with('office')
+            ->whereIn('office_id', $user_office)
+            ->where('status_transaction', 'success')
+            ->whereDate('due_date', now())
+            ->count();
+
+        $transactions_overdue = Transaction::with('office')
+            ->whereIn('office_id', $user_office)
+            ->where('status_transaction', 'success')
+            ->whereDate('due_date', '<', now())
+            ->count();
 
         return view('admin.pages.index', [
             'menu' => 'Dashboard',
@@ -45,7 +63,10 @@ class PublicController extends Controller
             'products' => $products,
             'users' => $users,
             'transactions' => $transactions,
-            'expiring_products' => $expiring_products
+            'expiring_products' => $expiring_products,
+            'transactions_not_yet_overdue' => $transactions_not_yet_overdue,
+            'transactions_due_today' => $transactions_due_today,
+            'transactions_overdue' => $transactions_overdue
         ]);
     }
 }

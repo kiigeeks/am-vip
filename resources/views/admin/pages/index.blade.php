@@ -94,13 +94,13 @@
                 <!--begin::Latest Transactions Widget-->
                 <div class="card mb-2">
                     <div class="card-header">
-                    <h3 class="card-title">Transactions Awaiting Approval</h3>
-                    <div class="card-tools">
-                        <button type="button" class="btn btn-tool" data-lte-toggle="card-collapse">
-                        <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
-                        <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
-                        </button>
-                    </div>
+                        <h3 class="card-title">Transactions Awaiting Approval</h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-lte-toggle="card-collapse">
+                                <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
+                                <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
+                            </button>
+                        </div>
                     </div>
                     @if ($transactions->count() > 0)
                         <!-- /.card-header -->
@@ -109,10 +109,10 @@
                                 <table class="table m-0">
                                     <thead>
                                         <tr>
-                                        <th>Date</th>
-                                        <th>Code</th>
-                                        <th>Name</th>
-                                        <th>Status</th>
+                                            <th>Date</th>
+                                            <th>Code</th>
+                                            <th>Name</th>
+                                            <th>Status</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -120,27 +120,31 @@
                                             <tr>
                                                 <td>{{ $transaction->created_at }}</td>
                                                 <td>
-                                                <a
-                                                href="{{ route('transactions.show', $transaction) }}"
-                                                class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">{{ $transaction->code }}</a>
+                                                    <a href="{{ route('transactions.show', $transaction) }}"
+                                                        class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">{{ $transaction->code }}</a>
                                                 </td>
                                                 <td>{{ $transaction->user->fullname }}</td>
                                                 <td>
                                                     @if ($transaction->status == 'available')
                                                         <span
-                                                            class="badge d-inline-block text-center bg-success rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $transaction->status }}</span>
+                                                            class="badge d-inline-block text-center bg-success rounded-pill text-uppercase py-2"
+                                                            style="min-width: 90px">{{ $transaction->status }}</span>
                                                     @elseif ($transaction->status == 'maintenance')
                                                         <span
-                                                            class="badge d-inline-block text-center bg-warning rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $transaction->status }}</span>
+                                                            class="badge d-inline-block text-center bg-warning rounded-pill text-uppercase py-2"
+                                                            style="min-width: 90px">{{ $transaction->status }}</span>
                                                     @elseif ($transaction->status == 'borrowed')
                                                         <span
-                                                            class="badge d-inline-block text-center bg-info rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $transaction->status }}</span>
+                                                            class="badge d-inline-block text-center bg-info rounded-pill text-uppercase py-2"
+                                                            style="min-width: 90px">{{ $transaction->status }}</span>
                                                     @elseif($transaction->status == 'sold')
                                                         <span
-                                                            class="badge d-inline-block text-center bg-secondary rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $transaction->status }}</span>
+                                                            class="badge d-inline-block text-center bg-secondary rounded-pill text-uppercase py-2"
+                                                            style="min-width: 90px">{{ $transaction->status }}</span>
                                                     @elseif($transaction->status == 'damaged')
                                                         <span
-                                                            class="badge d-inline-block text-center bg-danger rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $transaction->status }}</span>
+                                                            class="badge d-inline-block text-center bg-danger rounded-pill text-uppercase py-2"
+                                                            style="min-width: 90px">{{ $transaction->status }}</span>
                                                     @endif
                                                 </td>
                                             </tr>
@@ -148,7 +152,7 @@
                                     </tbody>
                                 </table>
                             </div>
-                        <!-- /.table-responsive -->
+                            <!-- /.table-responsive -->
                         </div>
                         <!-- /.card-body -->
                     @else
@@ -157,25 +161,25 @@
                         </div>
                     @endif
                     <div class="card-footer clearfix">
-                    <a href="{{ route('transaction_approval.index') }}" class="btn btn-sm btn-secondary float-end">
-                        View All Pending Transactions
-                    </a>
+                        <a href="{{ route('transaction_approval.index') }}" class="btn btn-sm btn-secondary float-end">
+                            View All Pending Transactions
+                        </a>
                     </div>
                     <!-- /.card-footer -->
                 </div>
                 <!-- /.card -->
             @endif
             <!--begin::Latest Transactions Widget-->
-            
+
             <div class="card">
                 <div class="card-header">
-                <h3 class="card-title">Expiring Products</h3>
-                <div class="card-tools">
-                    <button type="button" class="btn btn-tool" data-lte-toggle="card-collapse">
-                    <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
-                    <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
-                    </button>
-                </div>
+                    <h3 class="card-title">Expiring Products</h3>
+                    <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-lte-toggle="card-collapse">
+                            <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
+                            <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
+                        </button>
+                    </div>
                 </div>
                 @if ($expiring_products->count() > 0)
                     <!-- /.card-header -->
@@ -184,11 +188,11 @@
                             <table class="table m-0">
                                 <thead>
                                     <tr>
-                                    <th>Due Date</th>
-                                    <th>Code</th>
-                                    <th>Name</th>
-                                    <th>Office</th>
-                                    <th>Status</th>
+                                        <th>Due Date</th>
+                                        <th>Code</th>
+                                        <th>Name</th>
+                                        <th>Office</th>
+                                        <th>Status</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -196,28 +200,32 @@
                                         <tr>
                                             <td>{{ $product->specification->due_date }}</td>
                                             <td>
-                                            <a
-                                            href="{{ route('products.show', $product) }}"
-                                            class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">{{ $product->code }}</a>
+                                                <a href="{{ route('products.show', $product) }}"
+                                                    class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">{{ $product->code }}</a>
                                             </td>
                                             <td>{{ $product->name }}</td>
                                             <td>{{ $product->office->name }}</td>
                                             <td>
                                                 @if ($product->status == 'available')
                                                     <span
-                                                        class="badge d-inline-block text-center bg-success rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
+                                                        class="badge d-inline-block text-center bg-success rounded-pill text-uppercase py-2"
+                                                        style="min-width: 90px">{{ $product->status }}</span>
                                                 @elseif ($product->status == 'maintenance')
                                                     <span
-                                                        class="badge d-inline-block text-center bg-warning rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
+                                                        class="badge d-inline-block text-center bg-warning rounded-pill text-uppercase py-2"
+                                                        style="min-width: 90px">{{ $product->status }}</span>
                                                 @elseif ($product->status == 'borrowed')
                                                     <span
-                                                        class="badge d-inline-block text-center bg-info rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
+                                                        class="badge d-inline-block text-center bg-info rounded-pill text-uppercase py-2"
+                                                        style="min-width: 90px">{{ $product->status }}</span>
                                                 @elseif($product->status == 'sold')
                                                     <span
-                                                        class="badge d-inline-block text-center bg-secondary rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
+                                                        class="badge d-inline-block text-center bg-secondary rounded-pill text-uppercase py-2"
+                                                        style="min-width: 90px">{{ $product->status }}</span>
                                                 @elseif($product->status == 'damaged')
                                                     <span
-                                                        class="badge d-inline-block text-center bg-danger rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
+                                                        class="badge d-inline-block text-center bg-danger rounded-pill text-uppercase py-2"
+                                                        style="min-width: 90px">{{ $product->status }}</span>
                                                 @endif
                                             </td>
                                         </tr>
@@ -225,7 +233,7 @@
                                 </tbody>
                             </table>
                         </div>
-                    <!-- /.table-responsive -->
+                        <!-- /.table-responsive -->
                     </div>
                     <!-- /.card-body -->
                 @else
@@ -234,15 +242,70 @@
                     </div>
                 @endif
                 <div class="card-footer clearfix">
-                <a href="{{ route('products.index') }}" class="btn btn-sm btn-secondary float-end">
-                    View All Products
-                </a>
+                    <a href="{{ route('products.index') }}" class="btn btn-sm btn-secondary float-end">
+                        View All Products
+                    </a>
                 </div>
                 <!-- /.card-footer -->
             </div>
             <!-- /.card -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Browser Usage</h3>
+                    <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-lte-toggle="card-collapse">
+                            <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
+                            <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- /.card-header -->
+                <div class="card-body">
+                    <!--begin::Row-->
+                    <div class="row">
+                        <div class="col-12 pie-chart-container">
+                            <div id="pie-chart"></div>
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!--end::Row-->
+                </div>
+            </div>
         </div>
         <!--end::Container-->
     </div>
     <!--end::App Content-->
 @endsection
+
+@push('addon-script')
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const counts = {
+                not_yet_due: @json($transactions_not_yet_overdue),
+                due_today: @json($transactions_due_today),
+                overdue: @json($transactions_overdue),
+            };
+
+            const seriesData = [counts.not_yet_due, counts.due_today, counts.overdue];
+
+            if (seriesData.every(val => val === 0)) {
+                document.querySelector('.pie-chart-container').innerHTML = "<p class='text-center'>No transactions available</p>";
+            } else {
+                const pie_chart_options = {
+                    series: seriesData,
+                    chart: {
+                        type: 'donut',
+                    },
+                    labels: ['Not Yet Due', 'Due Today', 'Overdue'],
+                    colors: ['#28a745', '#ffc107', '#dc3545'],
+                    dataLabels: {
+                        enabled: false, 
+                    },
+                };
+
+                const pie_chart = new ApexCharts(document.querySelector('#pie-chart'), pie_chart_options);
+                pie_chart.render();
+            }
+        });
+    </script>
+@endpush
