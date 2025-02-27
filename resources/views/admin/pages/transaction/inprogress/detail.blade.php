@@ -50,15 +50,15 @@
 
                         <div class="row">
                             <div class="col-md-6 mb-2">
-                                <label class="form-label">User ID</label>
+                                <label class="form-label">User</label>
                                 <input type="text" class="text-capitalize form-control"
                                     value="{{ $transaction->user->fullname ?? '-' }}" readonly>
                             </div>
 
                             <div class="col-md-6 mb-2">
-                                <label class="form-label">Approve ID</label>
+                                <label class="form-label">Approved By</label>
                                 <input type="text" class="text-capitalize form-control"
-                                    value="{{ $transaction->approve_id ?? '-' }}" readonly>
+                                    value="{{ $transaction->approve->fullname ?? '-' }}" readonly>
                             </div>
                         </div>
 
@@ -111,7 +111,7 @@
                                 {{ $detailTransaction->product->name }}</h3>
                             <div class="row">
                                 <div class="col-md-6 mb-2">
-                                    <label class="form-label">Is Return</label>
+                                    <label class="form-label">Return Status</label>
                                     @if ($detailTransaction->is_return == true)
                                         <input type="text " class="form-control text-muted" value="Product Has Been Returned"
                                             readonly>
@@ -121,7 +121,7 @@
                                     @endif
                                 </div>
                                 <div class="col-md-6 mb-2">
-                                    <label class="form-label">User Returned ID</label>
+                                    <label class="form-label">Returned By</label>
                                     <input type="text" class="form-control"
                                         value="{{ $detailTransaction->user_returned_id ?? '-' }}" readonly>
                                 </div>
