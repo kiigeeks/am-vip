@@ -52,7 +52,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('/transaction_in_progress', TransactionInProgressController::class);
     Route::post('/transaction_store_returned_photo',[TransactionController::class, 'storeReturnedPhoto'])->name('transaction.store.returnedPhoto');
     Route::get('/pending-transactions-count', [UtilityController::class, 'pendingTransactionsCount'])->name('pending-transactions-count');
-
 });
 
 Route::get('/products/public-detail/{code}', [ProductController::class, 'publicDetail'])->name('product.public.detail');

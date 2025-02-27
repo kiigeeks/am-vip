@@ -36,13 +36,13 @@ class UserOfficeController extends Controller
                 'office_id' => $request->office_id,
             ]);
             if ($result) {
-                return redirect()->route('users.show', $request->user_id)->with('success', 'User created successfully');
+                return redirect()->route('users.show', $request->user_id)->with('success', "User's office has been added");
             } else {
                 throw new \Exception('Failed to insert data');
             }
         } catch (\Exception $e) {
             ;
-            return redirect()->back()->withInput()->with('error', 'Failed to create user office');
+            return redirect()->back()->withInput()->with('error', 'Failed to add user\'s office');
         }
     }
 

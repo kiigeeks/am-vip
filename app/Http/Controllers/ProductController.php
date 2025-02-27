@@ -14,8 +14,8 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 class ProductController extends Controller
 {
     public function index()
-    {   
-        $offices = Auth::user()->user_offices()->with('office')->get()->pluck('office.id'); 
+    {
+        $offices = Auth::user()->user_offices()->with('office')->get()->pluck('office.id');
         $products = Product::with('office')->whereIn('office_id', $offices)->get();
 
         return view(
@@ -28,18 +28,34 @@ class ProductController extends Controller
     }
 
     public function show(Product $product)
-    {   
+    {
         $qr = QrCode::format('svg')->size(1500)->generate(env('APP_URL') . '/products/public-detail/' . $product->code);
 
         $categories = ProductCategory::all();
         $offices = Auth::user()->user_offices()->with('office')->get()->pluck('office');
+
+        $transactions = $product->detail_transactions()
+            ->with(['transaction.approve', 'transaction.user'])
+            ->join('transactions', 'detail_transactions.transaction_id', '=', 'transactions.id')
+            ->whereIn('transactions.status_transaction', ['returned', 'success'])
+            ->orderByDesc('transactions.created_at') 
+            ->get()
+            ->map(function ($detail) {
+                return [
+                    'status' => $detail->transaction->status,
+                    'approved_by' => $detail->transaction->approve->fullname ?? 'Unknown',
+                    'borrowed_by' => $detail->transaction->user->fullname ?? null,
+                    'created_at' => $detail->transaction->created_at,
+                ];
+            });
 
         return view('admin.pages.products.detail', [
             'menu' => 'Detail Product',
             'product' => $product,
             'qr' => $qr,
             'categories' => $categories,
-            'offices' => $offices
+            'offices' => $offices,
+            'transactions' => $transactions
         ]);
     }
 
@@ -52,7 +68,7 @@ class ProductController extends Controller
     }
 
     public function publicDetail($code)
-    {   
+    {
         $product = Product::where('code', $code)->first();
         return view('public.pages.index', compact('product'));
     }
@@ -66,10 +82,10 @@ class ProductController extends Controller
             'categories' => $categories,
             'offices' => $offices
         ]);
-    
+
     }
 
-     public function store(Request $request)
+    public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
             'name' => 'required',
@@ -82,18 +98,22 @@ class ProductController extends Controller
                 ->withInput();
         }
 
+        if (($request->status == 'sold' || $request->status == 'damaged') && $request->is_active == true) {
+            return redirect()->back()->with('error', 'Product cannot be active if it is sold or damaged');
+        }
+
         $office = Office::where('id', $request->office_id)->first();
         $category = ProductCategory::where('id', $request->category_id)->first();
-        
+
         $lastProduct = Product::where('code', 'LIKE', $office->code . '-%-' . now()->format('y') . '-%')
-            ->orderByRaw("CAST(SUBSTRING_INDEX(code, '-', -1) AS UNSIGNED) DESC") 
+            ->orderByRaw("CAST(SUBSTRING_INDEX(code, '-', -1) AS UNSIGNED) DESC")
             ->first();
 
         if ($lastProduct) {
             $lastCode = explode('-', $lastProduct->code);
-            $lastNumber = intval(end($lastCode)); 
+            $lastNumber = intval(end($lastCode));
         } else {
-            $lastNumber = 0; 
+            $lastNumber = 0;
         }
 
         $code = $office->code . '-' . $category->code . '-' . now()->format('y') . '-' . str_pad($lastNumber + 1, 4, '0', STR_PAD_LEFT);
@@ -101,7 +121,7 @@ class ProductController extends Controller
         DB::beginTransaction();
 
         try {
-            if($request->file('photo')) {
+            if ($request->file('photo')) {
                 $validateData = $request->file('photo')->store('products');
             } else {
                 $validateData = null;
@@ -160,31 +180,35 @@ class ProductController extends Controller
                 ->withInput();
         }
 
+        if (($request->status == 'sold' || $request->status == 'damaged') && $request->is_active == true) {
+            return redirect()->back()->with('error', 'Product cannot be active if it is sold or damaged');
+        }
+
         DB::beginTransaction();
 
         try {
-            if($request->file('photo')) {
+            if ($request->file('photo')) {
                 $validateData['photo'] = $request->file('photo')->store('products');
             } else {
                 $validateData['photo'] = $product->photo;
-            }            
+            }
 
             $code = $product->code;
 
             //Update Code
-            if($product->office_id != $request->office_id  || $product->category_id != $request->category_id) {
+            if ($product->office_id != $request->office_id || $product->category_id != $request->category_id) {
                 $office = Office::where('id', $request->office_id)->first();
                 $category = ProductCategory::where('id', $request->category_id)->first();
-                        
-                $lastProduct = Product::where('code', 'LIKE', $office->code . '-'. $category->code .'-' . now()->format('y') . '-%')
-                    ->orderByRaw("CAST(SUBSTRING_INDEX(code, '-', -1) AS UNSIGNED) DESC") 
+
+                $lastProduct = Product::where('code', 'LIKE', $office->code . '-' . $category->code . '-' . now()->format('y') . '-%')
+                    ->orderByRaw("CAST(SUBSTRING_INDEX(code, '-', -1) AS UNSIGNED) DESC")
                     ->first();
 
                 if ($lastProduct) {
                     $lastCode = explode('-', $lastProduct->code);
-                    $lastNumber = intval(end($lastCode)); 
+                    $lastNumber = intval(end($lastCode));
                 } else {
-                    $lastNumber = 0; 
+                    $lastNumber = 0;
                 }
 
                 $code = $office->code . '-' . $category->code . '-' . now()->format('y') . '-' . str_pad($lastNumber + 1, 4, '0', STR_PAD_LEFT);

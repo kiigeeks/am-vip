@@ -455,12 +455,9 @@
                         <!-- /.card-body -->
                         <div class="card-footer mt-4">
                             <button type="submit" class="btn btn-primary">Update</button>
-                            <a href={{ route('products.index') }} class="btn btn-danger">Back</a>
                         </div>
                     </div>
-                </form>
-
-                
+                </form>          
             </div>
         </div>
         {{-- Gallery --}}
@@ -494,98 +491,68 @@
             </div>
         </div>
         {{-- Timeline --}}
-        <div class=" app-content-header">
+        <div class="app-content-header">
             <h3 class="mb-0">Timeline</h3>
         </div>
-        <div class=" app-content mb-5">
+        <div class="app-content mb-5">
             <div class="timeline">
-                <div class="time-label"><span class="text-bg-success">20 Feb 2025</span></div>
-                <div>
-                    <i class="timeline-icon bi bi-check-circle text-bg-success"></i>
+                @php
+                    // Mengelompokkan transaksi berdasarkan tanggal (tanpa jam)
+                    $groupedTransactions = $transactions->groupBy(function($transaction) {
+                        return \Carbon\Carbon::parse($transaction['created_at'])->format('d M Y');
+                    });
 
-                    <div class="timeline-item">
-                        <span class="time"> <i class="bi bi-clock-fill"></i> 12:05 </span>
-                        <h3 class="timeline-header">
-                            <span class="text-success fw-bold">Available</span> declared by Agung
-                        </h3>
-                        <div class="timeline-body">
-                            Hewan apa yang paling susah menyampaikan pendapat? Se-mute.
-                        </div>
-                        {{-- <div class="timeline-footer">
-                                                    <a class="btn btn-primary btn-sm">Read more</a>
-                                                    <a class="btn btn-danger btn-sm">Delete</a>
-                                                </div> --}}
-                    </div>
-                </div>
-                <div>
-                    <i class="timeline-icon bi bi-wrench text-bg-warning"></i>
-                    <div class="timeline-item">
-                        <span class="time"> <i class="bi bi-clock-fill"></i> 5 mins ago </span>
-                        <h3 class="timeline-header no-border">
-                            <span class="text-warning fw-bold">Maintenance</span> declared by Udin
-                        </h3>
-                    </div>
-                </div>
-                <div>
-                    <i class="timeline-icon bi bi-box-seam text-bg-primary"></i>
-                    <div class="timeline-item">
-                        <span class="time"> <i class="bi bi-clock-fill"></i> 27 mins ago </span>
-                        <h3 class="timeline-header">
-                            <span class="text-primary fw-bold">Borrowed</span> declared by Andi
-                        </h3>
-                        <div class="timeline-body">
-                            Kalau hidup kamu diselimuti masalah, itu tandanya kamu manusia. Kalau
-                            kamu diselimuti wijen, berarti selama ini kamu onde-onde.
-                        </div>
-                        {{-- <div class="timeline-footer">
-                                                    <a class="btn btn-warning btn-sm">View comment</a>
-                                                </div> --}}
-                    </div>
-                </div>
+                    // Mapping warna status
+                    $statusMap = [
+                        'available' => ['bi bi-check-circle', 'text-bg-success', 'text-success'],
+                        'maintenance' => ['bi bi-wrench', 'text-bg-warning', 'text-warning'],
+                        'borrowed' => ['bi bi-box-seam', 'text-bg-primary', 'text-primary'],
+                        'sold' => ['bi bi-cart-check', 'text-bg-secondary', 'text-secondary'],
+                        'damaged' => ['bi bi-exclamation-triangle', 'text-bg-danger', 'text-danger'],
+                    ];
+                @endphp
 
-                <div class="time-label"><span class="text-bg-success">16 Feb 2025</span></div>
-                <div>
-                    <i class="timeline-icon bi bi-cart-check text-bg-secondary"></i>
-                    <div class="timeline-item">
-                        <span class="time"> <i class="bi bi-clock-fill"></i> 2 days ago </span>
-                        <h3 class="timeline-header">
-                            <span class="text-secondary fw-bold">Sold</span> declared by Edi
-                        </h3>
-                        <div class="timeline-body">
-                            <div class="d-flex justify-content-center overflow-auto" style="max-width: 100%;">
-                                <img src="https://cdn1-production-images-kly.akamaized.net/1ejT_GA_6ebCPOj2XiTFWNWodFk=/500x500/smart/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/3476261/original/025563500_1623141853-4_1cak.jpg"
-                                    style="max-width: 100%; height: auto; display: block;">
+                @foreach ($groupedTransactions as $date => $transactionsByDate)
+                    @php
+                        $lastTransaction = $transactionsByDate->first();
+                        $status = strtolower($lastTransaction['status']);
+                        $dateColor = $statusMap[$status][1] ?? 'text-bg-secondary'; 
+                    @endphp
+
+                    <div class="time-label"><span class="{{ $dateColor }}">{{ $date }}</span></div>
+                    
+                    @foreach ($transactionsByDate as $transaction)
+                        @php
+                            $time = \Carbon\Carbon::parse($transaction['created_at'])->format('H:i');
+
+                            $status = strtolower($transaction['status']);
+                            $icon = $statusMap[$status][0] ?? 'bi bi-info-circle';
+                            $color = $statusMap[$status][1] ?? 'text-bg-secondary';
+                            $textColor = $statusMap[$status][2] ?? 'text-secondary';
+                        @endphp
+
+                        {{-- Timeline Item --}}
+                        <div>
+                            <i class="timeline-icon {{ $icon }} {{ $color }}"></i>
+                            <div class="timeline-item">
+                                <span class="time"> <i class="bi bi-clock-fill"></i> {{ $time }} </span>
+                                <h3 class="timeline-header">
+                                    <span class="{{ $textColor }} fw-bold">{{ ucfirst($status) }}</span> declared by {{ $transaction['approved_by'] }}
+                                </h3>
+                                @if($transaction['borrowed_by'])
+                                    <div class="timeline-body">
+                                        Requested by: <strong>{{ $transaction['borrowed_by'] }}</strong>
+                                    </div>
+                                @endif
                             </div>
                         </div>
-                    </div>
-                </div>
-
-
-                <div>
-                    <i class="timeline-icon bi bi-exclamation-triangle text-bg-danger"></i>
-                    <div class="timeline-item">
-                        <span class="time"> <i class="bi bi-clock-fill"></i> 5 days ago </span>
-                        <h3 class="timeline-header"><span class="text-danger fw-bold">Damaged</span>
-                            declared by Santi
-                        </h3>
-
-                        <div class="timeline-body">
-                            <div class="d-flex justify-content-center overflow-auto" style="max-width: 100%;">
-                                <img src="https://cdn-brilio-net.akamaized.net/webp/news/2021/09/07/213016/1200xauto-11-status-facebook-lucu-jual-barang-rusak-ini-bikin-tepuk-jidat-210907a.jpg"
-                                    style="max-width: 100%; height: auto; display: block;">
-                            </div>
-                        </div>
-                        <div class="timeline-footer">
-                            <a href="#" class="btn btn-sm text-bg-warning"> See comments </a>
-                        </div>
-                    </div>
-                </div>
+                    @endforeach
+                @endforeach
             </div>
         </div>
+        <a href={{ route('products.index') }} class="btn btn-danger">Back</a>
     </div>
     <!--end::App Main-->
-
-
 @endsection
 
 @push('addon-script')
