@@ -176,7 +176,7 @@ class ProductController extends Controller
                 $office = Office::where('id', $request->office_id)->first();
                 $category = ProductCategory::where('id', $request->category_id)->first();
                         
-                $lastProduct = Product::where('code', 'LIKE', $office->code . '-%-' . now()->format('y') . '-%')
+                $lastProduct = Product::where('code', 'LIKE', $office->code . '-'. $category->code .'-' . now()->format('y') . '-%')
                     ->orderByRaw("CAST(SUBSTRING_INDEX(code, '-', -1) AS UNSIGNED) DESC") 
                     ->first();
 

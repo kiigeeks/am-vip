@@ -83,7 +83,7 @@
                         </li>
                         <li class="nav-item">
                             <a href="{{ route('transaction.history') }}"
-                                class="nav-link {{ Request::is('transaction_history') ? 'active bg-white text-dark' : '' }}">
+                                class="nav-link {{ Request::is('transaction_history') || Request::is('transactions/*') ? 'active bg-white text-dark' : '' }}">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Transactions History</p>
                             </a>
@@ -103,7 +103,6 @@
                                     <p>Transactions Approval</p>
                                 </a>
                             </li>
-
                         @endif
                         @if(Auth::user()->role != 'employee')
                             <li class="nav-item">

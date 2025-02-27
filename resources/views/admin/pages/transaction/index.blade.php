@@ -324,23 +324,6 @@
                     }
                 });
             });
-
-
-            document.getElementById('officeFilter').addEventListener('change', function() {
-                let officeId = this.value;
-                fetch(`/transactions?office_id=${officeId}`, {
-                        headers: {
-                            'X-Requested-With': 'XMLHttpRequest'
-                        }
-                    })
-                    .then(response => response.text())
-                    .then(html => {
-                        productTable.innerHTML = html;
-                        selectAll.checked = false;
-                        document.querySelector(".btn-warning").setAttribute("data-office-id", officeId);
-                    })
-                    .catch(error => console.error('Error:', error));
-            });
         });
     </script>
 @endpush

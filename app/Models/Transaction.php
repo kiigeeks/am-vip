@@ -37,4 +37,8 @@ class Transaction extends Model
     public function office(){
         return $this->belongsTo(Office::class);
     }
+
+    public function approve(){
+        return $this->belongsTo(User::class, 'approve_id', 'id');
+    }
 }

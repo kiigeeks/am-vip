@@ -92,8 +92,18 @@ class TransactionController extends Controller
             $initial = 'DMG';
         }
 
-        $transactionCount = Transaction::where('office_id', $request->office_id)->count();
-        $code = $office->code . '-' . $initial . '-' . now()->format('Y') . '-' . now()->format('m') . '-' . str_pad($transactionCount + 1, 4, '0', STR_PAD_LEFT);
+        $lastProduct = Transaction::where('code', 'LIKE', $office->code . '-' . $initial . '-' . now()->format('Y') . '-' . now()->format('m') . '-%')
+            ->orderByRaw("CAST(SUBSTRING_INDEX(code, '-', -1) AS UNSIGNED) DESC")
+            ->first();
+
+        if ($lastProduct) {
+            $lastCode = explode('-', $lastProduct->code);
+            $lastNumber = intval(end($lastCode));
+        } else {
+            $lastNumber = 0;
+        }
+
+        $code = $office->code . '-' . $initial . '-' . now()->format('Y') . '-' . now()->format('m') . '-' . str_pad($lastNumber + 1, 4, '0', STR_PAD_LEFT);
 
         $transaction = Transaction::create([
             'code' => $code,
