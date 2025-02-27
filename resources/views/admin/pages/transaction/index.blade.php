@@ -300,6 +300,16 @@
                             return false;
                         }
 
+                        const today = new Date();
+                        today.setHours(0, 0, 0, 0);
+                        const due = new Date(dueDate);
+
+                        if (due < today) {
+                            Swal.showValidationMessage("Silakan pilih tanggal setelah hari ini!");
+                            return false;
+                        }
+
+
                         return {
                             products: selectedProducts,
                             status: transactionStatus,
@@ -308,7 +318,7 @@
                         };
                     }
                 }).then(result => {
-                   
+
                     if (result.isConfirmed) {
                         // Prepare the query parameters
                         let queryParams = result.value.products.map(product =>

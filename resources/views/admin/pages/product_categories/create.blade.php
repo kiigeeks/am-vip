@@ -121,7 +121,7 @@
                             </div>
                             <!-- /.card-body -->
                             <div class="card-footer">
-                                <button type="submit" class="btn btn-success">Submit</button>
+                                <button type="submit" class="btn btn-success submitBtn">Submit</button>
                                 <a href={{ route('product_categories.index') }} class="btn btn-danger">Back</a>
                             </div>
                         </form>
@@ -136,12 +136,3 @@
     <!-- /.content -->
     </div>
 @endsection
-
-@push('addon-script')
-    <script src="/secretgate/plugins/bs-custom-file-input/bs-custom-file-input.min.js"></script>
-    <script>
-        $(function() {
-            bsCustomFileInput.init();
-        });
-    </script>
-@endpush

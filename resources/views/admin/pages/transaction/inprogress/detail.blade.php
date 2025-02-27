@@ -141,22 +141,32 @@
                             </div>
 
                             <div class="row">
-                                <div class="col-md-6 mb-2">
-                                    <label class="form-label">Photo Returned</label>
-                                    @if ($detailTransaction->photo_returned)
-                                        <img src="{{ asset('storage/' . $detailTransaction->photo_returned) }}" alt="Returned Photo"
-                                            class="img-fluid rounded d-block" style="max-width: 200px;">
+                                <div class="col-md-6 mb-2 d-flex flex-column align-items-start">
+                                    <label class="form-label">Returned Photo</label>
+                                     @if($detailTransaction->photo_returned)
+                                        <img src="{{ asset('storage/' . $detailTransaction->photo_returned) }}"
+                                            class="gallery-photo rounded shadow-sm"
+                                            style="height: 20rem; object-fit: contain; transition: transform 0.3s ease-in-out; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);"
+                                            data-photo="{{ asset('storage/' . $detailTransaction->photo_returned) }}"
+                                            data-bs-toggle="modal" data-bs-target="#viewPhotoModal">
                                     @else
-                                        <input type="text" class="form-control text-muted" value="No photo available" readonly>
+                                       <div class="bg-light p-4 rounded shadow-sm">
+                                            <p class="text-muted mb-0">No photo available</p>
+                                        </div>
                                     @endif
                                 </div>
-                                <div class="col-md-6 mb-2">
+                                <div class="col-md-6 mb-2 d-flex flex-column align-items-start">
                                     <label class="form-label">Initial Condition Photo</label>
-                                    @if ($detailTransaction->photo)
-                                        <img src="{{ asset('storage/' . $detailTransaction->photo) }}" alt="Product Photo"
-                                            class="img-fluid rounded d-block" style="max-height: 40rem;">
+                                     @if ($detailTransaction->photo)
+                                        <img src="{{ asset('storage/' . $detailTransaction->photo) }}"
+                                            class="gallery-photo rounded shadow-sm"
+                                            style="height: 20rem; object-fit: contain; transition: transform 0.3s ease-in-out; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);"
+                                            data-photo="{{ asset('storage/' . $detailTransaction->photo) }}"
+                                            data-bs-toggle="modal" data-bs-target="#viewPhotoModal">
                                     @else
-                                        <input type="text" class="form-control text-muted" value="No photo available" readonly>
+                                        <div class="bg-light p-4 rounded shadow-sm">
+                                            <p class="text-muted mb-0">No photo available</p>
+                                        </div>
                                     @endif
                                 </div>
                             </div>

@@ -172,12 +172,13 @@
                                 </div>
                             </div>
                             <div class="row">
+                            @if($transaction->status_transaction === 'success')
                                 <div class="col-12 mb-2 d-flex flex-column">
-                                    <label class="form-label">Photo Returned</label>
+                                    <label class="form-label">Upload Returned Photo</label>
                                     <form class="photoUploadForm mb-2"
                                         action="{{ route('transaction.store.returnedPhoto') }}" method="POST"
                                         enctype="multipart/form-data" id="photoUploadForm">
-                                        @csrf
+                                        @csrf   
                                         <input type="hidden" name="detail_transaction_id"
                                             value="{{ $detailTransaction->id }}">
 
@@ -186,19 +187,26 @@
                                             name="returned_photo" accept="image/*" required id="returnedPhotoInput">
                                     </form>
                                 </div>
+                            @endif
                             </div>
 
 
                             <div class="row">
-                                <div class="col-md-6 mb-4 d-flex flex-column align-items-start justify-content-center">
+                                <div class="col-md-6 mb-4 d-flex flex-column align-items-start ">
                                     <label class="form-label">Returned Photo</label>
-                                    <img src="{{ asset('storage/' . $detailTransaction->photo_returned) }}"
-                                        class="gallery-photo rounded shadow-sm"
-                                        style="height: 20rem; object-fit: contain; transition: transform 0.3s ease-in-out; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);"
-                                        data-photo="{{ asset('storage/' . $detailTransaction->photo_returned) }}"
-                                        data-bs-toggle="modal" data-bs-target="#viewPhotoModal">
+                                    @if($detailTransaction->photo_returned)
+                                        <img src="{{ asset('storage/' . $detailTransaction->photo_returned) }}"
+                                            class="gallery-photo rounded shadow-sm"
+                                            style="height: 20rem; object-fit: contain; transition: transform 0.3s ease-in-out; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);"
+                                            data-photo="{{ asset('storage/' . $detailTransaction->photo_returned) }}"
+                                            data-bs-toggle="modal" data-bs-target="#viewPhotoModal">
+                                    @else
+                                        <div class="bg-light p-4 rounded shadow-sm">
+                                            <p class="text-muted mb-0">No photo available</p>
+                                        </div>
+                                    @endif
                                 </div>
-                                <div class="col-md-6 mb-4 d-flex flex-column align-items-start justify-content-center">
+                                <div class="col-md-6 mb-4 d-flex flex-column align-items-start ">
                                     <label class="form-label">Initial Condition Photo</label>
                                     @if ($detailTransaction->photo)
                                         <img src="{{ asset('storage/' . $detailTransaction->photo) }}"
@@ -207,7 +215,7 @@
                                             data-photo="{{ asset('storage/' . $detailTransaction->photo) }}"
                                             data-bs-toggle="modal" data-bs-target="#viewPhotoModal">
                                     @else
-                                        <div class="text-center bg-light p-4 rounded shadow-sm">
+                                        <div class="bg-light p-4 rounded shadow-sm">
                                             <p class="text-muted mb-0">No photo available</p>
                                         </div>
                                     @endif
@@ -219,7 +227,7 @@
                         <a href={{ route('transaction.history') }} class=" btn btn-danger my-4 updateBtn">Back</a>
                     </div>
                 </div>
-                        <a href={{ route('transaction.history') }} class="btn btn-danger my-4">Back</a>
+                     
             </div>
         </section>
     </div>

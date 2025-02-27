@@ -90,6 +90,9 @@ class ProductController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'required',
             'photo' => 'image|file',
+            'category_id' =>'required',
+            'office_id' =>'required',
+
         ]);
 
         if ($validator->fails()) {
@@ -134,7 +137,7 @@ class ProductController extends Controller
                 'category_id' => $request->category_id,
                 'office_id' => $request->office_id,
                 'type' => $request->product_type,
-                'status' => $request->status,
+                'status' => 'available',
                 'description' => $request->description,
                 'is_active' => $request->is_active ?? false,
                 'created_at' => now(),

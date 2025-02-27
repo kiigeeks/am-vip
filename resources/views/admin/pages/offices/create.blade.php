@@ -84,7 +84,7 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-md-6">
+                                    <div class="col-md-6 mb-2">
                                         <div class="form-group">
                                             <label for="address">Address</label>
                                             <input type="text"
@@ -97,7 +97,7 @@
                                             @enderror
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="col-md-6 mb-2">
                                         <div class="form-group">
                                             <label for="is_active">Status</label>
                                             <select class="form-control @error('is_active') is-invalid @enderror"
@@ -119,7 +119,7 @@
                             </div>
                             <!-- /.card-body -->
                             <div class="card-footer">
-                                <button type="submit" class="btn btn-success">Submit</button>
+                                <button type="submit" class="btn btn-success" id="submitBtn">Submit</button>
                                 <a href={{ route('offices.index') }} class="btn btn-danger">Back</a>
                             </div>
                         </form>
@@ -134,13 +134,3 @@
     <!-- /.content -->
     </div>
 @endsection
-
-
-@push('addon-script')
-    <script src="/secretgate/plugins/bs-custom-file-input/bs-custom-file-input.min.js"></script>
-    <script>
-        $(function() {
-            bsCustomFileInput.init();
-        });
-    </script>
-@endpush

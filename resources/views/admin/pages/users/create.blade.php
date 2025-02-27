@@ -47,8 +47,8 @@
                         <form action="{{ route("users.store") }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             <div class="card-body">
-                                <div class="row mb-2">
-                                    <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-6 mb-2">
                                         <div class="form-group">
                                             <label for="fullname">Fullname</label>
                                             <input type="text" class="form-control @error('fullname') is-invalid @enderror"
@@ -61,7 +61,7 @@
                                             @enderror
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="col-md-6 mb-2">
                                         <div class="form-group">
                                             <label for="email">Email</label>
                                             <input type="email" class="form-control @error('email') is-invalid @enderror"
@@ -133,7 +133,7 @@
                             </div>
                             <!-- /.card-body -->
                             <div class="card-footer">
-                                <button type="submit" class="btn btn-success">Submit</button>
+                                <button type="submit" class="btn btn-success" id="submitBtn">Submit</button>
                                 <a href={{ route("users.index") }} class="btn btn-danger">Back</a>
                             </div>
                         </form>

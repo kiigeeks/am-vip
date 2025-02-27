@@ -7,7 +7,7 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
         // $(document).ready(function() {
-        // $('#saveOfficeBtn').on('click', function() {
+        // $('#submitBtn').on('click', function() {
         // var selectedOffice = $('#officeSelect option:selected').text();
         // var officeId = $('#officeSelect').val();
 
@@ -52,14 +52,19 @@
                         <label for="officeSelect">Select an Office:</label>
                         <select class="form-control" id="officeSelect" name="office_id">
                             <option disabled selected>Choose an office</option>
+                            @php
+                                $userOffices = $user->user_offices()->pluck('office_id')->toArray();
+                            @endphp
                             @foreach ($offices as $office)
-                                <option value="{{ $office->id }}">{{ $office->name }}</option>
+                                @if (!in_array($office->id, $userOffices))
+                                    <option value="{{ $office->id }}">{{ $office->name }}</option>
+                                @endif
                             @endforeach
                         </select>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="button submit" class="btn btn-primary" id="saveOfficeBtn">Save</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
                     </div>
                 </form>
             </div>
@@ -223,9 +228,8 @@
                         <div class="card-header d-flex justify-content-between align-items-center">
                             <h3 class="card-title mb-0">Detail User's Office</h3>
                             @if (Auth::user()->role == 'superadmin')
-                                <button class="btn btn-success"
-                                    style="position: absolute; right: 10px;" data-toggle="modal"
-                                    data-target="#addOfficeModal">
+                                <button class="btn btn-success" style="position: absolute; right: 10px;"
+                                    data-toggle="modal" data-target="#addOfficeModal">
                                     <i class="bi bi-plus-lg me-2"></i>Add New
                                 </button>
                             @endif
