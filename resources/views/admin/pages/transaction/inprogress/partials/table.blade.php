@@ -18,10 +18,13 @@
                     style="min-width: 90px">{{ $transaction->status }}</span>
             @endif
         </td>
-        <td>{{ $transaction->due_date }}</td>
+        <td class="position-relative">
+            <span class="{{ \Carbon\Carbon::parse($transaction->due_date)->isPast() ? 'badge d-inline-block text-center bg-danger rounded-pill text-uppercase py-2 fs-7' : '' }}">{{ $transaction->due_date }}</span>
+        </td>
         <td>
             <div class="d-flex">
-                <a href="{{ route('transaction_in_progress.show', $transaction) }}" class="btn btn-primary mx-1" id="detail">
+                <a href="{{ route('transaction_in_progress.show', $transaction) }}" class="btn btn-primary mx-1"
+                    id="detail">
                     Detail
                 </a>
             </div>

@@ -30,7 +30,15 @@ class AppServiceProvider extends ServiceProvider
                     $query->whereIn('id', $offices);
                 })->count();
 
-            $view->with('pendingTransactions', $pendingTransactions);
+            $expiringTransactions = Transaction::where('status_transaction', 'success')
+                ->whereHas('office', function ($query) use ($offices) {
+                    $query->whereIn('id', $offices);
+                })->whereDate('due_date', '<=', now())->count();
+
+            $view->with([
+                'pendingTransactions' => $pendingTransactions,
+                'expiringTransactions' => $expiringTransactions
+            ]);
         });
     }
 }

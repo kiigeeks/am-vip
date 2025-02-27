@@ -1,4 +1,6 @@
 <!-- AdminLTE Scripts -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
 <script src="{{ asset('adminlte/plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 <script src="{{ asset('adminlte/dist/js/adminlte.min.js') }}"></script>
 <!--begin::Third Party Plugin(OverlayScrollbars)-->
@@ -7,11 +9,11 @@
 <!--end::Third Party Plugin(OverlayScrollbars)--><!--begin::Required Plugin(popperjs for Bootstrap 5)-->
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
     integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous">
-</script>
+    </script>
 <!--end::Required Plugin(popperjs for Bootstrap 5)--><!--begin::Required Plugin(Bootstrap 5)-->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
     integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous">
-</script>
+    </script>
 <!--end::Required Plugin(Bootstrap 5)--><!--begin::OverlayScrollbars Configure-->
 <script>
     const SELECTOR_SIDEBAR_WRAPPER = '.sidebar-wrapper';
@@ -20,7 +22,7 @@
         scrollbarAutoHide: 'leave',
         scrollbarClickScroll: true,
     };
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
         const sidebarWrapper = document.querySelector(SELECTOR_SIDEBAR_WRAPPER);
         if (sidebarWrapper && typeof OverlayScrollbarsGlobal?.OverlayScrollbars !== 'undefined') {
             OverlayScrollbarsGlobal.OverlayScrollbars(sidebarWrapper, {
@@ -81,31 +83,46 @@
         $.ajax({
             url: "{{ route('pending-transactions-count') }}",
             type: "GET",
-            success: function(data) {
-                let count = data.pendingTransactions;
+            success: function (data) {
+                let pendingCount = data.pendingTransactions;
+                let expiringCount = data.expiringTransactions;
+                let total = data.pendingTransactions + data.expiringTransactions;
 
-                let badge = $(".nav-badge");
-                if (count > 0) {
-                    badge.text(count).show();
+                let totalBadge = $(".nav-badge-transactions");
+                if (total > 0) {
+                    totalBadge.text(total).show();
                 } else {
-                    badge.hide();
+                    totalBadge.hide();
+                }
+                let pendingBadge = $(".nav-badge-pending");
+                if (pendingCount > 0) {
+                    pendingBadge.text(pendingCount).show();
+                } else {
+                    pendingBadge.hide();
+                }
+
+                let expiringBadge = $(".nav-badge-expiring");
+                if (expiringCount > 0) {
+                    expiringBadge.text(expiringCount).show();
+                } else {
+                    expiringBadge.hide();
                 }
             },
-            error: function() {
+            error: function () {
                 console.error("Failed to fetch pending transactions.");
             }
         });
     }
+
     updatePendingTransactions();
 
     setInterval(updatePendingTransactions, 5000);
 </script>
 
 <script>
-
-document.addEventListener("DOMContentLoaded", function() {
+    document.addEventListener("DOMContentLoaded", function () {
         document.querySelectorAll("form").forEach(form => {
-            form.addEventListener("submit", function() {
+            form.addEventListener("submit", function () {
                 const submitButton = this.querySelector("button[type='submit']");
                 if (submitButton) {
                     submitButton.disabled = true;
