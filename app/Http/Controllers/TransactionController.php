@@ -163,7 +163,20 @@ class TransactionController extends Controller
         if ($product) {
             return redirect()->back()->with('success', 'Product updated successfully');
         } else {
-            throw new \Exception('Failed to insert data');
+            return redirect()->back()->with('error', 'Failed to insert data');
+        }
+    }
+
+    public function storeReturnedNote(Request $request){
+        $detailTransaction_id = $request->detail_transaction_id;
+        $result = DetailTransaction::where('id', $detailTransaction_id)->update([
+            'returned_note' => $request->returned_note,
+        ]);
+
+        if ($result) {
+            return redirect()->back()->with('success', 'Product updated successfully');
+        } else {
+            return redirect()->back()->with('error', 'Failed to insert data');
         }
     }
 

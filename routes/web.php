@@ -51,6 +51,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/transaction_in_progress/{transaction}/finish', [TransactionInProgressController::class, 'finish'])->name('transaction_in_progress.finish');
     Route::resource('/transaction_in_progress', TransactionInProgressController::class);
     Route::post('/transaction_store_returned_photo',[TransactionController::class, 'storeReturnedPhoto'])->name('transaction.store.returnedPhoto');
+    Route::post('/transaction_store_returned_note',[TransactionController::class, 'storeReturnedNote'])->name('transaction.store.returnedNote');
     Route::get('/pending-transactions-count', [UtilityController::class, 'pendingTransactionsCount'])->name('pending-transactions-count');
 });
 
