@@ -113,7 +113,7 @@
                                 <div class="row mb-2">
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label for="fullname">Fullname</label>
+                                            <label for="fullname">Fullname<span class="text-danger">*</span></label>
                                             <input type="text"
                                                 class="form-control @error('fullname') is-invalid @enderror" id="fullname"
                                                 name="fullname" placeholder="Fullname" required
@@ -128,7 +128,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label for="email">Email</label>
+                                            <label for="email">Email<span class="text-danger">*</span></label>
                                             <input type="email" class="form-control @error('email') is-invalid @enderror"
                                                 id="email" name="email" placeholder="Email" required
                                                 value="{{ old('email', $user->email) }}"
@@ -158,7 +158,7 @@
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label for="role">Role</label>
+                                            <label for="role">Role<span class="text-danger">*</span></label>
                                             <select class="form-control @error('role') is-invalid @enderror" id="role"
                                                 name="role" required @if (Auth::user()->role == 'admin') disabled @endif>
                                                 <option disabled>Choose a role</option>
@@ -184,7 +184,7 @@
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label for="is_active">Status</label>
+                                            <label for="is_active">Status<span class="text-danger">*</span></label>
                                             <select class="form-control @error('is_active') is-invalid @enderror"
                                                 id="is_active" name="is_active" required
                                                 @if (Auth::user()->role == 'admin') disabled @endif>

@@ -38,7 +38,7 @@
                                 <div class="row">
                                     <div class="col-md-6 mb-2">
                                         <div class="form-group">
-                                            <label for="name">Product Name</label>
+                                            <label for="name">Product Name<span class="text-danger">*</span></label>
                                             <input type="text" class="form-control @error('name') is-invalid @enderror"
                                                 id="name" name="name" placeholder="Product Name" required
                                                 value="{{ old('name') }}">
@@ -61,7 +61,7 @@
                                 </div>
                                  <div class="col-md-12 mb-2">
                                 <div class="form-group">
-                                    <label for="description">Description</label>
+                                    <label for="description">Description<span class="text-danger">*</span></label>
                                     <textarea class="form-control @error('description') is-invalid @enderror" id="description" name="description"
                                         placeholder="Product Description">{{ old('description') }}</textarea>
                                     @error('description')
@@ -73,7 +73,7 @@
                                 <div class="row">
                                     <div class="col-md-6 mb-2">
                                         <div class="form-group">
-                                            <label for="categorySelect">Select a Category:</label>
+                                            <label for="categorySelect">Select a Category:<span class="text-danger">*</span></label>
                                             <select class="form-control @error('category_id') is-invalid @enderror"
                                                 id="categorySelect" name="category_id" required>
                                                 <option disabled selected>Choose a category</option>
@@ -92,7 +92,7 @@
 
                                     <div class="col-md-6 mb-2">
                                         <div class="form-group">
-                                            <label for="officeSelect">Select an Office:</label>
+                                            <label for="officeSelect">Select an Office:<span class="text-danger">*</span></label>
                                             <select class="form-control @error('office_id') is-invalid @enderror"
                                                 id="officeSelect" name="office_id" required>
                                                 <option disabled selected>Choose an office</option>
@@ -111,7 +111,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="product_type">Type</label>
+                                    <label for="product_type">Type<span class="text-danger">*</span></label>
                                     <select class="form-control @error('product_type') is-invalid @enderror"
                                         id="product_type" name="product_type" required>
                                         <option value="">Choose Type</option>
@@ -129,7 +129,7 @@
 
                                 @if (Auth::user()->role == 'superadmin' || Auth::user()->role == 'manager')
                                     <div class="form-group">
-                                        <label for="is_active">Is Active</label>
+                                        <label for="is_active">Is Active<span class="text-danger">*</span></label>
                                         <select class="form-control @error('is_active') is-invalid @enderror" id="is_active"
                                             name="is_active" required>
                                             <option value="1" {{ old('is_active') == '1' ? 'selected' : '' }}>Yes

@@ -56,7 +56,7 @@
                                 <div class="row mb-2">
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label for="name">Name</label>
+                                            <label for="name">Name<span class="text-danger">*</span></label>
                                             <input type="text" class="form-control @error('name') is-invalid @enderror"
                                                 id="name" name="name" placeholder="Name" required
                                                 value="{{ old('name', $office->name) }}">
@@ -69,7 +69,7 @@
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label for="code">Code</label>
+                                            <label for="code">Code<span class="text-danger">*</span></label>
                                             <input type="text" class="form-control @error('code') is-invalid @enderror"
                                                 id="code" name="code" placeholder="code" required
                                                 value="{{ old('code', $office->code) }}">
@@ -82,7 +82,7 @@
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label for="slug">Slug</label>
+                                            <label for="slug">Slug<span class="text-danger">*</span></label>
                                             <input type="text" class="form-control @error('slug') is-invalid @enderror"
                                                 id="slug" name="slug" placeholder="Slug" required
                                                 value="{{ old('slug', $office->slug) }}">
@@ -97,7 +97,7 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label for="address">Address</label>
+                                            <label for="address">Address<span class="text-danger">*</span></label>
                                             <input type="text"
                                                 class="form-control @error('address') is-invalid @enderror" id="address"
                                                 name="address" placeholder="Address" required
@@ -111,7 +111,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label for="is_active">Status</label>
+                                            <label for="is_active">Status<span class="text-danger">*</span></label>
                                             <select class="form-control @error('is_active') is-invalid @enderror"
                                                 id="is_active" name="is_active" required>
                                                 <option value="">Choose a status</option>

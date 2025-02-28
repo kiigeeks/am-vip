@@ -80,7 +80,7 @@
                     <input type="text" name="product_id" value="{{ $product->id }}" hidden>
                     <div class="modal-body">
                         <div class="mb-3">
-                            <label for="name" class="form-label">Name</label>
+                            <label for="name" class="form-label">Name<span class="text-danger">*</span></label>
                             <input type="text" class="form-control" id="name" name="name" required />
                         </div>
                         <div class="input-group mb-3">
@@ -193,7 +193,7 @@
                         </div>
                         <div class="col-12 col-lg-4 ">
                             <div class="form-group mb-2">
-                                <label for="name">Name</label>
+                                <label for="name">Name<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control @error('name') is-invalid @enderror"
                                     id="name" name="name" placeholder="Name" required
                                     value="{{ old('name', $product->name) }}">
@@ -219,7 +219,7 @@
                             </div>
 
                             <div class="form-group mb-2">
-                                <label for="description">Description</label>
+                                <label for="description">Description<span class="text-danger">*</span></label>
                                 <textarea class="form-control @error('description') is-invalid @enderror" id="description" name="description"
                                     placeholder="Description" required>{{ old('description', $product->description) }}</textarea>
                                 @error('description')
@@ -241,7 +241,7 @@
                             </div>
 
                             <div class="form-group mb-2">
-                                <label for="categorySelect">Select an Category:</label>
+                                <label for="categorySelect">Select an Category:<span class="text-danger">*</span></label>
                                 <select class="form-control" id="categorySelect" name="category_id">
                                     <option disabled selected>Choose an category</option>
                                     @foreach ($categories as $category)
@@ -254,7 +254,7 @@
                             </div>
 
                             <div class="form-group mb-2">
-                                <label for="officeSelect">Select an Office:</label>
+                                <label for="officeSelect">Select an Office:<span class="text-danger">*</span></label>
                                 <select class="form-control" id="officeSelect" name="office_id">
                                     <option disabled selected>Choose an office</option>
                                     @foreach ($offices as $office)
@@ -267,7 +267,7 @@
                             </div>
 
                             <div class="form-group mb-2 mt-2">
-                                <label for="product_type">Type</label>
+                                <label for="product_type">Type<span class="text-danger">*</span></label>
                                 <select class="form-control @error('product_type') is-invalid @enderror" id="product_type"
                                     name="product_type" required>
                                     <option value="">Choose Type</option>
@@ -286,7 +286,7 @@
                             </div>
 
                             <div class="form-group mb-2">
-                                <label for="status">Status</label>
+                                <label for="status">Status<span class="text-danger">*</span></label>
                                 <select class="form-control @error('status') is-invalid @enderror" id="status"
                                     name="status" required>
                                     <option value="">Choose a status</option>
@@ -318,7 +318,7 @@
                             </div>
 
                             <div class="form-group mb-2">
-                                <label for="is_active">Is Active</label>
+                                <label for="is_active">Is Active<span class="text-danger">*</span></label>
                                 <select class="form-control @error('is_active') is-invalid @enderror" id="is_active"
                                     name="is_active" required>
                                     <option value="">Choose status</option>

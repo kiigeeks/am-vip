@@ -52,7 +52,7 @@
                         </li>
                         <li class="nav-item">
                             <a href="{{ route('product_categories.index') }}"
-                                class="nav-link {{ Request::is('product_categories') ? 'active bg-white text-dark' : '' }}">
+                                class="nav-link {{ Request::is('product_categories*') ? 'active bg-white text-dark' : '' }}">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Categories</p>
                             </a>
@@ -125,7 +125,7 @@
                 @if (Auth::user()->role != 'employee')
                     <li class="nav-item">
                         <a href="{{ route('offices.index') }}"
-                            class="nav-link {{ Request::is('offices') ? 'active bg-white text-dark' : '' }}">
+                            class="nav-link {{ Request::is('offices*') ? 'active bg-white text-dark' : '' }}">
                             <i class="nav-icon bi bi-building"></i>
                             <p>Offices</p>
                         </a>
