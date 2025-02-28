@@ -222,7 +222,7 @@
 
                     <hr class="my-4">
                     @endforeach
-                    <a href={{ route('transaction.history') }} class=" btn btn-danger my-4 updateBtn">Back</a>
+                    <a href={{ route('transaction.history') }} class=" btn btn-danger  updateBtn">Back</a>
                 </div>
             </div>
 

@@ -77,7 +77,6 @@ class TransactionController extends Controller
 
     public function store(Request $request)
     {
-
         $photos = $request->file('photos');
         $office = Office::where('id', $request->office_id)->first();
         $initial = null;
@@ -112,7 +111,7 @@ class TransactionController extends Controller
             'office_id' => $request->office_id,
             'due_date' => $request->due_date,
             'note' => $request->note,
-            'requested_by' => 'Matthew Kevin',
+            'requested_by' => $request->requested_by,
             'created_at' => now(),
             'updated_at' => now(),
         ]);
@@ -132,6 +131,7 @@ class TransactionController extends Controller
                 'transaction_id' => $transaction->id,
                 'product_id' => $productId,
                 'photo' => $photoPath,
+                'note' => $request->product_note,
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
@@ -173,6 +173,8 @@ class TransactionController extends Controller
         $officeId = $request->input('office_id');
         $status = $request->input('status');
         $due_date = $request->input('due_date');
+        $note = $request->input('note');
+        $requested_by = $request->input('requested_by');
         $products = Product::whereIn('id', $productIds)->get();
         return view(
             'admin.pages.transaction.order_confirmation',
@@ -181,7 +183,9 @@ class TransactionController extends Controller
                 'products' => $products,
                 'officeId' => $officeId,
                 'status' => $status,
-                'due_date' => $due_date
+                'due_date' => $due_date,
+                'note' => $note,
+                'requested_by' => $requested_by,
             ]
         );
     }

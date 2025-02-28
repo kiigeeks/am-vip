@@ -24,6 +24,9 @@
         appearance: auto;
     }
 
+    .card-footer {
+        padding-left: 0 ;
+    }
     .admin-role button[type='submit'],
     .admin-role a.submitButton {
         display: none !important;
