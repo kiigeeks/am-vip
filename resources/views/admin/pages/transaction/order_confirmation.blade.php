@@ -56,13 +56,14 @@
                                         @endif
                                     </label>
                                 </div>
-                                <div class="d-flex align-items-center gap-2">
-                                <label for="due_date">Tanggal Pengembalian:</label>
-                                <input type="date" name="due_date" value ="{{ $due_date }}" id="" readonly
-                                    class="form-control" style="width: fit-content">
-                                </div>
+                                @if ($due_date != null)
+                                    <div class="d-flex align-items-center gap-2">
+                                        <label for="due_date">Tanggal Pengembalian:</label>
+                                        <input type="date" name="due_date" value="{{ $due_date }}" id="" readonly
+                                            class="form-control" style="width: fit-content">
+                                    </div>
+                                @endif
                             </div>
-
 
                             <input type="hidden" name="office_id" value="{{ $officeId }}">
                             @foreach ($products as $index => $product)
@@ -85,5 +86,3 @@
     </div>
 
 @endsection
-
-

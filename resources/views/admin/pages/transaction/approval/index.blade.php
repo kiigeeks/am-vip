@@ -95,7 +95,7 @@
                                         <tr>
                                             <th>Date</th>
                                             <th>Code</th>
-                                            <th>Name</th>
+                                            <th>Requested By</th>
                                             <th>Status</th>
                                             <th>Action</th>
                                         </tr>
@@ -109,7 +109,7 @@
                                         <tr>
                                             <th>Date</th>
                                             <th>Code</th>
-                                            <th>Name</th>
+                                            <th>Requested By</th>
                                             <th>Status</th>
                                             <th>Action</th>
                                         </tr>

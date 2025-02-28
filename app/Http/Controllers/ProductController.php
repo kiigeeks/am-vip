@@ -44,7 +44,9 @@ class ProductController extends Controller
                 return [
                     'status' => $detail->transaction->status,
                     'approved_by' => $detail->transaction->approve->fullname ?? 'Unknown',
-                    'borrowed_by' => $detail->transaction->user->fullname ?? null,
+                    'handled_by' => $detail->transaction->user->fullname ?? '-',
+                    'requested_by' => $detail->transaction->requested_by ?? '-',
+                    'note' => $detail->transaction->note,
                     'created_at' => $detail->transaction->created_at,
                 ];
             });

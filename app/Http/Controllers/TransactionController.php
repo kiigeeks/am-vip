@@ -111,6 +111,8 @@ class TransactionController extends Controller
             'user_id' => Auth::id(),
             'office_id' => $request->office_id,
             'due_date' => $request->due_date,
+            'note' => $request->note,
+            'requested_by' => $request->requested_by,
             'created_at' => now(),
             'updated_at' => now(),
         ]);

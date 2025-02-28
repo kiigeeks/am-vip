@@ -2,7 +2,7 @@
     <tr>
         <td>{{ $transaction->created_at }}</td>
         <td>{{ $transaction->code }}</td>
-        <td>{{ $transaction->user->fullname }}</td>
+        <td>{{ $transaction->requested_by ?? '-' }}</td>
         <td>
             @if ($transaction->status == 'maintenance')
                 <span class="badge d-inline-block text-center bg-warning rounded-pill text-uppercase py-2"

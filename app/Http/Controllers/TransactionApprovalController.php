@@ -53,7 +53,7 @@ class TransactionApprovalController extends Controller
 
             $productIds = $detailTransactions->pluck('product_id')->toArray();
 
-            if($transaction->due_date < now()->subDay()) {
+            if($transaction->due_date != null && $transaction->due_date < now()->subDay()) {
                 return back()->with('error', 'Transaksi tidak dapat di-accept karena sudah melebihi batas waktu.');
             }
 

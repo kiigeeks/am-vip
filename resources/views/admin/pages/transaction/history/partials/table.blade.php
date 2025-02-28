@@ -2,7 +2,7 @@
     <tr>
         <td>{{ $transaction->created_at }}</td>
         <td>{{ $transaction->code }}</td>
-        <td>{{ $transaction->user->fullname }}</td>
+        <td>{{ $transaction->requested_by }}</td>
         <td>{{ $transaction->due_date }}</td>
         <td>
             @if ($transaction->status_transaction == 'pending')

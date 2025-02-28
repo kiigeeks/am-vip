@@ -21,6 +21,7 @@ return new class extends Migration
             $table->date('due_date')->nullable();
             $table->foreignId('office_id')->references('id')->on('offices')->onDelete('cascade');
             $table->enum('status_transaction', ['pending', 'success', 'returned', 'canceled'])->default('pending');
+            $table->string('requested_by');
             $table->text('note')->nullable();
             $table->timestamps();
         });

@@ -546,9 +546,19 @@
                                         by
                                         {{ $transaction['approved_by'] }}
                                     </h3>
-                                    @if ($transaction['borrowed_by'])
+                                    @if ($transaction['handeled_by'])
                                         <div class="timeline-body">
-                                            Requested by: <strong>{{ $transaction['borrowed_by'] }}</strong>
+                                            Handled by: <strong>{{ $transaction['handeled_by'] }}</strong>
+                                        </div>
+                                    @endif
+                                    @if ($transaction['requested_by'])
+                                        <div class="timeline-body">
+                                            Requested by: <strong>{{ $transaction['requested_by'] }}</strong>
+                                        </div>
+                                    @endif
+                                    @if ($transaction['note'])
+                                        <div class="timeline-body">
+                                            Note: <strong>{{ $transaction['note'] }}</strong>
                                         </div>
                                     @endif
                                 </div>

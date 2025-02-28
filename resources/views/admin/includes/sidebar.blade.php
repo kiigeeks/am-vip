@@ -76,7 +76,7 @@
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
                             <a href="{{ route('transactions.index') }}"
-                                class="nav-link {{ Request::is('transactions') ? 'active bg-white text-dark' : '' }}">
+                                class="nav-link {{ Request::is('transactions') || Request::is('transaction_confirmation*') ? 'active bg-white text-dark' : '' }}">
                                 <i class="nav-icon bi bi-circle "></i>
                                 <p>Manage Products</p>
                             </a>
