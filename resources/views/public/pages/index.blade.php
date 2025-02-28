@@ -370,8 +370,8 @@
         </div>
 
         {{-- Timeline --}}
-        <h3 class="mb-3">Timeline</h3>
-            <div class="timeline">
+        <h3 class="app-content-header mb-3">Timeline</h3>
+            <div class="app-content timeline">
                 @php
                     // Mengelompokkan transaksi berdasarkan tanggal (tanpa jam)
                     $groupedTransactions = $transactions->groupBy(function ($transaction) {
@@ -395,7 +395,7 @@
                             $dateColor = $statusMap[$status][1] ?? 'text-bg-secondary';
                         @endphp
 
-                        <div class="time-label"><span class="{{ $dateColor }}">{{ $date }}</span></div>
+                        <div class="app-content time-label"><span class="{{ $dateColor }}">{{ $date }}</span></div>
 
                         @foreach ($transactionsByDate as $transaction)
                             @php
