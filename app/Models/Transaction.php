@@ -21,6 +21,7 @@ class Transaction extends Model
         'office_id',
         'status_transaction',
         'note',
+        'requested_by',
         'created_at',
         'updated_at',
     ];

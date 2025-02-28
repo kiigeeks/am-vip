@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string('photo_returned')->nullable();
             $table->string('photo')->nullable();
             $table->text('note')->nullable();
+            $table->text('returned_note')->nullable();
             $table->timestamps();
         });
     }

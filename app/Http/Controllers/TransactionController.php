@@ -112,7 +112,7 @@ class TransactionController extends Controller
             'office_id' => $request->office_id,
             'due_date' => $request->due_date,
             'note' => $request->note,
-            'requested_by' => $request->requested_by,
+            'requested_by' => 'Matthew Kevin',
             'created_at' => now(),
             'updated_at' => now(),
         ]);
