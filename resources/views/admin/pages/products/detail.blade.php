@@ -498,7 +498,6 @@
             @endif
         </div>
         {{-- Timeline --}}
-
             <h3 class="mb-3">Timeline</h3>
             <div class="timeline">
                 @php
@@ -546,9 +545,9 @@
                                         by
                                         {{ $transaction['approved_by'] }}
                                     </h3>
-                                    @if ($transaction['handeled_by'])
+                                    @if ($transaction['handled_by'])
                                         <div class="timeline-body">
-                                            Handled by: <strong>{{ $transaction['handeled_by'] }}</strong>
+                                            Handled by: <strong>{{ $transaction['handled_by'] }}</strong>
                                         </div>
                                     @endif
                                     @if ($transaction['requested_by'])
@@ -556,9 +555,9 @@
                                             Requested by: <strong>{{ $transaction['requested_by'] }}</strong>
                                         </div>
                                     @endif
-                                    @if ($transaction['note'])
+                                    @if ($transaction['returned_note'])
                                         <div class="timeline-body">
-                                            Note: <strong>{{ $transaction['note'] }}</strong>
+                                            Returned Note: {{ $transaction['returned_note'] }}
                                         </div>
                                     @endif
                                 </div>
@@ -571,7 +570,7 @@
                     </div>
                 @endif
 
-        </div>
+            </div>
         <a href={{ route('products.index') }} class="btn btn-danger ms-2">Back</a>
     </div>
     <!--end::App Main-->

@@ -12,223 +12,232 @@
 @endpush
 @section('container')
 
-<div class="modal fade" id="viewPhotoModal" tabindex="-1" aria-labelledby="viewPhotoModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <!-- Header -->
-            <div class="modal-header">
-                <h5 class="modal-title" id="viewPhotoModalLabel">Product Gallery</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
+    <div class="modal fade" id="viewPhotoModal" tabindex="-1" aria-labelledby="viewPhotoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <!-- Header -->
+                <div class="modal-header">
+                    <h5 class="modal-title" id="viewPhotoModalLabel">Product Gallery</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
 
-            <!-- Body -->
-            <div class="modal-body text-center">
-                <img id="modalPhoto" src="" class="img-fluid rounded" style="max-width: 80%; height: auto;"
-                    alt="Photo Preview">
-            </div>
+                <!-- Body -->
+                <div class="modal-body text-center">
+                    <img id="modalPhoto" src="" class="img-fluid rounded" style="max-width: 80%; height: auto;"
+                        alt="Photo Preview">
+                </div>
 
-            <div class="modal-footer">
-                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<div class="app-content-header">
-    <!--begin::Container-->
-    <div class="container-fluid">
-        <!--begin::Row-->
-        <div class="row">
-            <div class="col-sm-6">
-                <h3 class="mb-0">{{ $menu }}</h3>
-            </div>
-            <div class="col-sm-6">
-                <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
-                    <li class="breadcrumb-item"><a href="{{ route('transaction.history') }}">Transactions History</a>
-                    </li>
-                    <li class="breadcrumb-item active" aria-current="page">{{ $menu }}</li>
-                </ol>
-            </div>
-        </div>
-        <!--end::Row-->
-    </div>
-    <!--end::Container-->
-</div>
-
-<div class="content-wrapper mt-2">
-    <section class="content">
+    <div class="app-content-header">
+        <!--begin::Container-->
         <div class="container-fluid">
-            <div class="card card-secondary mb-4">
-                <div class="card-header">
-                    <h3 class="card-title">Transaction Details</h3>
+            <!--begin::Row-->
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="mb-0">{{ $menu }}</h3>
                 </div>
-
-                <div class="card-body container-fluid">
-                    <div class="row">
-                        <div class="col-md-6 mb-2">
-                            <label class="form-label">Code</label>
-                            <input type="text" class="text-capitalize form-control"
-                                value="{{ $transaction->code ?? '-' }}" readonly>
-                        </div>
-
-                        <div class="col-md-6 mb-2">
-                            <label class="form-label">Status</label>
-                            <input type="text" class="text-capitalize form-control"
-                                value="{{ $transaction->status ?? '-' }}" readonly>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6 mb-2">
-                            <label class="form-label">User</label>
-                            <input type="text" class="text-capitalize form-control"
-                                value="{{ $transaction->user->fullname ?? '-' }}" readonly>
-                        </div>
-
-                        <div class="col-md-6 mb-2">
-                            <label class="form-label">Approved By</label>
-                            <input type="text" class="text-capitalize form-control"
-                                value="{{ $transaction->approve->fullname ?? '-' }}" readonly>
-                        </div>
-                    </div>
-
-                    <div class="row">
-
-                        <div class="col-md-6 mb-2">
-                            <label class="form-label">Returned Date</label>
-                            <input type="date" class="form-control" value="{{ $transaction->returned_date ?? '-' }}"
-                                readonly>
-                        </div>
-
-                        <div class="col-md-6 mb-2">
-                            <label class="form-label">Due Date</label>
-                            <input type="date" class="form-control" value="{{ $transaction->due_date ?? '-' }}"
-                                readonly>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6 mb-2">
-                            <label class="form-label">Office ID</label>
-                            <input type="text" class="text-capitalize form-control"
-                                value="{{ $transaction->office->name ?? '-' }}" readonly>
-                        </div>
-                        <div class="col-md-6 mb-2">
-                            <label class="form-label">Status Transaction</label>
-                            <input type="text" class="text-capitalize form-control"
-                                value="{{ $transaction->status_transaction ?? '-' }}" readonly>
-                        </div>
-                    </div>
-                    <div class="row">
-
-                        <div class="col-md-6 mb-2">
-                            <label class="form-label">Note</label>
-                            <textarea class="form-control" rows="3" readonly>{{ $transaction->note ?? '-' }}</textarea>
-                        </div>
-                    </div>
-
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-end">
+                        <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('transaction.history') }}">Transactions History</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ $menu }}</li>
+                    </ol>
                 </div>
             </div>
-
-            <div class="card card-secondary">
-                <div class="card-header">
-                    <h3 class="card-title">Product Details</h3>
-                </div>
-
-                <div class="card-body">
-                    @foreach ($detailTransactions as $detailTransaction)
-                    <h3 class="text-capitalize fw-bold mb-4">{{ $detailTransaction->product->code }} -
-                        {{ $detailTransaction->product->name }}
-                    </h3>
-
-                    <div class="row">
-                        <div class="col-md-6 mb-2">
-                            <label class="form-label">Return Status</label>
-                            @if ($detailTransaction->is_return == true)
-                                <input type="text " class="form-control text-muted" value="Product Has Been Returned"
-                                    readonly>
-                            @elseif ($detailTransaction->is_return == false)
-                                <input type="text " class="form-control text-muted" value="Product Has Not Been Returned"
-                                    readonly>
-                            @endif
-                        </div>
-                        <div class="col-md-6 mb-2">
-                            <label class="form-label">Returned By</label>
-                            <input type="text" class="form-control"
-                                value="{{ $detailTransaction->user_returned_id ?? '-' }}" readonly>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6 mb-2">
-                            <label class="form-label">Returned Date</label>
-                            <input type="text" class="form-control"
-                                value="{{ $detailTransaction->returned_date ?? '-' }}" readonly>
-                        </div>
-                        <div class="col-md-6 mb-2">
-                            <label class="form-label">Note</label>
-                            <input type="text" class="form-control" value="{{ $detailTransaction->note ?? '-' }}"
-                                readonly>
-                        </div>
-                    </div>
-                    <div class="row">
-                        @if($transaction->status_transaction === 'success')
-                        <div class="col-12 mb-2 d-flex flex-column">
-                            <label class="form-label">Upload Returned Photo</label>
-                            <form class="photoUploadForm mb-2" action="{{ route('transaction.store.returnedPhoto') }}"
-                                method="POST" enctype="multipart/form-data" id="photoUploadForm">
-                                @csrf
-                                <input type="hidden" name="detail_transaction_id" value="{{ $detailTransaction->id }}">
-
-                                <input type="file"
-                                    class="form-control @error('photo') is-invalid @enderror returnedPhoto"
-                                    name="returned_photo" accept="image/*" required id="returnedPhotoInput">
-                            </form>
-                        </div>
-                        @endif
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6 mb-4 d-flex flex-column align-items-start ">
-                            <label class="form-label">Returned Photo</label>
-                            @if($detailTransaction->photo_returned)
-                                <img src="{{ asset('storage/' . $detailTransaction->photo_returned) }}"
-                                    class="gallery-photo rounded shadow-sm"
-                                    style="height: 20rem; object-fit: contain; transition: transform 0.3s ease-in-out; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);"
-                                    data-photo="{{ asset('storage/' . $detailTransaction->photo_returned) }}"
-                                    data-bs-toggle="modal" data-bs-target="#viewPhotoModal">
-                            @else
-                                <div class="bg-light p-4 rounded shadow-sm">
-                                    <p class="text-muted mb-0">No photo available</p>
-                                </div>
-                            @endif
-                        </div>
-                        <div class="col-md-6 mb-4 d-flex flex-column align-items-start ">
-                            <label class="form-label">Initial Condition Photo</label>
-                            @if ($detailTransaction->photo)
-                                <img src="{{ asset('storage/' . $detailTransaction->photo) }}"
-                                    class="gallery-photo rounded shadow-sm"
-                                    style="height: 20rem; object-fit: contain; transition: transform 0.3s ease-in-out; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);"
-                                    data-photo="{{ asset('storage/' . $detailTransaction->photo) }}" data-bs-toggle="modal"
-                                    data-bs-target="#viewPhotoModal">
-                            @else
-                                <div class="bg-light p-4 rounded shadow-sm">
-                                    <p class="text-muted mb-0">No photo available</p>
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-
-                    <hr class="my-4">
-                    @endforeach
-                    <a href={{ route('transaction.history') }} class=" btn btn-danger  updateBtn">Back</a>
-                </div>
-            </div>
-
+            <!--end::Row-->
         </div>
-    </section>
-</div>
+        <!--end::Container-->
+    </div>
+
+    <div class="content-wrapper mt-2">
+        <section class="content">
+            <div class="container-fluid">
+                <div class="card card-secondary mb-4">
+                    <div class="card-header">
+                        <h3 class="card-title">Transaction Details</h3>
+                    </div>
+
+                    <div class="card-body container-fluid">
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">Code</label>
+                                <input type="text" class="text-capitalize form-control"
+                                    value="{{ $transaction->code ?? '-' }}" readonly>
+                            </div>
+
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">Status</label>
+                                <input type="text" class="text-capitalize form-control"
+                                    value="{{ $transaction->status ?? '-' }}" readonly>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">User</label>
+                                <input type="text" class="text-capitalize form-control"
+                                    value="{{ $transaction->user->fullname ?? '-' }}" readonly>
+                            </div>
+
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">Approved By</label>
+                                <input type="text" class="text-capitalize form-control"
+                                    value="{{ $transaction->approve->fullname ?? '-' }}" readonly>
+                            </div>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">Returned Date</label>
+                                <input type="date" class="form-control" value="{{ $transaction->returned_date ?? '-' }}"
+                                    readonly>
+                            </div>
+
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">Due Date</label>
+                                <input type="date" class="form-control" value="{{ $transaction->due_date ?? '-' }}"
+                                    readonly>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">Office ID</label>
+                                <input type="text" class="text-capitalize form-control"
+                                    value="{{ $transaction->office->name ?? '-' }}" readonly>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">Status Transaction</label>
+                                <input type="text" class="text-capitalize form-control"
+                                    value="{{ $transaction->status_transaction ?? '-' }}" readonly>
+                            </div>
+                        </div>
+                        <div class="row">
+
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label">Note</label>
+                                <textarea class="form-control" rows="3" readonly>{{ $transaction->note ?? '-' }}</textarea>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="card card-secondary">
+                    <div class="card-header">
+                        <h3 class="card-title">Product Details</h3>
+                    </div>
+
+                    <div class="card-body">
+                        @foreach ($detailTransactions as $detailTransaction)
+                            <h3 class="text-capitalize fw-bold mb-4">{{ $detailTransaction->product->code }} -
+                                {{ $detailTransaction->product->name }}
+                            </h3>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Return Status</label>
+                                    @if ($detailTransaction->is_return == true)
+                                        <input type="text " class="form-control text-muted" value="Product Has Been Returned"
+                                            readonly>
+                                    @elseif ($detailTransaction->is_return == false)
+                                        <input type="text " class="form-control text-muted" value="Product Has Not Been Returned"
+                                            readonly>
+                                    @endif
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Returned By</label>
+                                    <input type="text" class="form-control"
+                                        value="{{ $detailTransaction->returned->fullname ?? '-' }}" readonly>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Returned Date</label>
+                                    <input type="text" class="form-control"
+                                        value="{{ $detailTransaction->returned_date ?? '-' }}" readonly>
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Note</label>
+                                    <input type="text" class="form-control" value="{{ $detailTransaction->note ?? '-' }}"
+                                        readonly>
+                                </div>
+                            </div>
+                            @if($transaction->status_transaction === 'success')
+                                <div class="row">
+                                    <div class="col-6 mb-2 d-flex flex-column">
+                                        <label class="form-label">Upload Returned Photo</label>
+                                        <form class="photoUploadForm mb-2" action="{{ route('transaction.store.returnedPhoto') }}"
+                                            method="POST" enctype="multipart/form-data">
+                                            @csrf
+                                            <input type="hidden" name="detail_transaction_id" value="{{ $detailTransaction->id }}">
+                                            <input type="file" class="form-control returnedPhoto" name="returned_photo"
+                                                accept="image/*" required>
+                                        </form>
+
+                                    </div>
+                                    <div class="col-6 mb-2 d-flex flex-column">
+                                        <label class="form-label">Returned Note</label>
+                                        <form class="noteUploadForm mb-2" action="{{ route('transaction.store.returnedNote') }}"
+                                            method="POST" enctype="multipart/form-data" id="noteUploadForm">
+                                            @csrf
+                                            <input type="hidden" name="detail_transaction_id" value="{{ $detailTransaction->id }}">
+                                            <input type="text" class="form-control returnedNoteInput" name="returned_note"
+                                                value="{{ $detailTransaction->returned_note ?? '-'}}">
+                                        </form>
+                                    </div>
+                                </div>
+                            @endif
+
+                            <div class="row">
+                                <div class="col-md-6 mb-4 d-flex flex-column align-items-start ">
+                                    <label class="form-label">Returned Photo</label>
+                                    @if($detailTransaction->photo_returned)
+                                        <img src="{{ asset('storage/' . $detailTransaction->photo_returned) }}"
+                                            class="gallery-photo rounded shadow-sm"
+                                            style="height: 20rem; object-fit: contain; transition: transform 0.3s ease-in-out; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);"
+                                            data-photo="{{ asset('storage/' . $detailTransaction->photo_returned) }}"
+                                            data-bs-toggle="modal" data-bs-target="#viewPhotoModal">
+                                    @else
+                                        <div class="bg-light p-4 rounded shadow-sm">
+                                            <p class="text-muted mb-0">No photo available</p>
+                                        </div>
+                                    @endif
+                                </div>
+                                <div class="col-md-6 mb-4 d-flex flex-column align-items-start ">
+                                    <label class="form-label">Initial Condition Photo</label>
+                                    @if ($detailTransaction->photo)
+                                        <img src="{{ asset('storage/' . $detailTransaction->photo) }}"
+                                            class="gallery-photo rounded shadow-sm"
+                                            style="height: 20rem; object-fit: contain; transition: transform 0.3s ease-in-out; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);"
+                                            data-photo="{{ asset('storage/' . $detailTransaction->photo) }}" data-bs-toggle="modal"
+                                            data-bs-target="#viewPhotoModal">
+                                    @else
+                                        <div class="bg-light p-4 rounded shadow-sm">
+                                            <p class="text-muted mb-0">No photo available</p>
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+                        @endforeach
+                        <a href={{ route('transaction.history') }} class=" btn btn-danger my-4 updateBtn">Back</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
 @endsection
 
 @push('addon-script')
@@ -242,16 +251,17 @@
                 });
             });
 
-            // Auto-submit form when returned photo is selected
-            const returnedPhotoInput = document.getElementById('returnedPhotoInput');
-            if (returnedPhotoInput) {
-                returnedPhotoInput.addEventListener('change', function () {
-                    const photoUploadForm = document.querySelector('.photoUploadForm');
-                    if (photoUploadForm) {
-                        photoUploadForm.submit(); // Auto-submit the form
-                    }
+            document.querySelectorAll('.returnedPhoto').forEach(input => {
+                input.addEventListener('change', function () {
+                    this.closest('.photoUploadForm').submit();
                 });
-            }
+            });
+
+            document.querySelectorAll('.returnedNoteInput').forEach(input => {
+                input.addEventListener('change', function () {
+                    this.closest('.noteUploadForm').submit();
+                });
+            });
         });
     </script>
 @endpush

@@ -110,37 +110,16 @@
                                                     </div>
                                                 @enderror
                                             </div>
-
-                                            <div class="form-group">
-                                                <label for="photo">Photo</label>
-                                                <input type="file"
-                                                    class="form-control @error('photo') is-invalid @enderror" id="photo"
-                                                    name="photo" required disabled>
-                                                @error('photo')
-                                                    <div class="invalid-feedback">
-                                                        {{ $message }}
-                                                    </div>
-                                                @enderror
-                                            </div>
-
                                             <div class="form-group">
                                                 <label for="category">Category</label>
-                                                <select class="form-control @error('category') is-invalid @enderror"
-                                                    id="category" name="category" required disabled>
-                                                    <option value="">Choose a category</option>
-                                                    <option value="IT" {{ old('category') == 'IT' ? 'selected' : '' }}>
-                                                        IT
-                                                    </option>
-                                                    <option value="HR" {{ old('category') == 'HR' ? 'selected' : '' }}>
-                                                        HR
-                                                    </option>
-                                                    <option value="Finance"
-                                                        {{ old('category') == 'Finance' ? 'selected' : '' }}>Finance
-                                                    </option>
-                                                    <option value="Marketing"
-                                                        {{ old('category') == 'Marketing' ? 'selected' : '' }}>
-                                                        Marketing
-                                                    </option>
+                                                <select class="form-control" id="categorySelect" name="category_id" disabled>
+                                                    <option disabled selected>Choose an category</option>
+                                                    @foreach ($categories as $category)
+                                                        <option value="{{ $category->id }}"
+                                                            {{ old('category_id', $product->category_id) == $category->id ? 'selected' : '' }}>
+                                                            {{ $category->name }}
+                                                        </option>
+                                                    @endforeach
                                                 </select>
                                                 @error('category')
                                                     <div class="invalid-feedback">
@@ -151,21 +130,14 @@
 
                                             <div class="form-group">
                                                 <label for="office">Office</label>
-                                                <select class="form-control @error('office') is-invalid @enderror"
-                                                    id="office" name="office" required disabled>
-                                                    <option value="">Choose an office</option>
-                                                    <option value="New York"
-                                                        {{ old('office') == 'New York' ? 'selected' : '' }}>New York
-                                                    </option>
-                                                    <option value="London"
-                                                        {{ old('office') == 'London' ? 'selected' : '' }}>
-                                                        London</option>
-                                                    <option value="Tokyo"
-                                                        {{ old('office') == 'Tokyo' ? 'selected' : '' }}>
-                                                        Tokyo</option>
-                                                    <option value="Singapore"
-                                                        {{ old('office') == 'Singapore' ? 'selected' : '' }}>Singapore
-                                                    </option>
+                                                <select class="form-control" id="officeSelect" name="office_id" disabled>
+                                                    <option disabled selected>Choose an office</option>
+                                                    @foreach ($offices as $office)
+                                                        <option value="{{ $office->id }}"
+                                                            {{ old('office_id', $product->office_id) == $office->id ? 'selected' : '' }}>
+                                                            {{ $office->name }}
+                                                        </option>
+                                                    @endforeach
                                                 </select>
                                                 @error('office')
                                                     <div class="invalid-feedback">
@@ -175,18 +147,24 @@
                                             </div>
 
 
-                                            <div class="form-group">
-                                                <label for="type">Type</label>
-                                                <input type="text"
-                                                    class="form-control @error('type') is-invalid @enderror" id="type"
-                                                    name="type" placeholder="Type" required
-                                                    value="{{ old('type', $product->type) }}" disabled>
-                                                @error('type')
-                                                    <div class="invalid-feedback">
-                                                        {{ $message }}
-                                                    </div>
-                                                @enderror
-                                            </div>
+                                            <div class="form-group mb-2 mt-2">
+                                            <label for="product_type">Type<span class="text-danger">*</span></label>
+                                            <select class="form-control @error('product_type') is-invalid @enderror" id="product_type"
+                                                name="product_type" disabled>
+                                                <option value="">Choose Type</option>
+                                                <option value="software"
+                                                    {{ old('product_type', $product->type) == 'software' ? 'selected' : '' }}>
+                                                    Software
+                                                </option>
+                                                <option value="hardware"
+                                                    {{ old('product_type', $product->type) == 'hardware' ? 'selected' : '' }}>
+                                                    Hardware
+                                                </option>
+                                            </select>
+                                @error('product_type')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
 
                                             <div class="form-group">
                                                 <label for="status">Status</label>
@@ -194,22 +172,23 @@
                                                     id="status" name="status" required disabled>
                                                     <option value="">Choose a status</option>
                                                     <option value="available"
-                                                        {{ old('status') == 'available' ? 'selected' : '' }}>
+                                                        {{ old('status', $product->status) == 'available' ? 'selected' : '' }}>
                                                         Available</option>
                                                     <option value="maintenance"
-                                                        {{ old('status') == 'maintenance' ? 'selected' : '' }}>
+                                                        {{ old('status', $product->status) == 'maintenance' ? 'selected' : '' }}>
                                                         Maintenance
                                                     </option>
                                                     <option value="borrowed"
-                                                        {{ old('status') == 'borrowed' ? 'selected' : '' }}>Borrowed
+                                                        {{ old('status', $product->status) == 'borrowed' ? 'selected' : '' }}>
+                                                        Borrowed
                                                     </option>
                                                     <option value="sold"
-                                                        {{ old('status') == 'sold' ? 'selected' : '' }}>
+                                                        {{ old('status', $product->status) == 'sold' ? 'selected' : '' }}>
                                                         Sold</option>
                                                     <option value="damaged"
-                                                        {{ old('status') == 'damaged' ? 'selected' : '' }}>Damaged
+                                                        {{ old('status', $product->status) == 'damaged' ? 'selected' : '' }}>
+                                                        Damaged
                                                     </option>
-
                                                 </select>
                                                 @error('status')
                                                     <div class="invalid-feedback">
@@ -391,94 +370,79 @@
         </div>
 
         {{-- Timeline --}}
-        <div class="app-content-header">
-            <h3 class="mb-0">Timeline</h3>
-        </div>
-        <div class="app-content">
-            <div class="timeline">
-                <div class="time-label"><span class="text-bg-success">20 Feb 2025</span></div>
-                <div>
-                    <i class="timeline-icon bi bi-check-circle text-bg-success"></i>
+        <h3 class="app-content-header mb-3">Timeline</h3>
+            <div class="app-content timeline">
+                @php
+                    // Mengelompokkan transaksi berdasarkan tanggal (tanpa jam)
+                    $groupedTransactions = $transactions->groupBy(function ($transaction) {
+                        return \Carbon\Carbon::parse($transaction['created_at'])->format('d M Y');
+                    });
 
-                    <div class="timeline-item">
-                        <span class="time"> <i class="bi bi-clock-fill"></i> 12:05 </span>
-                        <h3 class="timeline-header">
-                            <span class="text-success fw-bold">Available</span> declared by Agung
-                        </h3>
-                        <div class="timeline-body">
-                            Hewan apa yang paling susah menyampaikan pendapat? Se-mute.
-                        </div>
-                        {{-- <div class="timeline-footer">
-                                                    <a class="btn btn-primary btn-sm">Read more</a>
-                                                    <a class="btn btn-danger btn-sm">Delete</a>
-                                                </div> --}}
-                    </div>
-                </div>
-                <div>
-                    <i class="timeline-icon bi bi-wrench text-bg-warning"></i>
-                    <div class="timeline-item">
-                        <span class="time"> <i class="bi bi-clock-fill"></i> 5 mins ago </span>
-                        <h3 class="timeline-header no-border">
-                            <span class="text-warning fw-bold">Maintenance</span> declared by Udin
-                        </h3>
-                    </div>
-                </div>
-                <div>
-                    <i class="timeline-icon bi bi-box-seam text-bg-primary"></i>
-                    <div class="timeline-item">
-                        <span class="time"> <i class="bi bi-clock-fill"></i> 27 mins ago </span>
-                        <h3 class="timeline-header">
-                            <span class="text-primary fw-bold">Borrowed</span> declared by Andi
-                        </h3>
-                        <div class="timeline-body">
-                            Kalau hidup kamu diselimuti masalah, itu tandanya kamu manusia. Kalau
-                            kamu diselimuti wijen, berarti selama ini kamu onde-onde.
-                        </div>
-                        {{-- <div class="timeline-footer">
-                                                    <a class="btn btn-warning btn-sm">View comment</a>
-                                                </div> --}}
-                    </div>
-                </div>
+                    // Mapping warna status
+                    $statusMap = [
+                        'available' => ['bi bi-check-circle', 'text-bg-success', 'text-success'],
+                        'maintenance' => ['bi bi-wrench', 'text-bg-warning', 'text-warning'],
+                        'borrowed' => ['bi bi-box-seam', 'text-bg-primary', 'text-primary'],
+                        'sold' => ['bi bi-cart-check', 'text-bg-secondary', 'text-secondary'],
+                        'damaged' => ['bi bi-exclamation-triangle', 'text-bg-danger', 'text-danger'],
+                    ];
+                @endphp
+                @if ($groupedTransactions->count() > 0)
+                    @foreach ($groupedTransactions as $date => $transactionsByDate)
+                        @php
+                            $lastTransaction = $transactionsByDate->first();
+                            $status = strtolower($lastTransaction['status']);
+                            $dateColor = $statusMap[$status][1] ?? 'text-bg-secondary';
+                        @endphp
 
-                <div class="time-label"><span class="text-bg-success">16 Feb 2025</span></div>
-                <div>
-                    <i class="timeline-icon bi bi-cart-check text-bg-secondary"></i>
-                    <div class="timeline-item">
-                        <span class="time"> <i class="bi bi-clock-fill"></i> 2 days ago </span>
-                        <h3 class="timeline-header">
-                            <span class="text-secondary fw-bold">Sold</span> declared by Edi
-                        </h3>
-                        <div class="timeline-body">
-                            <div class="d-flex justify-content-center overflow-auto" style="max-width: 100%;">
-                                <img src="https://cdn1-production-images-kly.akamaized.net/1ejT_GA_6ebCPOj2XiTFWNWodFk=/500x500/smart/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/3476261/original/025563500_1623141853-4_1cak.jpg"
-                                    style="max-width: 100%; height: auto; display: block;">
+                        <div class="app-content time-label"><span class="{{ $dateColor }}">{{ $date }}</span></div>
+
+                        @foreach ($transactionsByDate as $transaction)
+                            @php
+                                $time = \Carbon\Carbon::parse($transaction['created_at'])->format('H:i');
+
+                                $status = strtolower($transaction['status']);
+                                $icon = $statusMap[$status][0] ?? 'bi bi-info-circle';
+                                $color = $statusMap[$status][1] ?? 'text-bg-secondary';
+                                $textColor = $statusMap[$status][2] ?? 'text-secondary';
+                            @endphp
+
+                            {{-- Timeline Item --}}
+                            <div>
+                                <i class="timeline-icon {{ $icon }} {{ $color }}"></i>
+                                <div class="timeline-item">
+                                    <span class="time"> <i class="bi bi-clock-fill"></i> {{ $time }} </span>
+                                    <h3 class="timeline-header">
+                                        <span class="{{ $textColor }} fw-bold">{{ ucfirst($status) }}</span> declared
+                                        by
+                                        {{ $transaction['approved_by'] }}
+                                    </h3>
+                                    @if ($transaction['handled_by'])
+                                        <div class="timeline-body">
+                                            Handled by: <strong>{{ $transaction['handled_by'] }}</strong>
+                                        </div>
+                                    @endif
+                                    @if ($transaction['requested_by'])
+                                        <div class="timeline-body">
+                                            Requested by: <strong>{{ $transaction['requested_by'] }}</strong>
+                                        </div>
+                                    @endif
+                                    @if ($transaction['returned_note'])
+                                        <div class="timeline-body">
+                                            Returned Note: {{ $transaction['returned_note'] }}
+                                        </div>
+                                    @endif
+                                </div>
                             </div>
-                        </div>
+                        @endforeach
+                    @endforeach
+                @else
+                    <div class="bg-light p-4 rounded shadow-sm">
+                        <p class="text-muted mb-0">No data available</p>
                     </div>
-                </div>
+                @endif
 
-
-                <div>
-                    <i class="timeline-icon bi bi-exclamation-triangle text-bg-danger"></i>
-                    <div class="timeline-item">
-                        <span class="time"> <i class="bi bi-clock-fill"></i> 5 days ago </span>
-                        <h3 class="timeline-header"><span class="text-danger fw-bold">Damaged</span>
-                            declared by Santi
-                        </h3>
-
-                        <div class="timeline-body">
-                            <div class="d-flex justify-content-center overflow-auto" style="max-width: 100%;">
-                                <img src="https://cdn-brilio-net.akamaized.net/webp/news/2021/09/07/213016/1200xauto-11-status-facebook-lucu-jual-barang-rusak-ini-bikin-tepuk-jidat-210907a.jpg"
-                                    style="max-width: 100%; height: auto; display: block;">
-                            </div>
-                        </div>
-                        <div class="timeline-footer">
-                            <a href="#" class="btn btn-sm text-bg-warning"> See comments </a>
-                        </div>
-                    </div>
-                </div>
             </div>
-        </div>
     </div>
     <!--end::App Main-->
     </div>

@@ -53,6 +53,12 @@ class TransactionInProgressController extends Controller
 
             $detailTransactions = DetailTransaction::where('transaction_id', $transaction->id)->get();
 
+            foreach ($detailTransactions as $detailTransaction) {
+                if($detailTransaction->user_returned_id == null){
+                    return redirect()->back()->with('error', 'Ada product yang belum dikembalikan.');
+                }
+            }
+
             $productIds = $detailTransactions->pluck('product_id')->toArray();
 
             //Update status semua product
@@ -61,6 +67,12 @@ class TransactionInProgressController extends Controller
                 ->update([
                     'status' => 'available',
                     'updated_at' => now()
+                ]);
+
+            DB::table('detail_transactions')
+                ->whereIn('transaction_id', $transaction->id)
+                ->update([
+                    'is_return' => true
                 ]);
 
             DB::table('transactions')->where('id', $id)->update([
