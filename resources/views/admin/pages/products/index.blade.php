@@ -91,7 +91,7 @@
                                 <div class="d-flex gap-2" style="position: absolute; right:10px;">
                                     <button class="btn btn-warning" id="printQr"><i
                                             class="bi bi-printer-fill me-2"></i>Print QR</button>
-                                    <a href="{{ route('products.create') }}" class="btn btn-success"><i class="bi bi-plus-lg me-2"></i>Add New</a>
+                                    <a href="{{ route('products.create') }}" class="btn btn-success submitButton"><i class="bi bi-plus-lg me-2"></i>Add New</a>
                                 </div>
                             </div>
                             <!-- /.card-header -->

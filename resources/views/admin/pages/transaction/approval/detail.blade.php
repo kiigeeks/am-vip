@@ -123,14 +123,14 @@
                         <form id="approve-form" action="{{ route('transaction_approval.accept', $transaction->id) }}"
                             method="POST" class="d-inline">
                             @csrf
-                            <button type="button" class="btn btn-success my-4" onclick="confirmApprove()">
+                            <button type="button" class="btn btn-success my-4 submitButton" onclick="confirmApprove()">
                                 <i class="bi bi-check-lg me-2"></i>Approve
                             </button>
                         </form>
                         <form id="reject-form" action="{{ route('transaction_approval.reject', $transaction->id) }}"
                             method="POST" class="d-inline">
                             @csrf
-                            <button type="button" class="btn btn-danger my-4" onclick="confirmReject()">
+                            <button type="button" class="btn btn-danger my-4 submitButton" onclick="confirmReject()">
                                 <i class="bi bi-x-lg me-2"></i>Reject
                             </button>
                         </form>

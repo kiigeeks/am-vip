@@ -23,4 +23,9 @@
     .form-control {
         appearance: auto;
     }
+
+    .admin-role button[type='submit'],
+    .admin-role a.submitButton {
+        display: none !important;
+    }
 </style>

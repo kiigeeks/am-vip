@@ -11,7 +11,8 @@ use Illuminate\Support\Facades\Auth;
 
 class PublicController extends Controller
 {
-    public function index(){
+    public function index()
+    {
         $user_office = Auth::user()->user_offices()->with('office')->get()->pluck('office.id');
 
         $offices = Auth::user()->user_offices()->count();
@@ -25,13 +26,23 @@ class PublicController extends Controller
             ->count();
 
         $expiring_products = Product::with('office')
-            ->join('specifications', 'products.id', '=', 'specifications.product_id') 
+            ->join('specifications', 'products.id', '=', 'specifications.product_id')
             ->whereIn('products.office_id', $user_office)
-            ->whereBetween('specifications.due_date', [Carbon::now(), Carbon::now()->addMonth()])
-            ->orderBy('specifications.due_date') 
-            ->select('products.*') 
+            ->whereBetween('specifications.due_date', [Carbon::now()->startOfDay(), Carbon::now()->addMonth()->endOfDay()])
+            ->orderBy('specifications.due_date')
+            ->select('products.*')
             ->get();
-    
+
+        $overdue_transactions = Transaction::with('office')
+            ->whereIn('office_id', $user_office)
+            ->where('status_transaction', 'success')
+            ->where('due_date', '<', Carbon::now()->startOfDay()) 
+            ->orderBy('due_date', 'asc') 
+            ->limit(5)
+            ->get();
+
+
+
         $transactions = Transaction::with('office')
             ->whereIn('office_id', $user_office)
             ->where('status_transaction', 'pending')
@@ -64,6 +75,7 @@ class PublicController extends Controller
             'users' => $users,
             'transactions' => $transactions,
             'expiring_products' => $expiring_products,
+            'overdue_transactions' => $overdue_transactions,
             'transactions_not_yet_overdue' => $transactions_not_yet_overdue,
             'transactions_due_today' => $transactions_due_today,
             'transactions_overdue' => $transactions_overdue

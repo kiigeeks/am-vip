@@ -120,7 +120,8 @@
 </script>
 
 <script>
-    document.addEventListener("DOMContentLoaded", function () {
+
+document.addEventListener("DOMContentLoaded", function() {
         document.querySelectorAll("form").forEach(form => {
             form.addEventListener("submit", function () {
                 const submitButton = this.querySelector("button[type='submit']");
@@ -129,5 +130,16 @@
                 }
             });
         });
+        const userRole = @json(Auth::check() ? Auth::user()->role : null);
+        if (userRole == 'admin') {
+            document.querySelectorAll("button[type='submit']").forEach(button => {
+                button.disabled = true;
+                button.style.display = 'none';
+            })
+        document.querySelectorAll(".submitButton").forEach(anchor => {
+                anchor.disabled = true;
+                anchor.style.display = 'none';
+            })
+        }
     });
 </script>

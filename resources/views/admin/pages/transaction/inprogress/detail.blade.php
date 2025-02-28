@@ -177,7 +177,7 @@
                 <a href={{ route('transaction_in_progress.index') }} class="btn btn-danger my-4">Back</a>
                 <form id="finish-form" action="{{ route('transaction_in_progress.finish', $transaction->id) }}" method="POST" class="d-inline">
                     @csrf
-                    <button type="button" class="btn btn-success my-4 float-end" onclick="confirmFinish()">
+                    <button type="button" class="btn btn-success my-4 float-end submitButton" onclick="confirmFinish()">
                         Finish
                     </button>
                 </form>

@@ -13,12 +13,11 @@
     <link rel="stylesheet" href="{{ asset('adminlte/plugins/fontawesome-free/css/all.min.css') }}">
 
     @include('admin.includes.styles')
-
     
     @stack('styles')
 </head>
 
-<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary {{ Auth::user()->role == 'admin' ? 'admin-role' : '' }}">
     <div class="app-wrapper">
         @include('admin.includes.navbar')
         @include('admin.includes.sidebar')

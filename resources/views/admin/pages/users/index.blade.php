@@ -71,7 +71,7 @@
                             <div class="card-header d-flex justify-content-between align-items-center">
                                 <h3 class="card-title">List Datas</h3>
                                 @if (Auth::user()->role == "superadmin" || Auth::user()->role == "manager")
-                                    <a href="{{ route('users.create') }}" class="btn btn-success" style="position: absolute; right: 10px; "><i
+                                    <a href="{{ route('users.create') }}" class="btn btn-success submitButton" style="position: absolute; right: 10px; "><i
                                         class="bi bi-plus-lg me-2"></i>Add New</a>
                                 @endif
                             </div>

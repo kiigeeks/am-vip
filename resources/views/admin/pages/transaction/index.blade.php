@@ -1,4 +1,4 @@
-@extends('admin.layouts.main')
+    @extends('admin.layouts.main')
 
 @section('title', 'Transactions')
 
@@ -72,8 +72,8 @@
                             <div class="card-header d-flex justify-content-between align-items-center ">
                                 <h3 class="card-title">Available Products</h3>
                                 <div class="d-flex gap-2 " style="position: absolute; right: 10px;">
-                                    <button class="btn btn-warning text-nowrap"><i
-                                            class="bi bi-cart me-2"></i>Order</button>
+                                    <button class="btn btn-warning text-nowrap" type="submit"><i
+                                            class="bi bi-cart me-2" ></i>Order</button>
                                     <div class="form-group position-relative">
                                         <select id="officeFilter" class="form-control pe-4"
                                             style="padding-inline-start: 35px">

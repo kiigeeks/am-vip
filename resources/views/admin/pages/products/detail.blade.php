@@ -460,7 +460,7 @@
         <div class="card card-secondary mb-4">
             <div class="card-header d-flex justify-content-between">
                 <h3 class="mb-0" style="width: fit-content;">Gallery</h3>
-                <a href="#" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addPhotoModal"
+                <a href="#" class="btn btn-success submitButton" data-bs-toggle="modal" data-bs-target="#addPhotoModal"
                     style="position: absolute; right: 10px;">
                     <i class="bi bi-plus-lg me-2"></i>Add New
                 </a>
