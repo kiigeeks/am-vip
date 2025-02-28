@@ -200,11 +200,7 @@
                                                     <tr>
                                                         <th>Date</th>
                                                         <th>Code</th>
-                                                        <th>Name</th>
-                                                        <th>Status</th>
-                                                        <th>Date</th>
-                                                        <th>Code</th>
-                                                        <th>Name</th>
+                                                        <th>Requested By</th>
                                                         <th>Status</th>
                                                     </tr>
                                                 </thead>
@@ -216,7 +212,7 @@
                                                                 <a href="{{ route('transactions.show', $transaction) }}"
                                                                     class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">{{ $transaction->code }}</a>
                                                             </td>
-                                                            <td>{{ $transaction->user->fullname }}</td>
+                                                            <td>{{ $transaction->requested_by }}</td>
                                                             <td>
                                                                 @if ($transaction->status == 'available')
                                                                     <span
@@ -277,7 +273,7 @@
                                                     <tr>
                                                         <th>Due Date</th>
                                                         <th>Code</th>
-                                                        <th>Name</th>
+                                                        <th>Requested By</th>
                                                         <th>Status</th>
                                                     </tr>
                                                 </thead>
@@ -289,7 +285,7 @@
                                                                 <a href="{{ route('transactions.show', $transaction) }}"
                                                                     class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">{{ $transaction->code }}</a>
                                                             </td>
-                                                            <td>{{ $transaction->user->fullname }}</td>
+                                                            <td>{{ $transaction->reqested_by }}</td>
                                                             <td>
                                                                 @if ($transaction->status == 'available')
                                                                     <span

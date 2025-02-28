@@ -46,7 +46,7 @@ class ProductController extends Controller
                     'approved_by' => $detail->transaction->approve->fullname ?? 'Unknown',
                     'handled_by' => $detail->transaction->user->fullname ?? '-',
                     'requested_by' => $detail->transaction->requested_by ?? '-',
-                    'note' => $detail->transaction->note,
+                    'returned_note' => $detail->returned_note,
                     'created_at' => $detail->transaction->created_at,
                 ];
             });
@@ -72,7 +72,33 @@ class ProductController extends Controller
     public function publicDetail($code)
     {
         $product = Product::where('code', $code)->first();
-        return view('public.pages.index', compact('product'));
+
+        $categories = ProductCategory::all();
+        $offices = Auth::user()->user_offices()->with('office')->get()->pluck('office');
+
+        $transactions = $product->detail_transactions()
+            ->with(['transaction.approve', 'transaction.user'])
+            ->join('transactions', 'detail_transactions.transaction_id', '=', 'transactions.id')
+            ->whereIn('transactions.status_transaction', ['returned', 'success'])
+            ->orderByDesc('transactions.created_at') 
+            ->get()
+            ->map(function ($detail) {
+                return [
+                    'status' => $detail->transaction->status,
+                    'approved_by' => $detail->transaction->approve->fullname ?? 'Unknown',
+                    'handled_by' => $detail->transaction->user->fullname ?? '-',
+                    'requested_by' => $detail->transaction->requested_by ?? '-',
+                    'returned_note' => $detail->returned_note,
+                    'created_at' => $detail->transaction->created_at,
+                ];
+            });
+
+        return view('public.pages.index', [
+            'product' => $product,
+            'transactions' => $transactions,
+            'offices' => $offices,
+            'categories' => $categories
+        ]);
     }
 
     public function create()
