@@ -20,7 +20,7 @@
                         class="nav-link  {{ Request::is('/') || Request::is('dashboard') ? 'active bg-white text-dark bg-white text-dark' : '' }}">
                         <i class="nav-icon bi bi-speedometer"></i>
                         <p>
-                            Dashboard
+                            Dashboard 
                         </p>
                     </a>
                 </li>
@@ -62,10 +62,10 @@
                 <li class="nav-item {{ Request::is('transaction*') ? 'menu-open' : '' }}">
                     <a href="#" class="d-flex align-items-center nav-link">
                         <i class="nav-icon bi bi-file-earmark-text position-relative">
-                            @if (Auth::user()->role != 'employee' && ($pendingTransactions + $expiringTransactions) > 0)
-                                <span class="nav-badge nav-badge-transactions badge text-bg-danger position-absolute p-1"
+                            @if (Auth::user()->role != 'employee')
+                                <span
+                                    class="nav-badge nav-badge-transactions badge position-absolute p-1"
                                     style="font-size: 0.65rem; font-style: normal; bottom: 0.4rem; left: 0.6rem;">
-                                    {{ $pendingTransactions + $expiringTransactions }}
                                 </span>
                             @endif
                         </i>
@@ -93,12 +93,10 @@
                                 <a href="{{ route('transaction_approval.index') }}"
                                     class="nav-link d-flex align-items-center {{ Request::is('transaction_approval*') ? 'active bg-white text-dark' : '' }}">
                                     <i class="nav-icon bi bi-circle position-relative">
-                                        @if ($pendingTransactions > 0)
-                                            <span class="nav-badge nav-badge-pending badge text-bg-danger position-absolute p-1"
-                                                style="font-size: 0.65rem; font-style: normal; bottom: 0.4rem; left: 0.6rem;">
-                                                {{ $pendingTransactions }}
-                                            </span>
-                                        @endif
+                                        <span
+                                            class="nav-badge nav-badge-pending badge position-absolute p-1"
+                                            style="font-size: 0.65rem; font-style: normal; bottom: 0.4rem; left: 0.6rem;">
+                                        </span>
                                     </i>
                                     <p>Transactions Approval</p>
                                 </a>
@@ -109,12 +107,10 @@
                                 <a href="{{ route('transaction_in_progress.index') }}"
                                     class="nav-link {{ Request::is('transaction_in_progress*') ? 'active bg-white text-dark' : '' }}">
                                     <i class="nav-icon bi bi-circle position-relative">
-                                        @if($expiringTransactions > 0)
-                                            <span class="nav-badge nav-badge-expiring badge text-bg-danger position-absolute p-1"
-                                                style="font-size: 0.65rem; font-style: normal; bottom: 0.4rem; left: 0.6rem;">
-                                                {{ $expiringTransactions }}
-                                            </span>
-                                        @endif
+                                        <span
+                                            class="nav-badge nav-badge-expiring badge position-absolute p-1"
+                                            style="font-size: 0.65rem; font-style: normal; bottom: 0.4rem; left: 0.6rem;">
+                                        </span>
                                     </i>
                                     <p>Transactions In-Progress</p>
                                 </a>

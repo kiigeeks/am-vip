@@ -41,7 +41,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('/users', UserController::class);
     Route::resource('/user_office', UserOfficeController::class);
     Route::resource('/transactions', TransactionController::class);
-    Route::get('/transaction_confirmation', [TransactionController::class, 'confirmation'])->name('transaction.confirmation');
+    Route::post('/transaction_confirmation', [TransactionController::class, 'confirmation'])->name('transaction.confirmation');
     Route::get('/transactions', [TransactionController::class, 'index'])->name('transactions.index');
     Route::post('/transactions/create', [TransactionController::class, 'store'])->name('transaction.store');
     Route::get('/transaction_history', [TransactionController::class, 'history'])->name('transaction.history');

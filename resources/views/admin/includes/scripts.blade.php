@@ -86,26 +86,34 @@
             success: function (data) {
                 let pendingCount = data.pendingTransactions;
                 let expiringCount = data.expiringTransactions;
-                let total = data.pendingTransactions + data.expiringTransactions;
+                let total = pendingCount + expiringCount;
 
                 let totalBadge = $(".nav-badge-transactions");
+
                 if (total > 0) {
-                    totalBadge.text(total).show();
+                    totalBadge.addClass("text-bg-danger");
+                    totalBadge.text(total).fadeIn(); 
                 } else {
-                    totalBadge.hide();
+                    totalBadge.removeClass("text-bg-danger");
+                    totalBadge.text("").fadeOut(); 
                 }
+
                 let pendingBadge = $(".nav-badge-pending");
                 if (pendingCount > 0) {
-                    pendingBadge.text(pendingCount).show();
+                    pendingBadge.addClass("text-bg-danger");
+                    pendingBadge.text(pendingCount).fadeIn();
                 } else {
-                    pendingBadge.hide();
+                    pendingBadge.removeClass("text-bg-danger");
+                    pendingBadge.text("").fadeOut();
                 }
 
                 let expiringBadge = $(".nav-badge-expiring");
                 if (expiringCount > 0) {
-                    expiringBadge.text(expiringCount).show();
+                    expiringBadge.addClass("text-bg-danger");
+                    expiringBadge.text(expiringCount).fadeIn();
                 } else {
-                    expiringBadge.hide();
+                    expiringBadge.removeClass("text-bg-danger");
+                    expiringBadge.text("").fadeOut();
                 }
             },
             error: function () {
@@ -114,14 +122,13 @@
         });
     }
 
-    updatePendingTransactions();
-
-    setInterval(updatePendingTransactions, 5000);
+    updatePendingTransactions(); 
+    setInterval(updatePendingTransactions, 5000); 
 </script>
 
-<script>
 
-document.addEventListener("DOMContentLoaded", function() {
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
         document.querySelectorAll("form").forEach(form => {
             form.addEventListener("submit", function () {
                 const submitButton = this.querySelector("button[type='submit']");
@@ -136,7 +143,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 button.disabled = true;
                 button.style.display = 'none';
             })
-        document.querySelectorAll(".submitButton").forEach(anchor => {
+            document.querySelectorAll(".submitButton").forEach(anchor => {
                 anchor.disabled = true;
                 anchor.style.display = 'none';
             })

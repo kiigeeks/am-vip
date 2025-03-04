@@ -70,7 +70,7 @@ class TransactionInProgressController extends Controller
                 ]);
 
             DB::table('detail_transactions')
-                ->whereIn('transaction_id', $transaction->id)
+                ->where('transaction_id', $transaction->id)
                 ->update([
                     'is_return' => true
                 ]);

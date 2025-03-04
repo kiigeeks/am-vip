@@ -68,25 +68,26 @@
                                 </div>
 
                                 <!-- Right Column -->
-                                @if ($due_date != null)
-                                    <div class="d-flex flex-column w-100">
-                                        <!-- Requested By Row -->
-                                        <div class="d-flex align-items-center mb-3 gap-2">
-                                            <label for="requested_by" class="text-nowrap"
-                                                style="min-width: 120px;">Requested By:</label>
-                                            <input type="text" name="requested_by" class="form-control w-75"
-                                                value="{{ $requested_by }}" readonly>
-                                        </div>
+                                
+                                <div class="d-flex flex-column w-100">
+                                    <!-- Requested By Row -->
+                                    <div class="d-flex align-items-center mb-3 gap-2">
+                                        <label for="requested_by" class="text-nowrap ms-xl-3"
+                                            style="min-width: 120px;">Requested By:</label>
+                                        <input type="text" name="requested_by" class="form-control w-75"
+                                            value="{{ $requested_by }}" readonly>
+                                    </div>
 
+                                    @if ($due_date != null)
                                         <!-- Due Date Row -->
                                         <div class="d-flex align-items-center mb-3 gap-2">
-                                            <label for="due_date" class="text-nowrap" style="min-width: 120px;">Due
+                                            <label for="due_date" class="text-nowrap ms-xl-3" style="min-width: 120px;">Due
                                                 Date:</label>
                                             <input type="date" name="due_date" value="{{ $due_date }}" readonly
                                                 class="form-control w-75" style="width: fit-content;">
                                         </div>
-                                    </div>
-                                @endif
+                                    @endif
+                                </div>
                             </div>
 
                             <!-- Product Photos Section -->
@@ -96,7 +97,6 @@
                                     <h3 class="text-capitalize fw-semibold fs-5 my-2">{{ $product->code }} -
                                         {{ $product->name }}</h3>
                                     <div class="form-group mb-3 container-fluid">
-
                                         <div class="row">
                                             <div class="d-flex col-xl-6 mb-2 p-0">
                                                 <label style="min-width: 120px">Product Photo: </label>
@@ -106,12 +106,12 @@
                                                     style="height: fit-content">
                                             </div>
                                             <div class="d-flex col-xl-6 mb-2 p-0">
-                                                <label for="product_note" class="fw-light me-2"
+                                                <label for="product_note" class="fw-light ms-xl-3"
                                                     style="min-width: 120px;">Note
                                                     Produk:</label>
-                                                <textarea class="form-control w-75 border text-tertiary border-tertiary p-2" id="product_note"
+                                                <textarea class="form-control w-75 border text-tertiary border-tertiary p-2 ms-2" id="product_note"
                                                     style="border-radius: 5px; height: 6em; resize: vertical; width: 25rem;" placeholder="Masukkan Note Produk"
-                                                    name="product_note"></textarea>
+                                                    name="product_notes[{{ $product->id }}]"></textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -124,9 +124,6 @@
                             </div>
                         </form>
                     </div>
-
-
-
                 </div>
             </div>
         </section>

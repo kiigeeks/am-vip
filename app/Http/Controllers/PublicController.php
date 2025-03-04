@@ -41,8 +41,6 @@ class PublicController extends Controller
             ->limit(5)
             ->get();
 
-
-
         $transactions = Transaction::with('office')
             ->whereIn('office_id', $user_office)
             ->where('status_transaction', 'pending')

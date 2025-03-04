@@ -131,7 +131,7 @@ class TransactionController extends Controller
                 'transaction_id' => $transaction->id,
                 'product_id' => $productId,
                 'photo' => $photoPath,
-                'note' => $request->product_note,
+                'note' => $request->product_notes[$productId] ?? null,
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
@@ -167,7 +167,8 @@ class TransactionController extends Controller
         }
     }
 
-    public function storeReturnedNote(Request $request){
+    public function storeReturnedNote(Request $request)
+    {
         $detailTransaction_id = $request->detail_transaction_id;
         $result = DetailTransaction::where('id', $detailTransaction_id)->update([
             'returned_note' => $request->returned_note,
@@ -182,7 +183,8 @@ class TransactionController extends Controller
 
     public function confirmation(Request $request)
     {
-        $productIds = $request->input('product_id', []);
+        $productIds = json_decode($request->input('product_id'), true);
+        $productIds = array_column($productIds, 'id');
         $officeId = $request->input('office_id');
         $status = $request->input('status');
         $due_date = $request->input('due_date');
