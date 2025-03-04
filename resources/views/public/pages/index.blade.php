@@ -326,19 +326,30 @@
             </div>
         </div>
         {{-- Gallery --}}
-        <div class="app-content-header d-flex justify-content-between">
-            <h3 class="mb-0" style="width: fit-content;">Gallery</h3>
-        </div>
-        <div class="app-content">
-            <div class="d-flex flex-row overflow-auto gap-3 p-2 border rounded"
-                style="white-space: nowrap; max-width: 100%;">
-                @foreach ($product->product_galleries as $galleries)
-                    <img src="{{ asset('storage/' . $galleries->photo) }}" class="gallery-photo rounded-border"
-                        style="height: 200px; object-fit: cover; transition: transform 0.3s ease-in-out; cursor: pointer;"
-                        alt="{{ $galleries->name }}" data-photo="{{ asset('storage/' . $galleries->photo) }}"
-                        data-bs-toggle="modal" data-bs-target="#viewPhotoModal">
-                @endforeach
+        <div class="card card-secondary mb-4">
+            <div class="card-header d-flex justify-content-between">
+                <h3 class="mb-0" style="width: fit-content;">Gallery</h3>
             </div>
+            @if ($product->product_galleries->count() > 0)
+                <div class=" card-body">
+                    <div class="d-flex flex-row overflow-auto gap-3 p-2" style="white-space: nowrap; max-width: 100%;">
+                        @foreach ($product->product_galleries as $galleries)
+                            <div class="d-flex flex-column align-items-center position-relative">
+                                <img src="{{ asset('storage/' . $galleries->photo) }}"
+                                    class="gallery-photo rounded-border"
+                                    style="height: 200px; object-fit: cover; transition: transform 0.3s ease-in-out; cursor: pointer;"
+                                    alt="{{ $galleries->name }}"
+                                    data-photo="{{ asset('storage/' . $galleries->photo) }}" data-bs-toggle="modal"
+                                    data-bs-target="#viewPhotoModal">
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @else
+                <div class="p-4 rounded ">
+                    <p class="text-muted mb-0">No photo available</p>
+                </div>
+            @endif
         </div>
         <!-- Modal -->
         <div class="modal fade" id="viewPhotoModal" tabindex="-1" aria-labelledby="viewPhotoModalLabel"
