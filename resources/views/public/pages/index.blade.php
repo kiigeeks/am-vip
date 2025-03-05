@@ -69,7 +69,7 @@
                                 <div class="card-body pt-4">
                                     <div class="row mb-2">
                                         <div class="col-12 col-lg-4 d-flex justify-content-center align-items-center">
-                                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkaFSazWmYrieiiZHXPmQ10eKOazMD_a0qsA&s"
+                                            <img src="{{ asset('storage/' . $product->photo) }}"
                                                 alt="Product Image" class="rounded-5 img-fluid main-image ">
                                         </div>
                                         <div class="col-12 col-lg-4 ">

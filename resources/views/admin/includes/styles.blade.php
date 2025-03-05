@@ -26,6 +26,6 @@
 
     .admin-role button[type='submit'],
     .admin-role a.submitButton {
-        display: none !important;
+        display: none;
     }
 </style>

@@ -137,8 +137,11 @@
                 }
             });
         });
+
         const userRole = @json(Auth::check() ? Auth::user()->role : null);
-        if (userRole == 'admin') {
+        const excludedPages = ["/reports"]
+        
+        if (userRole == 'admin' && !excludedPages.includes(window.location.pathname)) {
             document.querySelectorAll("button[type='submit']").forEach(button => {
                 button.disabled = true;
                 button.style.display = 'none';
@@ -146,6 +149,9 @@
             document.querySelectorAll(".submitButton").forEach(anchor => {
                 anchor.disabled = true;
                 anchor.style.display = 'none';
+            })
+            document.querySelectorAll(".form-control:not(#officeFilter)").forEach(element => {
+                element.disabled = true;
             })
         }
     });

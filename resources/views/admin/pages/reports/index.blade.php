@@ -2,6 +2,15 @@
 
 @section('title', 'Reports')
 
+@push('styles')
+<style>
+    .admin-role button[type='submit'],
+    .admin-role a.submitButton {
+        display: inline-block;
+    }
+</style>
+@endpush
+
 @push('scripts')
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css">
