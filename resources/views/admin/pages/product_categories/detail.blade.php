@@ -136,7 +136,9 @@
                             </div>
                             <!-- /.card-body -->
                             <div class="card-footer">
-                                <button type="submit" class="btn btn-primary">Update</button>
+                                @if(Auth::user()->role == 'superadmin' || Auth::user()->role == 'manager')
+                                    <button type="submit" class="btn btn-primary">Update</button>
+                                @endif
                                 <a href={{ route('product_categories.index') }} class="btn btn-danger">Back</a>
                             </div>
                         </form>
@@ -150,3 +152,16 @@
     </section>
     <!-- /.content -->
 @endsection
+
+@push('addon-script')
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const userRole = @json(Auth::check() ? Auth::user()->role : null);
+            if (userRole === 'employee') {
+                document.querySelectorAll("input, textarea, select").forEach(element => {
+                    element.disabled = true;
+                });
+            }
+        });
+    </script>
+@endpush

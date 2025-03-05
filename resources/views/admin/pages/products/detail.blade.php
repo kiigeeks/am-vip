@@ -320,7 +320,7 @@
                             <div class="form-group mb-2">
                                 <label for="is_active">Is Active<span class="text-danger">*</span></label>
                                 <select class="form-control @error('is_active') is-invalid @enderror" id="is_active"
-                                    name="is_active" required>
+                                    name="is_active" required {{ Auth::user()->role == 'employee' ? 'disabled' : '' }}>
                                     <option value="">Choose status</option>
                                     <option value="1"
                                         {{ old('is_active', $product->is_active) == 1 ? 'selected' : '' }}>Yes
@@ -449,10 +449,12 @@
                     </div>
 
                     <!-- /.card-body -->
+                </div>
+                @if (Auth::user()->role != 'admin')
                     <div class="card-footer mt-4">
                         <button type="submit" class="btn btn-primary">Update</button>
                     </div>
-                </div>
+                @endif
             </form>
         </div>
         {{-- Gallery --}}
@@ -464,7 +466,6 @@
                     style="position: absolute; right: 10px;">
                     <i class="bi bi-plus-lg me-2"></i>Add New
                 </a>
-
             </div>
             @if ($product->product_galleries->count() > 0)
                 <div class=" card-body">

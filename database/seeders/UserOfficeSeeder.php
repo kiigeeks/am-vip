@@ -24,10 +24,19 @@ class UserOfficeSeeder extends Seeder
                     'updated_at' => now(),
                 ]
             ]);
+
+            DB::table('user_offices')->insert([
+                [
+                    'user_id' => 2,
+                    'office_id' => $i,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]
+            ]);
         }
 
         $user = DB::table('users')->count();
-        for($i = 2; $i <= $user; $i++){
+        for($i = 3; $i <= $user; $i++){
             DB::table('user_offices')->insert([
                 [
                     'user_id' => $i,

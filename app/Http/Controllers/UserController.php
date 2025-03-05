@@ -41,8 +41,10 @@ class UserController extends Controller
                 ->withInput();
         }
 
+        DB::beginTransaction();
+
         try {
-            $result = DB::table('users')->insert([
+            $userId = DB::table('users')->insertGetId([
                 'fullname' => $request->fullname,
                 'email' => $request->email,
                 'password' => bcrypt($request->password),
@@ -51,13 +53,25 @@ class UserController extends Controller
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
-
-            if ($result) {;
-                return redirect()->route('users.index')->with('success', 'User created successfully');
-            } else {
-                throw new \Exception('Failed to insert data');
+            
+            if ($request->role == 'admin') {
+                $offices = DB::table('offices')->pluck('id');
+                if ($offices->isNotEmpty()) { 
+                    foreach ($offices as $officeId) {
+                        DB::table('user_offices')->insert([
+                            'user_id' => $userId,
+                            'office_id' => $officeId,
+                            'created_at' => now(),
+                            'updated_at' => now(),
+                        ]);
+                    }
+                }
             }
-        } catch (\Exception $e) {;
+
+            DB::commit();
+            return redirect()->route('users.index')->with('success', 'User created successfully');
+        } catch (\Exception $e) {
+            DB::rollBack();
             return redirect()->back()->withInput()->with('error', 'Failed to create user');
         }
     }

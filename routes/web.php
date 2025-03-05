@@ -6,6 +6,7 @@ use App\Http\Controllers\ProductCategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductGalleryController;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TransactionApprovalController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\TransactionInProgressController;
@@ -13,6 +14,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserOfficeController;
 use App\Http\Controllers\UtilityController;
 use Illuminate\Support\Facades\Route;
+use SebastianBergmann\CodeCoverage\Report\Xml\Report;
 
 /*
 |--------------------------------------------------------------------------
@@ -53,6 +55,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/transaction_store_returned_photo',[TransactionController::class, 'storeReturnedPhoto'])->name('transaction.store.returnedPhoto');
     Route::post('/transaction_store_returned_note',[TransactionController::class, 'storeReturnedNote'])->name('transaction.store.returnedNote');
     Route::get('/pending-transactions-count', [UtilityController::class, 'pendingTransactionsCount'])->name('pending-transactions-count');
+    Route::post('/reports/products', [ReportController::class, 'generateProductReport'])->name('reports.products');
+    Route::post('/reports/transactions', [ReportController::class, 'generateTransactionReport'])->name('reports.transactions');
+    Route::resource('/reports', ReportController::class);
 });
 
 Route::get('/products/public-detail/{code}', [ProductController::class, 'publicDetail'])->name('product.public.detail');

@@ -127,6 +127,15 @@
                         </a>
                     </li>
                 @endif
+                @if (Auth::user()->role != 'employee')
+                    <li class="nav-item">
+                        <a href="{{ route('reports.index') }}"
+                            class="nav-link {{ Request::is('reports*') ? 'active bg-white text-dark' : '' }}">
+                            <i class="nav-icon bi bi-download"></i>
+                            <p>Reports</p>
+                        </a>
+                    </li>
+                @endif
                 <li class="nav-item">
                     <a href="{{ route('logout') }}" class="nav-link">
                         <i class="nav-icon bi bi-box-arrow-in-right"></i>
