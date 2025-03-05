@@ -3,12 +3,12 @@
 @section('title', 'Reports')
 
 @push('styles')
-<style>
-    .admin-role button[type='submit'],
-    .admin-role a.submitButton {
-        display: inline-block;
-    }
-</style>
+    <style>
+        .admin-role button[type='submit'],
+        .admin-role a.submitButton {
+            display: inline-block;
+        }
+    </style>
 @endpush
 
 @section('container')
@@ -81,7 +81,7 @@
                                 </div>
                                 <div class="card-footer text-end">
                                     <button type="submit" class="btn btn-warning"><i
-                                            class="bi bi-printer me-2"></i>Print</button>
+                                            class="bi bi-filetype-pdf me-2"></i>Save as PDF</button>
                                 </div>
                             </form>
                         </div>
@@ -135,7 +135,7 @@
                                 </div>
                                 <div class="card-footer text-end">
                                     <button type="submit" class="btn btn-warning"><i
-                                        class="bi bi-printer me-2"></i>Print</button>
+                                            class="bi bi-filetype-pdf me-2"></i>Save as PDF</button>
                                 </div>
                             </form>
                         </div>
