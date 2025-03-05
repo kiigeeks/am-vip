@@ -131,7 +131,7 @@
                     <li class="nav-item">
                         <a href="{{ route('reports.index') }}"
                             class="nav-link {{ Request::is('reports*') ? 'active bg-white text-dark' : '' }}">
-                            <i class="nav-icon bi bi-download"></i>
+                            <i class="nav-icon bi bi-clipboard-data"></i>
                             <p>Reports</p>
                         </a>
                     </li>

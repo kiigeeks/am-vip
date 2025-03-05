@@ -97,7 +97,7 @@
     <!-- Main content -->
     <section class="content">
         <div class="container-fluid ">
-            <div class="row mb-5">
+            <div class="row mb-4">
                 <div class="col-12">
                     <!-- general form elements -->
                     <div class="card card-secondary">

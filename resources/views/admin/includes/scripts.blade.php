@@ -92,10 +92,10 @@
 
                 if (total > 0) {
                     totalBadge.addClass("text-bg-danger");
-                    totalBadge.text(total).fadeIn(); 
+                    totalBadge.text(total).fadeIn();
                 } else {
                     totalBadge.removeClass("text-bg-danger");
-                    totalBadge.text("").fadeOut(); 
+                    totalBadge.text("").fadeOut();
                 }
 
                 let pendingBadge = $(".nav-badge-pending");
@@ -122,25 +122,28 @@
         });
     }
 
-    updatePendingTransactions(); 
+    updatePendingTransactions();
     setInterval(updatePendingTransactions, 5000); 
 </script>
 
 
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-        document.querySelectorAll("form").forEach(form => {
-            form.addEventListener("submit", function () {
-                const submitButton = this.querySelector("button[type='submit']");
-                if (submitButton) {
-                    submitButton.disabled = true;
-                }
+        const excludedPages = ["/reports"];
+
+        if (!excludedPages.includes(window.location.pathname)) {
+            document.querySelectorAll("form").forEach(form => {
+                form.addEventListener("submit", function () {
+                    const submitButton = this.querySelector("button[type='submit']");
+                    if (submitButton) {
+                        submitButton.disabled = true;
+                    }
+                });
             });
-        });
+        }
 
         const userRole = @json(Auth::check() ? Auth::user()->role : null);
-        const excludedPages = ["/reports"]
-        
+
         if (userRole == 'admin' && !excludedPages.includes(window.location.pathname)) {
             document.querySelectorAll("button[type='submit']").forEach(button => {
                 button.disabled = true;

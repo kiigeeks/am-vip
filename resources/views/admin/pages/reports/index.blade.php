@@ -11,59 +11,6 @@
 </style>
 @endpush
 
-@push('scripts')
-    <!-- DataTables CSS -->
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css">
-    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap4.min.css">
-
-    <!-- jQuery (Required for DataTables) -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-    <!-- DataTables JS -->
-    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
-
-    <!-- DataTables Buttons JS -->
-    <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.bootstrap4.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
-
-    <script>
-        $(document).ready(function () {
-            let table = $("#example1").DataTable({
-                "responsive": false,
-                "lengthChange": false,
-                "scrollX": true,
-                "searching": true,
-                "autoWidth": false,
-                "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
-            });
-
-            table.buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)')
-
-            $("#select_all").on("change", function () {
-                let isChecked = this.checked;
-
-                table.rows().nodes().to$().find(".product-checkbox").prop("checked", isChecked);
-            });
-
-            $("#example1 tbody").on("change", ".product-checkbox", function () {
-                if (!this.checked) {
-                    $("#select_all").prop("checked", false);
-                } else if ($("#example1 tbody .product-checkbox:checked").length === table.rows().nodes()
-                    .length) {
-                    $("#select_all").prop("checked", true);
-                }
-            });
-        });
-    </script>
-@endpush
-
 @section('container')
     <!--begin::App Content Header-->
     <div class="app-content-header">
@@ -93,7 +40,7 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-12">
-                        <div class="card">
+                        <div class="card card-secondary">
                             <div class="card-header d-flex justify-content-between align-items-center">
                                 <h3 class="card-title">Products</h3>
                             </div>
@@ -101,7 +48,7 @@
                                 <div class="card-body">
                                     @csrf
                                     <div class="row">
-                                        <div class="col-md-4">
+                                        <div class="col-md-4 mb-2">
                                             <label for="type" class="form-label">Product Type</label>
                                             <select class="form-control" name="type" id="type">
                                                 <option value="all">All</option>
@@ -110,7 +57,7 @@
                                             </select>
                                         </div>
 
-                                        <div class="col-md-4">
+                                        <div class="col-md-4 mb-2">
                                             <label for="office" class="form-label">Office</label>
                                             <select class="form-control" name="office" id="office">
                                                 @if($offices->count() > 1)
@@ -122,7 +69,7 @@
                                             </select>
                                         </div>
 
-                                        <div class="col-md-4">
+                                        <div class="col-md-4 mb-2">
                                             <label for="status" class="form-label">Product Status</label>
                                             <select class="form-control" name="status" id="status">
                                                 <option value="all">All</option>
@@ -144,7 +91,7 @@
             <div class="container-fluid mt-4">
                 <div class="row">
                     <div class="col-12">
-                        <div class="card">
+                        <div class="card card-secondary">
                             <div class="card-header d-flex justify-content-between align-items-center">
                                 <h3 class="card-title">Transactions</h3>
                             </div>
@@ -152,7 +99,7 @@
                                 <div class="card-body">
                                     @csrf
                                     <div class="row">
-                                        <div class="col-md-3">
+                                        <div class="col-md-3 mb-2">
                                             <label for="office" class="form-label">Office</label>
                                             <select class="form-control" name="office" id="office">
                                                 @if($offices->count() > 1)
@@ -164,7 +111,7 @@
                                             </select>
                                         </div>
 
-                                        <div class="col-md-3">
+                                        <div class="col-md-3 mb-2">
                                             <label for="status" class="form-label">Status</label>
                                             <select class="form-control" name="status" id="status">
                                                 <option value="all">All</option>
@@ -175,12 +122,12 @@
                                             </select>
                                         </div>
 
-                                        <div class="col-md-3">
+                                        <div class="col-md-3 mb-2">
                                             <label for="start_date" class="form-label">Start Date</label>
                                             <input type="date" class="form-control" name="start_date" id="start_date">
                                         </div>
 
-                                        <div class="col-md-3">
+                                        <div class="col-md-3 mb-2">
                                             <label for="end_date" class="form-label">End Date</label>
                                             <input type="date" class="form-control" name="end_date" id="end_date">
                                         </div>
