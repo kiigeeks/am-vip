@@ -48,7 +48,7 @@ class ReportController extends Controller
 
         $html = view('admin.pages.reports.products', ['products' => $products])->render();
 
-        $pdfPath = storage_path('app/public/Product_Report.pdf');
+        $pdfPath = storage_path('app/public/Product_Report_'.now()->format('Y-m-d_H-i-s').'.pdf');
 
         Browsershot::html($html)
             ->showBackground()
@@ -91,14 +91,13 @@ class ReportController extends Controller
 
         $html = view('admin.pages.reports.transactions', ['transactions' => $transactions])->render();
 
-        $pdfPath = storage_path('app/public/Transactions_Report.pdf');
+        $pdfPath = storage_path('app/public/Transactions_Report_'.now()->format('Y-m-d_H-i-s').'.pdf');
 
         Browsershot::html($html)
             ->showBackground()
             ->setOption('landscape', true)
             ->setOption('scale', 0.8)
             ->savePdf($pdfPath);
-
 
         return response()->download($pdfPath)->deleteFileAfterSend();
     }
