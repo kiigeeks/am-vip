@@ -148,21 +148,23 @@
                             <div class="card-body">
                                 <div class="info-row">
                                     <div class="info-col">
-                                        <div class="info-item"><i class="bi bi-clock"></i><strong> Due Date:</strong>
-                                            {{ $product->specification->due_date }}</div>
-                                        <div class="info-item"><i class="bi bi-calendar-check"></i><strong> Purchase
-                                                Date:</strong> {{ $product->specification->purchase_date }}</div>
-                                        <div class="info-item"><i class="bi bi-shield"></i><strong> Warranty
-                                                Date:</strong> {{ $product->specification->warranty_date ?? '-' }}
-                                        </div>
+                                        <div class="info-item"><i class="bi bi-box"></i><strong> Type:</strong>
+                                            {{ $product->type }}</div>
                                         <div class="info-item"><i class="bi bi-tags"></i><strong> Category:</strong>
                                             {{ $product->product_category->name }}</div>
                                         <div class="info-item"><i class="bi bi-building"></i><strong> Office:</strong>
                                             {{ $product->office->name }}</div>
+                                        <div class="info-item"
+                                            style="display:flex; align-items: start;  {{ $product->description ? 'flex-direction: column;' : 'flex-direction: row;' }}">
+                                            <div style="display: flex; flex-direction: row;">
+                                                <i class="bi bi-card-text"></i>
+                                                <strong>Description:</strong>
+                                            </div>
+                                            {{ $product->description ?? '-' }}
+                                        </div>
+
                                     </div>
                                     <div class="info-col">
-                                        <div class="info-item"><i class="bi bi-box"></i><strong> Type:</strong>
-                                            {{ $product->type }}</div>
                                         <div class="info-item"><i class="bi bi-award"></i><strong> Brand:</strong>
                                             {{ $product->specification->merk }}</div>
                                         <div class="info-item"><i class="bi bi-gear"></i><strong> Model:</strong>

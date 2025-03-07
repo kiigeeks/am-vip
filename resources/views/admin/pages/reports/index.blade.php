@@ -37,6 +37,20 @@
     <!-- Content Wrapper. Contains page content -->
     <div class="content-wrapper mt-2">
         <section class="content">
+            <!-- Loader Modal -->
+            <div class="modal fade" id="loadingModal" tabindex="-1" aria-labelledby="loadingModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-body text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Generating PDF...</span>
+                            </div>
+                            <p class="mt-2">Generating PDF, please wait...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-12">
@@ -60,7 +74,7 @@
                                         <div class="col-md-4 mb-2">
                                             <label for="office" class="form-label">Office</label>
                                             <select class="form-control" name="office" id="office">
-                                                @if($offices->count() > 1)
+                                                @if ($offices->count() > 1)
                                                     <option value="all">All Offices</option>
                                                 @endif
                                                 @foreach ($offices as $office)
@@ -102,7 +116,7 @@
                                         <div class="col-md-3 mb-2">
                                             <label for="office" class="form-label">Office</label>
                                             <select class="form-control" name="office" id="office">
-                                                @if($offices->count() > 1)
+                                                @if ($offices->count() > 1)
                                                     <option value="all">All Offices</option>
                                                 @endif
                                                 @foreach ($offices as $office)
@@ -124,7 +138,8 @@
 
                                         <div class="col-md-3 mb-2">
                                             <label for="start_date" class="form-label">Start Date</label>
-                                            <input type="date" class="form-control" name="start_date" id="start_date">
+                                            <input type="date" class="form-control" name="start_date"
+                                                id="start_date">
                                         </div>
 
                                         <div class="col-md-3 mb-2">
@@ -150,6 +165,36 @@
 
 @push('addon-script')
     <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Get forms
+            const reportForm = document.getElementById("reportForm");
+            const transactionReportForm = document.getElementById("transactionReportForm");
 
+            // Function to show loader modal
+            function showLoaderModal() {
+                let modal = new bootstrap.Modal(document.getElementById("loadingModal"), {
+                    backdrop: 'static', // Prevent closing when clicking outside
+                    keyboard: false // Disable closing with keyboard
+                });
+                modal.show();
+            }
+
+            function handleFormSubmit(event) {
+                event.preventDefault(); // Prevent immediate submission
+                showLoaderModal(); // Show loader modal
+
+                setTimeout(() => {
+                    event.target.submit(); // Submit form after showing loader
+                }, 500);
+            }
+
+            // Attach event listeners
+            if (reportForm) {
+                reportForm.addEventListener("submit", handleFormSubmit);
+            }
+            if (transactionReportForm) {
+                transactionReportForm.addEventListener("submit", handleFormSubmit);
+            }
+        });
     </script>
 @endpush
