@@ -288,7 +288,7 @@
                             <div class="form-group mb-2">
                                 <label for="status">Status<span class="text-danger">*</span></label>
                                 <select class="form-control @error('status') is-invalid @enderror" id="status"
-                                    name="status" required>
+                                    name="status" disabled>
                                     <option value="">Choose a status</option>
                                     <option value="available"
                                         {{ old('status', $product->status) == 'available' ? 'selected' : '' }}>

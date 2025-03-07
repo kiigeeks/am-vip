@@ -4,9 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Models\Transaction;
+use Barryvdh\DomPDF\PDF;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use PDF;
+use Spatie\Browsershot\Browsershot;
 
 class ReportController extends Controller
 {
@@ -45,14 +46,22 @@ class ReportController extends Controller
 
         $products = $query->get();
 
-        $pdf = PDF::loadView('admin.pages.reports.products', compact('products'));
+        $html = view('admin.pages.reports.products', ['products' => $products])->render();
 
-        return $pdf->download('Product_Report.pdf');
+        $pdfPath = storage_path('app/public/Product_Report.pdf');
+
+        Browsershot::html($html)
+            ->showBackground()
+            ->setOption('landscape', true)
+            ->setOption('scale', 0.8)
+            ->savePdf($pdfPath);
+
+        return response()->download($pdfPath)->deleteFileAfterSend();
     }
 
     public function generateTransactionReport(Request $request)
-    {   
-        if($request->start_date > $request->end_date || $request->start_date > now()) {
+    {
+        if ($request->start_date > $request->end_date || $request->start_date > now()) {
             return redirect()->back()->with('error', 'Pastikan tanggal yang dipilih sudah sesuai');
         }
 
@@ -78,12 +87,19 @@ class ReportController extends Controller
             $query->whereDate('created_at', '<=', $request->end_date);
         }
 
-        $transactions = $query->get();
+        $transactions = $query->with('detail_transactions')->get();
 
-        // Load view PDF
-        $pdf = PDF::loadView('admin.pages.reports.transactions', compact('transactions'));
+        $html = view('admin.pages.reports.transactions', ['transactions' => $transactions])->render();
 
-        // Download file PDF
-        return $pdf->download('Transaction_Report.pdf');
+        $pdfPath = storage_path('app/public/Transactions_Report.pdf');
+
+        Browsershot::html($html)
+            ->showBackground()
+            ->setOption('landscape', true)
+            ->setOption('scale', 0.8)
+            ->savePdf($pdfPath);
+
+
+        return response()->download($pdfPath)->deleteFileAfterSend();
     }
 }
