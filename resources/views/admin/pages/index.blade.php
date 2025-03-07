@@ -209,7 +209,7 @@
                                                         <tr>
                                                             <td>{{ $transaction->created_at }}</td>
                                                             <td>
-                                                                <a href="{{ route('transactions.show', $transaction) }}"
+                                                                <a href="{{ route('transaction_approval.show', $transaction) }}"
                                                                     class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">{{ $transaction->code }}</a>
                                                             </td>
                                                             <td>{{ $transaction->requested_by }}</td>

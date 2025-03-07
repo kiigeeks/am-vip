@@ -1,6 +1,5 @@
 composer install
 composer require simplesoftwareio/simple-qrcode
-composer require spatie/browsershot
-npm install puppeteer
+composer require barryvdh/laravel-dompdf
 php artisan storage:link
 
