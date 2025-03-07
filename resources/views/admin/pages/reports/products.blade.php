@@ -122,7 +122,12 @@
     <div class="content-wrapper">
         <section class="content">
             <div class="container">
-                <h2 style="text-align: center; margin-bottom: 20px;">Product Report</h2>
+                <h2 style="text-align: center; margin-bottom: 20px; font-size: 1.4rem;">Product Report</h2>
+                <div style="display: flex; justify-content: space-between">
+                    <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">Office: {{ $office }}</p>
+                    <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">Status: {{ $status }}</p>
+                    <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">Type: {{ $type }}</p>
+                </div>
                 @for ($i = 0; $i < 3; $i++)
                     @foreach ($products as $index => $product)
                         <div class="card">

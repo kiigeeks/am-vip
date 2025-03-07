@@ -162,38 +162,85 @@
         <!-- /.content -->
     </div>
 @endsection
-
 @push('addon-script')
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            // Get forms
             const reportForm = document.getElementById("reportForm");
             const transactionReportForm = document.getElementById("transactionReportForm");
+            const loadingModalElement = document.getElementById("loadingModal");
+            let modalInstance = null;
 
-            // Function to show loader modal
             function showLoaderModal() {
-                let modal = new bootstrap.Modal(document.getElementById("loadingModal"), {
-                    backdrop: 'static', // Prevent closing when clicking outside
-                    keyboard: false // Disable closing with keyboard
-                });
-                modal.show();
+                if (!modalInstance) {
+                    modalInstance = new bootstrap.Modal(loadingModalElement, {
+                        backdrop: 'static',
+                        keyboard: false
+                    });
+                }
+                modalInstance.show();
             }
 
-            function handleFormSubmit(event) {
-                event.preventDefault(); // Prevent immediate submission
-                showLoaderModal(); // Show loader modal
-
-                setTimeout(() => {
-                    event.target.submit(); // Submit form after showing loader
-                }, 500);
+            function hideLoaderModal() {
+                if (modalInstance) {
+                    try {
+                        modalInstance.hide();
+                    } catch (error) {
+                        console.error("Failed to hide modal:", error);
+                    }
+                }
             }
 
-            // Attach event listeners
+            function getFormattedTimestamp() {
+                const now = new Date();
+                return now.toISOString().replace(/[-T:.Z]/g, "_");
+            }
+
+            async function handleFormSubmit(event, reportType) {
+                event.preventDefault();
+                showLoaderModal();
+
+                const form = event.target;
+                const formData = new FormData(form);
+
+                try {
+                    console.log("Submitting form to:", form.action);
+
+                    const response = await fetch(form.action, {
+                        method: "POST",
+                        body: formData
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`Failed to generate PDF: ${response.statusText}`);
+                    }
+
+                    console.log("Response received, processing blob...");
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = `${reportType}_Report_${getFormattedTimestamp()}.pdf`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(url);
+                } catch (error) {
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error generating PDF",
+                        text: "Please check your input and try again"
+                    });
+                } finally {
+                    setTimeout(hideLoaderModal, 500);
+                }
+            }
+
             if (reportForm) {
-                reportForm.addEventListener("submit", handleFormSubmit);
+                reportForm.addEventListener("submit", (event) => handleFormSubmit(event, "Products"));
             }
             if (transactionReportForm) {
-                transactionReportForm.addEventListener("submit", handleFormSubmit);
+                transactionReportForm.addEventListener("submit", (event) => handleFormSubmit(event,
+                    "Transactions"));
             }
         });
     </script>

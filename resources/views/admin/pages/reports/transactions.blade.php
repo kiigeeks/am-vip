@@ -123,6 +123,12 @@
         <section class="content">
             <div class="container">
                 <h2 style="text-align: center; margin-bottom: 20px;">Transaction Report</h2>
+                <div style="display: flex; justify-content: space-between">
+                    <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">Office: {{ $office }}</p>
+                    <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">Status: {{ $status }}</p>
+                    <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">Start Date: {{ $start_date ?? "-" }}</p>
+                    <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">End Date: {{ $end_date ?? "-" }}</p>
+                </div>
                 <div class="row">
                     <div class="col-12">
                         @foreach ($transactions as $index => $transaction)
