@@ -72,7 +72,8 @@ class TransactionInProgressController extends Controller
             DB::table('detail_transactions')
                 ->where('transaction_id', $transaction->id)
                 ->update([
-                    'is_return' => true
+                    'is_return' => true,
+                    'updated_at' => now()
                 ]);
 
             DB::table('transactions')->where('id', $id)->update([

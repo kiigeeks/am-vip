@@ -158,6 +158,7 @@ class TransactionController extends Controller
             'photo_returned' => $photoPath,
             'user_returned_id' => $user_id,
             'returned_date' => now(),
+            'updated_at' => now(),
         ]);
 
         if ($product) {
@@ -172,6 +173,7 @@ class TransactionController extends Controller
         $detailTransaction_id = $request->detail_transaction_id;
         $result = DetailTransaction::where('id', $detailTransaction_id)->update([
             'returned_note' => $request->returned_note,
+            'updated_at' => now(),
         ]);
 
         if ($result) {

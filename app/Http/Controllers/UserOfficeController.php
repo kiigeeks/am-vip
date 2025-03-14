@@ -34,6 +34,8 @@ class UserOfficeController extends Controller
             $result = DB::table('user_offices')->insert([
                 'user_id' => $request->user_id,
                 'office_id' => $request->office_id,
+                'created_at' => now(),
+                'updated_at' => now(),
             ]);
             if ($result) {
                 return redirect()->route('users.show', $request->user_id)->with('success', 'User office has been added');

@@ -182,7 +182,9 @@ class ProductController extends Controller
                 'purchase_date' => $request->purchase_date,
                 'warranty_date' => $request->warranty_date,
                 'supplier_notes' => $request->supplier_notes,
-                'product_id' => $product->id
+                'product_id' => $product->id,
+                'created_at' => now(),
+                'updated_at' => now()
             ]);
 
             DB::commit();
@@ -267,7 +269,8 @@ class ProductController extends Controller
                 'due_date' => $request->due_date,
                 'purchase_date' => $request->purchase_date,
                 'warranty_date' => $request->warranty_date,
-                'supplier_notes' => $request->supplier_notes
+                'supplier_notes' => $request->supplier_notes,
+                'updated_at' => now()
             ]);
 
             DB::commit();

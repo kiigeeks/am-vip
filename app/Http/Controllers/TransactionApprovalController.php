@@ -107,7 +107,8 @@ class TransactionApprovalController extends Controller
         $result = DB::table('transactions')->where('id', $id)->update(
             [
                 'status_transaction' => 'canceled',
-                'approve_id' => Auth::user()->id
+                'approve_id' => Auth::user()->id,
+                'updated_at' => now()
             ]
         );
 
