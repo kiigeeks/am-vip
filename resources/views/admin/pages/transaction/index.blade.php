@@ -55,6 +55,62 @@
     </style>
 
     @section('container')
+
+        <!-- Modal for transaction confirmation -->
+        <div class="modal fade" id="transactionModal" tabindex="-1" aria-labelledby="transactionModalLabel">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="transactionModalLabel">Konfirmasi Transaksi</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="transactionForm" method="POST" action="{{ route('transaction.confirmation') }}"
+                            autocomplete="off">
+                            @csrf
+                            <div class="d-flex flex-column align-items-center justify-content-center">
+                                <p style="font-size: 16px; font-weight: 500;">List Items:</p>
+                                <div class="product-list shadow-sm p-2 mb-3 text-center"
+                                    style="width:fit-content; border-radius:5px;">
+                                    <ul id="productList" class="list-unstyled gap-2 overflow-auto"
+                                        style="max-height: 150px; padding: 0; margin: 0;"></ul>
+
+                                </div>
+
+                                <input type="hidden" id="office_id" name="office_id">
+                                <input type="hidden" id="product_id" name="product_id">
+
+                                <label for="requested_by" class="swal-label mb-2">Requested By:</label>
+                                <input type="text" id="requested_by" class="form-control mb-3 mt-0 w-75"
+                                    placeholder="Masukkan nama" name="requested_by">
+
+                                <label for="note" class="swal-label mb-2">Note:</label>
+                                <textarea id="note" class="form-control mb-3 mt-0 w-75" placeholder="Masukkan Note" name="note"></textarea>
+
+                                <label for="transactionStatus" class="swal-label mb-2">Pilih Status:</label>
+                                <select id="transactionStatus" name="status" class="form-control mb-3 mt-0 w-75">
+                                    <option value="maintenance">Perbaikan</option>
+                                    <option value="borrowed">Dipinjam</option>
+                                    <option value="sold">Terjual</option>
+                                    <option value="damaged">Rusak</option>
+                                </select>
+
+                                <div id="dueDateContainer" class="w-75">
+                                    <label for="dueDate" class="swal-label mb-2">Pilih Tanggal Pengembalian:</label>
+                                    <input type="date" id="dueDate" name="due_date" class="form-control mb-3 mt-0 ">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="button" id="submitTransaction" class="btn btn-primary">Lanjutkan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
         <!--begin::App Content Header-->
         <div class="app-content-header">
             <!--begin::Container-->
@@ -156,8 +212,11 @@
                 let selectAll = document.getElementById("select_all");
                 let productTable = document.getElementById("productTable");
                 let orderButton = document.querySelector(".btn-warning");
-
+                let productList = document.getElementById("productList");
+                let transactionModal = new bootstrap.Modal(document.getElementById("transactionModal"));
+                let submitTransactionButton = document.getElementById("submitTransaction");
                 let defaultOfficeId = officeFilter.value || "{{ $selectedOffice }}";
+
 
                 officeFilter.value = defaultOfficeId;
                 orderButton.setAttribute("data-office-id", defaultOfficeId);
@@ -215,85 +274,71 @@
 
 
                 orderButton.addEventListener("click", function() {
-                let officeId = document.querySelector(".btn-warning").getAttribute("data-office-id");
+                    let officeId = document.querySelector(".btn-warning").getAttribute("data-office-id");
+                    let selectedProducts = [];
+                    document.querySelectorAll("#productTable .product-checkbox:checked").forEach(checkbox => {
+                        let row = checkbox.closest("tr");
+                        let productData = {
+                            id: checkbox.value,
+                            code: row.cells[1].innerText,
+                            name: row.cells[2].innerText,
+                            category: row.cells[3].innerText,
+                            type: row.cells[4].innerText
+                        };
+                        selectedProducts.push(productData);
+                    });
 
-                let selectedProducts = [];
-                document.querySelectorAll("#productTable .product-checkbox:checked").forEach(checkbox => {
-                    let row = checkbox.closest("tr");
-                    let productData = {
-                        id: checkbox.value,
-                        code: row.cells[1].innerText,
-                        name: row.cells[2].innerText,
-                        category: row.cells[3].innerText,
-                        type: row.cells[4].innerText
-                    };
-                    selectedProducts.push(productData);
-                });
+                    if (selectedProducts.length === 0) {
+                        Swal.fire("Error!", "Silakan pilih setidaknya satu produk!", "error");
+                        return;
+                    }
+                    productList.innerHTML = selectedProducts.map(product =>
+                        `<li>✅ ${product.code} - ${product.name} (${product.type})</li>`
+                    ).join('');
 
-                if (selectedProducts.length === 0) {
-                    Swal.fire("Error!", "Silakan pilih setidaknya satu produk!", "error");
-                    return;
-                }
+                    document.getElementById("office_id").value = officeId;
+                    document.getElementById("product_id").value = JSON.stringify(selectedProducts);
+                    transactionModal.show();
+                    document.getElementById("office_id").value = officeId;
+                    document.getElementById("product_id").value = JSON.stringify(
+                        selectedProducts);
 
-                Swal.fire({
-                    title: "Konfirmasi Transaksi",
-                    icon: "warning",
-                    html: `
-                    <form id="transactionForm" method="POST" action="{{ route('transaction.confirmation') }} autocomplete=off">
-                        @csrf
-                        <div class="d-flex flex-column align-items-center justify-content-center">
-                            <p style="font-size: 16px; font-weight: 500;">Apakah Anda ingin membuat transaksi ini?</p>
-                            <div class="product-list shadow-sm p-2 mb-3" style="width:fit-content; border-radius:5px;">
-                                <ul style="list-style: none; padding: 0; margin: 0;">
-                                    ${selectedProducts.map(product => `<li>✅ ${product.code} - ${product.name} (${product.type})</li>`).join('')}
-                                </ul>
-                            </div>
-                            <input type="hidden" id="office_id" name="office_id">
-                            <input type="hidden" id="product_id" name="product_id">
+                    let statusSelect = document.getElementById("transactionStatus");
+                    let dueDateContainer = document.getElementById("dueDateContainer");
+                    statusSelect.addEventListener("change", function() {
+                        console.log("ganti")
+                        if (this.value === "maintenance" || this.value === "borrowed") {
+                            dueDateContainer.style.display = "block";
+                        } else {
+                            dueDateContainer.style.display = "none";
+                        }
+                    });
 
-                            <label for="requested_by" class="swal-label mb-2">Requested By:</label>
-                            <input type="text" id="requested_by" class="swal2-input border text-tertiary border-tertiary mb-3 mt-0 w-75" placeholder="Masukkan nama" name="requested_by">
 
-                            <label for="note" class="swal-label mb-2">Note:</label>
-                            <textarea id="note" class="swal2-input border text-tertiary border-tertiary mb-3 mt-0 p-2 w-75" placeholder="Masukkan Note" name="note"></textarea>
 
-                            <label for="transactionStatus" class="swal-label mb-2">Pilih Status:</label>
-                            <select id="transactionStatus" name="status" class="swal2-select border text-tertiary border-tertiary mb-3 mt-0 w-75">
-                                <option value="maintenance">Perbaikan</option>
-                                <option value="borrowed">Dipinjam</option>
-                                <option value="sold">Terjual</option>
-                                <option value="damaged">Rusak</option>
-                            </select>
-                            <div id="dueDateContainer">
-                                <label for="dueDate" class="swal-label mb-2">Pilih Tanggal Pengembalian:</label>
-                                <input type="date" id="dueDate" name="due_date" class="swal2-input border text-tertiary border-tertiarry mb-3 mt-0 w-75">
-                            </div>
-                        </div>
-                    </form>`,
-                    showCancelButton: true,
-                    confirmButtonText: "Lanjutkan",
-                    cancelButtonText: "Batal",
-                    didOpen: () => {
-                        document.getElementById("office_id").value = officeId;
-                        document.getElementById("product_id").value = JSON.stringify(selectedProducts);
 
-                        let statusSelect = document.getElementById("transactionStatus");
-                        let dueDateContainer = document.getElementById("dueDateContainer");
-
-                        statusSelect.addEventListener("change", function() {
-                            if (this.value === "maintenance" || this.value === "borrowed") {
-                                dueDateContainer.style.display = "block";
-                            } else {
-                                dueDateContainer.style.display = "none";
-                            }
-                        });
-                    },
-                    preConfirm: () => {
+                    submitTransactionButton.addEventListener("click", function() {
                         let transactionStatus = document.getElementById("transactionStatus").value;
                         let dueDate = document.getElementById("dueDate").value;
-                        if ((transactionStatus === "maintenance" || transactionStatus === "borrowed") && !dueDate) {
-                            Swal.showValidationMessage("Silakan pilih tanggal pengembalian!");
-                            return false;
+                        let requested_by = document.getElementById("requested_by").value;
+                        if (!requested_by) {
+                            Swal.fire({
+                                title: "Error!",
+                                text: "Silakan isi nama peminjam!",
+                                icon: "error"
+                            });
+
+                            return;
+                        }
+                        if ((transactionStatus === "maintenance" || transactionStatus === "borrowed") &&
+                            !dueDate) {
+                            Swal.fire({
+                                title: "Error!",
+                                text: "Silakan pilih tanggal pengembalian!",
+                                icon: "error"
+                            });
+
+                            return;
                         }
 
                         const today = new Date();
@@ -301,22 +346,20 @@
                         const due = new Date(dueDate);
 
                         if (due < today) {
-                            Swal.showValidationMessage("Silakan pilih tanggal setelah hari ini!");
-                            return false;
+                            Swal.fire({
+                                title: "Error!",
+                                text: "Silakan pilih tanggal setelah hari ini!",
+                                icon: "error"
+                            });
+                            return;
                         }
 
-                        const requested_by = document.getElementById("requested_by").value;
-                        if (!requested_by) {
-                            Swal.showValidationMessage("Silakan isi nama peminjam!");
-                            return false;
-                        }
-                    }
-                }).then(result => {
-                    if (result.isConfirmed) {
+
+
                         document.getElementById('transactionForm').submit();
-                    }
+
+                    });
                 });
-            });
             });
         </script>
     @endpush
