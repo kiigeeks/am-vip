@@ -246,7 +246,7 @@ class ProductController extends Controller
 
                 $code = $office->code . '-' . $category->code . '-' . now()->format('y') . '-' . str_pad($lastNumber + 1, 4, '0', STR_PAD_LEFT);
             }
-
+            
             $product->update([
                 'name' => $request->name,
                 'code' => $code,
@@ -254,9 +254,8 @@ class ProductController extends Controller
                 'category_id' => $request->category_id,
                 'office_id' => $request->office_id,
                 'type' => $request->product_type,
-                'status' => $request->status,
                 'description' => $request->description,
-                'is_active' => $request->is_active ?? false,
+                'is_active' => $request->is_active ?? $product->is_active,
                 'updated_at' => now(),
             ]);
 

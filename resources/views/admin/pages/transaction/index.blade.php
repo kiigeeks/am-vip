@@ -239,7 +239,7 @@
                     title: "Konfirmasi Transaksi",
                     icon: "warning",
                     html: `
-                    <form id="transactionForm" method="POST" action="{{ route('transaction.confirmation') }}">
+                    <form id="transactionForm" method="POST" action="{{ route('transaction.confirmation') }} autocomplete=off">
                         @csrf
                         <div class="d-flex flex-column align-items-center justify-content-center">
                             <p style="font-size: 16px; font-weight: 500;">Apakah Anda ingin membuat transaksi ini?</p>
