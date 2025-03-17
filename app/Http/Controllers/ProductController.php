@@ -255,7 +255,7 @@ class ProductController extends Controller
                 'office_id' => $request->office_id,
                 'type' => $request->product_type,
                 'description' => $request->description,
-                'is_active' => $request->is_active,
+                'is_active' => $request->is_active ?? $product->is_active,
                 'updated_at' => now(),
             ]);
 
