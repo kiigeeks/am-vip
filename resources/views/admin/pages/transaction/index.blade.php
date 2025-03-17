@@ -259,10 +259,10 @@
 
                             <label for="transactionStatus" class="swal-label mb-2">Pilih Status:</label>
                             <select id="transactionStatus" name="status" class="swal2-select border text-tertiary border-tertiary mb-3 mt-0 w-75">
-                                <option value="maintenance">Maintenance</option>
-                                <option value="borrowed">Borrowed</option>
-                                <option value="sold">Sold</option>
-                                <option value="damaged">Damaged</option>
+                                <option value="maintenance">Perbaikan</option>
+                                <option value="borrowed">Dipinjam</option>
+                                <option value="sold">Terjual</option>
+                                <option value="damaged">Rusak</option>
                             </select>
                             <div id="dueDateContainer">
                                 <label for="dueDate" class="swal-label mb-2">Pilih Tanggal Pengembalian:</label>

@@ -7,10 +7,10 @@
     <title>Transaction Report</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
     <style>
+        @page {
+            margin-top: 10mm
+        }
 
-    @page{
-        margin-top: 10mm
-    }
         body {
             font-family: Arial, sans-serif;
             margin: 20px;
@@ -124,10 +124,25 @@
             <div class="container">
                 <h2 style="text-align: center; margin-bottom: 20px;">Transaction Report</h2>
                 <div style="display: flex; justify-content: space-between">
-                    <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">Office: {{ $office }}</p>
-                    <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">Status: {{ $status }}</p>
-                    <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">Start Date: {{ $start_date ?? "-" }}</p>
-                    <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">End Date: {{ $end_date ?? "-" }}</p>
+                    <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">Office:
+                        {{ $office }}</p>
+                    @if ($status == 'maintenance')
+                        <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">Status:
+                            Perbaikan</p>
+                    @elseif ($status == 'borrowed')
+                        <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">Status:
+                            Dipinjam</p>
+                    @elseif($status == 'sold')
+                        <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">Status:
+                            Terjual</p>
+                    @elseif($status == 'damaged')
+                        <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">Status:
+                            Rusak</p>
+                    @endif
+                    <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">Start Date:
+                        {{ $start_date ?? '-' }}</p>
+                    <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">End Date:
+                        {{ $end_date ?? '-' }}</p>
                 </div>
                 <div class="row">
                     <div class="col-12">
@@ -137,19 +152,19 @@
                                     <span>{{ $index + 1 }}. {{ $transaction->code }}</span>
                                     @if ($transaction->status == 'available')
                                         <span class="status-badge bg-success" style="min-width: 90px">
-                                            {{ $transaction->status }}</span>
+                                            Tersedia</span>
                                     @elseif ($transaction->status == 'maintenance')
                                         <span class="status-badge bg-warning" style="min-width: 90px">
-                                            {{ $transaction->status }}</span>
+                                            Perbaikan</span>
                                     @elseif ($transaction->status == 'borrowed')
                                         <span class="status-badge bg-info" style="min-width: 90px">
-                                            {{ $transaction->status }}</span>
+                                            Dipinjam</span>
                                     @elseif($transaction->status == 'sold')
                                         <span class="status-badge bg-dark" style="min-width: 90px">
-                                            {{ $transaction->status }}</span>
+                                            Terjual</span>
                                     @elseif($transaction->status == 'damaged')
                                         <span class="status-badge bg-danger" style="min-width: 90px">
-                                            {{ $transaction->status }}</span>
+                                            Rusak</span>
                                     @endif
                                 </div>
                                 <div class="card-body">

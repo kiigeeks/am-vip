@@ -44,8 +44,21 @@
 
                             <div class="col-md-6 mb-2">
                                 <label class="form-label">Status</label>
-                                <input type="text" class="text-capitalize form-control"
-                                    value="{{ $transaction->status ?? '-' }}" readonly>
+
+                                @if ($transaction->status == 'maintenance')
+                                   <input type="text" class="text-capitalize form-control"
+                                    value="Perbaikan" readonly>
+                                @elseif ($transaction->status == 'borrowed')
+                                     <input type="text" class="text-capitalize form-control"
+                                    value="Dipinjam" readonly>
+                                @elseif($transaction->status == 'sold')
+                                    <input type="text" class="text-capitalize form-control"
+                                    value="Terjual" readonly>
+                                @elseif($transaction->status == 'damaged')
+                                    <input type="text" class="text-capitalize form-control"
+                                    value="Rusak" readonly>
+                                @endif
+                                
                             </div>
                         </div>
 
@@ -96,8 +109,8 @@
                             <div class="row">
                                 <div class="col-md-6 mb-2">
                                     <label class="form-label">Note</label>
-                                    <input type="text" class="form-control" value="{{ $detailTransaction->note ?? '-' }}"
-                                        readonly>
+                                    <input type="text" class="form-control"
+                                        value="{{ $detailTransaction->note ?? '-' }}" readonly>
                                 </div>
                             </div>
 
@@ -108,7 +121,8 @@
                                         <img src="{{ asset('storage/' . $detailTransaction->photo) }}" alt="Product Photo"
                                             class="img-fluid rounded d-block" style="max-height: 40rem;">
                                     @else
-                                        <input type="text" class="form-control text-muted" value="No photo available" readonly>
+                                        <input type="text" class="form-control text-muted" value="No photo available"
+                                            readonly>
                                     @endif
                                 </div>
                             </div>
@@ -142,39 +156,39 @@
 @endsection
 
 @push('addon-script')
-<script>
-    function confirmApprove() {
-        Swal.fire({
-            title: "Apakah Anda yakin?",
-            text: "Transaksi ini akan disetujui dan transaksi lain dengan produk yang sama akan dicancel secara otomatis!",
-            icon: "warning",
-            showCancelButton: true,
-            confirmButtonColor: "#3085d6",
-            cancelButtonColor: "#d33",
-            confirmButtonText: "Ya, Approve!",
-            cancelButtonText: "Batal"
-        }).then((result) => {
-            if (result.isConfirmed) {
-                document.getElementById("approve-form").submit();
-            }
-        });
-    }
+    <script>
+        function confirmApprove() {
+            Swal.fire({
+                title: "Apakah Anda yakin?",
+                text: "Transaksi ini akan disetujui dan transaksi lain dengan produk yang sama akan dicancel secara otomatis!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Ya, Approve!",
+                cancelButtonText: "Batal"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById("approve-form").submit();
+                }
+            });
+        }
 
-    function confirmReject() {
-        Swal.fire({
-            title: "Apakah Anda yakin?",
-            text: "Transaksi ini akan ditolak!",
-            icon: "warning",
-            showCancelButton: true,
-            confirmButtonColor: "#d33",
-            cancelButtonColor: "#3085d6",
-            confirmButtonText: "Ya, Tolak!",
-            cancelButtonText: "Batal"
-        }).then((result) => {
-            if (result.isConfirmed) {
-                document.getElementById("reject-form").submit();
-            }
-        });
-    }
-</script>
+        function confirmReject() {
+            Swal.fire({
+                title: "Apakah Anda yakin?",
+                text: "Transaksi ini akan ditolak!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#d33",
+                cancelButtonColor: "#3085d6",
+                confirmButtonText: "Ya, Tolak!",
+                cancelButtonText: "Batal"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById("reject-form").submit();
+                }
+            });
+        }
+    </script>
 @endpush

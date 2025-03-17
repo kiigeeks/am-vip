@@ -6,16 +6,16 @@
         <td>
             @if ($transaction->status == 'maintenance')
                 <span class="badge d-inline-block text-center bg-warning rounded-pill text-uppercase py-2"
-                    style="min-width: 90px">{{ $transaction->status }}</span>
+                    style="min-width: 90px">Perbaikan</span>
             @elseif ($transaction->status == 'borrowed')
                 <span class="badge d-inline-block text-center bg-info rounded-pill text-uppercase py-2"
-                    style="min-width: 90px">{{ $transaction->status }}</span>
+                    style="min-width: 90px">Dipinjam</span>
             @elseif($transaction->status == 'sold')
                 <span class="badge d-inline-block text-center bg-secondary rounded-pill text-uppercase py-2"
-                    style="min-width: 90px">{{ $transaction->status }}</span>
+                    style="min-width: 90px">Terjual</span>
             @elseif($transaction->status == 'damaged')
                 <span class="badge d-inline-block text-center bg-danger rounded-pill text-uppercase py-2"
-                    style="min-width: 90px">{{ $transaction->status }}</span>
+                    style="min-width: 90px">Rusak</span>
             @endif
         </td>
         <td class="position-relative">

@@ -127,19 +127,19 @@
                                                 <td>
                                                     @if ($product->status == 'available')
                                                         <span
-                                                            class="badge d-inline-block text-center bg-success rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
+                                                            class="badge d-inline-block text-center bg-success rounded-pill text-uppercase py-2" style="min-width: 90px">Tersedia</span>
                                                     @elseif ($product->status == 'maintenance')
                                                         <span
-                                                            class="badge d-inline-block text-center bg-warning rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
+                                                            class="badge d-inline-block text-center bg-warning rounded-pill text-uppercase py-2" style="min-width: 90px">Perbaikan</span>
                                                     @elseif ($product->status == 'borrowed')
                                                         <span
-                                                            class="badge d-inline-block text-center bg-info rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
+                                                            class="badge d-inline-block text-center bg-info rounded-pill text-uppercase py-2" style="min-width: 90px">Dipinjam</span>
                                                     @elseif($product->status == 'sold')
                                                         <span
-                                                            class="badge d-inline-block text-center bg-secondary rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
+                                                            class="badge d-inline-block text-center bg-secondary rounded-pill text-uppercase py-2" style="min-width: 90px">Terjual</span>
                                                     @elseif($product->status == 'damaged')
                                                         <span
-                                                            class="badge d-inline-block text-center bg-danger rounded-pill text-uppercase py-2" style="min-width: 90px">{{ $product->status }}</span>
+                                                            class="badge d-inline-block text-center bg-danger rounded-pill text-uppercase py-2" style="min-width: 90px">Rusak</span>
                                                     @endif
                                                 </td>
                                                 <td>

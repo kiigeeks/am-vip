@@ -74,8 +74,15 @@
 
                             <div class="col-md-6 mb-2">
                                 <label class="form-label">Status</label>
-                                <input type="text" class="text-capitalize form-control"
-                                    value="{{ $transaction->status ?? '-' }}" readonly>
+                                @if ($transaction->status == 'maintenance')
+                                    <input type="text" class="text-capitalize form-control" value="Perbaikan" readonly>
+                                @elseif ($transaction->status == 'borrowed')
+                                    <input type="text" class="text-capitalize form-control" value="Dipinjam" readonly>
+                                @elseif($transaction->status == 'sold')
+                                    <input type="text" class="text-capitalize form-control" value="Terjual" readonly>
+                                @elseif($transaction->status == 'damaged')
+                                    < <input type="text" class="text-capitalize form-control" value="Rusak" readonly>
+                                @endif
                             </div>
                         </div>
 
@@ -145,11 +152,11 @@
                                 <div class="col-md-6 mb-2">
                                     <label class="form-label">Return Status</label>
                                     @if ($detailTransaction->is_return == true)
-                                        <input type="text " class="form-control text-muted" value="Product Has Been Returned"
-                                            readonly>
+                                        <input type="text " class="form-control text-muted"
+                                            value="Product Has Been Returned" readonly>
                                     @elseif ($detailTransaction->is_return == false)
-                                        <input type="text " class="form-control text-muted" value="Product Has Not Been Returned"
-                                            readonly>
+                                        <input type="text " class="form-control text-muted"
+                                            value="Product Has Not Been Returned" readonly>
                                     @endif
                                 </div>
                                 <div class="col-md-6 mb-2">
@@ -167,32 +174,37 @@
                                 </div>
                                 <div class="col-md-6 mb-2">
                                     <label class="form-label">Note</label>
-                                    <input type="text" class="form-control" value="{{ $detailTransaction->note ?? '-' }}"
-                                        readonly>
+                                    <input type="text" class="form-control"
+                                        value="{{ $detailTransaction->note ?? '-' }}" readonly>
                                 </div>
                             </div>
 
-                            @if($transaction->status_transaction === 'success')
+                            @if ($transaction->status_transaction === 'success')
                                 <div class="row">
                                     <div class="col-6 mb-2 d-flex flex-column">
                                         <label class="form-label">Upload Returned Photo</label>
-                                        <form class="photoUploadForm mb-2" action="{{ route('transaction.store.returnedPhoto') }}"
-                                            method="POST" enctype="multipart/form-data">
+                                        <form class="photoUploadForm mb-2"
+                                            action="{{ route('transaction.store.returnedPhoto') }}" method="POST"
+                                            enctype="multipart/form-data">
                                             @csrf
-                                            <input type="hidden" name="detail_transaction_id" value="{{ $detailTransaction->id }}">
-                                            <input type="file" class="form-control returnedPhoto" name="returned_photo"
-                                                accept="image/*" required>
+                                            <input type="hidden" name="detail_transaction_id"
+                                                value="{{ $detailTransaction->id }}">
+                                            <input type="file" class="form-control returnedPhoto"
+                                                name="returned_photo" accept="image/*" required>
                                         </form>
 
                                     </div>
                                     <div class="col-6 mb-2 d-flex flex-column">
                                         <label class="form-label">Returned Note</label>
-                                        <form class="noteUploadForm mb-2" action="{{ route('transaction.store.returnedNote') }}"
-                                            method="POST" enctype="multipart/form-data" id="noteUploadForm">
+                                        <form class="noteUploadForm mb-2"
+                                            action="{{ route('transaction.store.returnedNote') }}" method="POST"
+                                            enctype="multipart/form-data" id="noteUploadForm">
                                             @csrf
-                                            <input type="hidden" name="detail_transaction_id" value="{{ $detailTransaction->id }}">
-                                            <input type="text" class="form-control returnedNoteInput" name="returned_note"
-                                                value="{{ $detailTransaction->returned_note ?? '-'}}">
+                                            <input type="hidden" name="detail_transaction_id"
+                                                value="{{ $detailTransaction->id }}">
+                                            <input type="text" class="form-control returnedNoteInput"
+                                                name="returned_note"
+                                                value="{{ $detailTransaction->returned_note ?? '-' }}">
                                         </form>
                                     </div>
                                 </div>
@@ -201,7 +213,7 @@
                             <div class="row">
                                 <div class="col-md-6 mb-2 d-flex flex-column align-items-start">
                                     <label class="form-label">Returned Photo</label>
-                                    @if($detailTransaction->photo_returned)
+                                    @if ($detailTransaction->photo_returned)
                                         <img src="{{ asset('storage/' . $detailTransaction->photo_returned) }}"
                                             class="gallery-photo rounded shadow-sm"
                                             style="height: 20rem; object-fit: contain; transition: transform 0.3s ease-in-out; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);"
@@ -219,8 +231,8 @@
                                         <img src="{{ asset('storage/' . $detailTransaction->photo) }}"
                                             class="gallery-photo rounded shadow-sm"
                                             style="height: 20rem; object-fit: contain; transition: transform 0.3s ease-in-out; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);"
-                                            data-photo="{{ asset('storage/' . $detailTransaction->photo) }}" data-bs-toggle="modal"
-                                            data-bs-target="#viewPhotoModal">
+                                            data-photo="{{ asset('storage/' . $detailTransaction->photo) }}"
+                                            data-bs-toggle="modal" data-bs-target="#viewPhotoModal">
                                     @else
                                         <div class="bg-light p-4 rounded shadow-sm">
                                             <p class="text-muted mb-0">No photo available</p>
@@ -264,23 +276,23 @@
         }
     </script>
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             // Image gallery modal
             document.querySelectorAll(".gallery-photo").forEach(photo => {
-                photo.addEventListener("click", function () {
+                photo.addEventListener("click", function() {
                     let imageUrl = this.getAttribute("data-photo");
                     document.getElementById("modalPhoto").setAttribute("src", imageUrl);
                 });
             });
 
             document.querySelectorAll('.returnedPhoto').forEach(input => {
-                input.addEventListener('change', function () {
+                input.addEventListener('change', function() {
                     this.closest('.photoUploadForm').submit();
                 });
             });
 
             document.querySelectorAll('.returnedNoteInput').forEach(input => {
-                input.addEventListener('change', function () {
+                input.addEventListener('change', function() {
                     this.closest('.noteUploadForm').submit();
                 });
             });

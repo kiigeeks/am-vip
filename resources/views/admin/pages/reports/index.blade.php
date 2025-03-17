@@ -129,10 +129,10 @@
                                             <label for="status" class="form-label">Status</label>
                                             <select class="form-control" name="status" id="status">
                                                 <option value="all">All</option>
-                                                <option value="maintenance">Maintenance</option>
-                                                <option value="borrowed">Borrowed</option>
-                                                <option value="sold">Sold</option>
-                                                <option value="damaged">Damaged</option>
+                                                <option value="maintenance">Perbaikan</option>
+                                                <option value="borrowed">Dipinjam</option>
+                                                <option value="sold">Terjual</option>
+                                                <option value="damaged">Rusak</option>
                                             </select>
                                         </div>
 

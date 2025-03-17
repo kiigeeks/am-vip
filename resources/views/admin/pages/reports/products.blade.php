@@ -135,19 +135,19 @@
                                 <span> {{ $index + 1 }}. {{ $product->code }} - {{ $product->name }}</span>
                                 @if ($product->status == 'available')
                                     <span class="status-badge bg-success" style="min-width: 90px">
-                                        {{ $product->status }}</span>
+                                        Tersedia</span>
                                 @elseif ($product->status == 'maintenance')
                                     <span class="status-badge bg-warning" style="min-width: 90px">
-                                        {{ $product->status }}</span>
+                                        Perbaikan</span>
                                 @elseif ($product->status == 'borrowed')
                                     <span class="status-badge bg-info" style="min-width: 90px">
-                                        {{ $product->status }}</span>
+                                        Dipinjam</span>
                                 @elseif($product->status == 'sold')
                                     <span class="status-badge bg-dark" style="min-width: 90px">
-                                        {{ $product->status }}</span>
+                                        Terjual</span>
                                 @elseif($product->status == 'damaged')
                                     <span class="status-badge bg-danger" style="min-width: 90px">
-                                        {{ $product->status }}</span>
+                                        Rusak</span>
                                 @endif
                             </div>
                             <div class="card-body">

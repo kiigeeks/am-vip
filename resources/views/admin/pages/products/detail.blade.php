@@ -292,21 +292,21 @@
                                     <option value="">Choose a status</option>
                                     <option value="available"
                                         {{ old('status', $product->status) == 'available' ? 'selected' : '' }}>
-                                        Available</option>
+                                        Tersedia</option>
                                     <option value="maintenance"
                                         {{ old('status', $product->status) == 'maintenance' ? 'selected' : '' }}>
-                                        Maintenance
+                                        Perbaikan
                                     </option>
                                     <option value="borrowed"
                                         {{ old('status', $product->status) == 'borrowed' ? 'selected' : '' }}>
-                                        Borrowed
+                                        Dipinjam
                                     </option>
                                     <option value="sold"
                                         {{ old('status', $product->status) == 'sold' ? 'selected' : '' }}>
-                                        Sold</option>
+                                        Terjual</option>
                                     <option value="damaged"
                                         {{ old('status', $product->status) == 'damaged' ? 'selected' : '' }}>
-                                        Damaged
+                                        Rusak
                                     </option>
 
                                 </select>
