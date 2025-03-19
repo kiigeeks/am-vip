@@ -267,7 +267,7 @@
                                     </div>
 
                                     <div class="form-group mb-2">
-                                        <label for="due_date">Due Date</label>
+                                        <label for="due_date">{{ $product->type == 'software' ? 'Due Date' : 'Maintenance Date' }}</label>
                                         <input type="date"
                                             class="form-control @error('due_date') is-invalid @enderror"
                                             id="due_date" name="due_date" required

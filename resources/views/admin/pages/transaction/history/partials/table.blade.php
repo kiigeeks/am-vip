@@ -6,16 +6,16 @@
         <td>{{ $transaction->due_date }}</td>
         <td>
             @if ($transaction->status_transaction == 'pending')
-                <span class="badge d-inline-block text-center bg-warning text-dark rounded-pill text-uppercase py-2"
+                <span class="badge d-inline-block text-center text-bg-warning text-dark rounded-pill text-uppercase py-2"
                     style="min-width: 90px">Pending</span>
             @elseif ($transaction->status_transaction == 'success')
-                <span class="badge d-inline-block text-center bg-success rounded-pill text-uppercase py-2"
+                <span class="badge d-inline-block text-center text-bg-success rounded-pill text-uppercase py-2"
                     style="min-width: 90px">Success</span>
             @elseif ($transaction->status_transaction == 'returned')
-                <span class="badge d-inline-block text-center bg-secondary rounded-pill text-uppercase py-2"
+                <span class="badge d-inline-block text-center text-bg-secondary rounded-pill text-uppercase py-2"
                     style="min-width: 90px">Returned</span>
             @else
-                <span class="badge d-inline-block text-center bg-danger rounded-pill text-uppercase py-2"
+                <span class="badge d-inline-block text-center text-bg-danger rounded-pill text-uppercase py-2"
                     style="min-width: 90px">Canceled</span>
             @endif
         </td>

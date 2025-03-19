@@ -145,8 +145,13 @@
                                     @foreach (['merk', 'type', 'model', 'serial_number', 'price', 'due_date', 'purchase_date', 'warranty_date'] as $field)
                                         <div class="col-md-6 mb-2">
                                             <div class="form-group">
+                                                @if ($field === 'due_date')
+                                                <label
+                                                    for="{{ $field }}">Due Date/Maintenance Date</label>
+                                                @else
                                                 <label
                                                     for="{{ $field }}">{{ ucfirst(str_replace('_', ' ', $field)) }}</label>
+                                                @endif
                                                 <input
                                                     type="{{ in_array($field, ['due_date', 'purchase_date', 'warranty_date']) ? 'date' : ($field === 'price' ? 'number' : 'text') }}"
                                                     class="form-control @error($field) is-invalid @enderror"

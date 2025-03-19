@@ -335,8 +335,6 @@
                                     </div>
                                 @enderror
                             </div>
-
-
                         </div>
                         <div class="col-12 col-lg-4  ">
                             <div class="form-group mb-2">
@@ -400,7 +398,7 @@
                             </div>
 
                             <div class="form-group mb-2">
-                                <label for="due_date">Due Date</label>
+                                <label for="due_date">{{ $product->type == 'software' ? 'Due Date' : 'Maintenance Date' }}</label>
                                 <input type="date" class="form-control @error('due_date') is-invalid @enderror"
                                     id="due_date" name="due_date"
                                     value="{{ old('due_date', $product->specification->due_date) }}">

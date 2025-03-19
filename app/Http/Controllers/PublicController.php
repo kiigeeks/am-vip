@@ -27,6 +27,16 @@ class PublicController extends Controller
 
         $expiring_products = Product::with('office')
             ->join('specifications', 'products.id', '=', 'specifications.product_id')
+            ->where('products.type', '=', 'software')
+            ->whereIn('products.office_id', $user_office)
+            ->whereBetween('specifications.due_date', [Carbon::now()->startOfDay(), Carbon::now()->addMonth()->endOfDay()])
+            ->orderBy('specifications.due_date')
+            ->select('products.*')
+            ->get();
+
+        $reminder_maintenance_products = Product::with('office')
+            ->join('specifications', 'products.id', '=', 'specifications.product_id')
+            ->where('products.type', '=', 'hardware')
             ->whereIn('products.office_id', $user_office)
             ->whereBetween('specifications.due_date', [Carbon::now()->startOfDay(), Carbon::now()->addMonth()->endOfDay()])
             ->orderBy('specifications.due_date')
@@ -73,6 +83,7 @@ class PublicController extends Controller
             'users' => $users,
             'transactions' => $transactions,
             'expiring_products' => $expiring_products,
+            'reminder_maintenance_products' => $reminder_maintenance_products,
             'overdue_transactions' => $overdue_transactions,
             'transactions_not_yet_overdue' => $transactions_not_yet_overdue,
             'transactions_due_today' => $transactions_due_today,
