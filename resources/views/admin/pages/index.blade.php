@@ -435,7 +435,7 @@
     </div>
     </div>
 @endsection
-w
+
 @push('addon-script')
     <script>
         document.addEventListener("DOMContentLoaded", function() {
