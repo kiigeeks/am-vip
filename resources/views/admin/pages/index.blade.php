@@ -114,9 +114,9 @@
                 @if ($expiring_products->count() > 0)
                     <!-- /.card-header -->
                     <div class="card-body p-0">
-                        <div class="table-responsive">
+                        <div class="table-responsive" style="max-height: 200px; overflow-y: auto; overflow-x: auto;">
                             <table class="table m-0">
-                                <thead>
+                                <thead style="position: sticky; top: 0; z-index: 10;">
                                     <tr>
                                         <th>Due Date</th>
                                         <th>Code</th>
@@ -191,9 +191,9 @@
                 @if ($reminder_maintenance_products->count() > 0)
                     <!-- /.card-header -->
                     <div class="card-body p-0">
-                        <div class="table-responsive">
+                        <div class="table-responsive" style="max-height: 200px; overflow-y: auto; overflow-x: auto;">
                             <table class="table m-0">
-                                <thead>
+                                <thead style="position: sticky; top: 0; z-index: 10;">
                                     <tr>
                                         <th>Due Date</th>
                                         <th>Code</th>
