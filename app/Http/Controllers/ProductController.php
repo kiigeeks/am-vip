@@ -29,7 +29,7 @@ class ProductController extends Controller
 
     public function show(Product $product)
     {
-        $qr = QrCode::format('svg')->size(1500)->generate(env('APP_URL') . '/products/public-detail/' . $product->code);
+        $qr = QrCode::format('svg')->size(1500)->generate(env('APP_URL') . 'products/public-detail/' . $product->code);
 
         $categories = ProductCategory::all();
         $offices = Auth::user()->user_offices()->with('office')->get()->pluck('office');

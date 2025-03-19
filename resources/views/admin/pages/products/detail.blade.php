@@ -151,13 +151,21 @@
     <div class="modal fade " id="qrModal" tabindex="-1" aria-labelledby="qrModalLabel" aria-hidden="true">
         <div class="modal-dialog ">
             <div class="modal-content ">
-                <div class="modal-header">
+                <p id="productName" hidden>{{ $product->name }}</p>
+                <p id="productCode" hidden>{{ $product->code }}</p>
+                <div class="modal-header d-flex justify-content-between align-items-center">
                     <h5 class="modal-title" id="qrModalLabel">Product QR Code</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <div>
+                        <button class="btn btn-warning me-2" id="downloadQr">
+                            <i class="bi bi-download me-2"></i>Download QR
+                        </button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
                 </div>
+
                 <div class="modal-body">
                     <div class="text-center">
-                        <div class="qr-container">
+                        <div class="qr-container" id="qrCodeContainer">
                             {!! $qr !!}
                         </div>
                     </div>
@@ -613,6 +621,63 @@
                     });
                 });
             });
+        });
+
+        document.getElementById('downloadQr').addEventListener('click', function () {
+            const svgElement = document.querySelector('#qrCodeContainer svg');
+            const productName = document.getElementById('productName').innerText.trim();
+            const productCode = document.getElementById('productCode').innerText.trim();
+
+            if (!svgElement) {
+                alert('QR Code tidak ditemukan!');
+                return;
+            }
+
+            const qrSize = 500; 
+            const padding = 40; 
+            const textPadding = 60; 
+            const spacingBetweenTextAndQR = 60;
+            const canvasSize = qrSize + padding * 2; 
+            const totalHeight = qrSize + textPadding + padding * 2 + spacingBetweenTextAndQR;
+
+            const svgData = new XMLSerializer().serializeToString(svgElement);
+            const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+            const svgUrl = URL.createObjectURL(svgBlob);
+
+            const img = new Image();
+            img.onload = function () {
+                const canvas = document.createElement('canvas');
+                canvas.width = canvasSize;
+                canvas.height = totalHeight;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = 'white';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = 'black';
+                ctx.font = 'bold 24px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(productName, canvas.width / 2, padding + 30);
+
+                ctx.font = '18px Arial';
+                ctx.fillText(`Kode: ${productCode}`, canvas.width / 2, padding + 55); 
+
+                ctx.drawImage(img, padding, textPadding + spacingBetweenTextAndQR, qrSize, qrSize);
+
+                const jpgUrl = canvas.toDataURL('image/jpeg', 1.0);
+
+                const fileName = `${productName.replace(/\s+/g, '_')}_${productCode}.jpg`;
+
+                const downloadLink = document.createElement('a');
+                downloadLink.href = jpgUrl;
+                downloadLink.download = fileName;
+                document.body.appendChild(downloadLink);
+                downloadLink.click();
+                document.body.removeChild(downloadLink);
+
+                URL.revokeObjectURL(svgUrl);
+            };
+            img.src = svgUrl;
         });
     </script>
 @endpush
