@@ -57,6 +57,10 @@
             margin-right: 0px !important;
 
         }
+
+        .hover-underline:hover {
+            text-decoration: underline !important;
+        }
     </style>
 @endpush
 
@@ -153,15 +157,13 @@
             <div class="modal-content ">
                 <p id="productName" hidden>{{ $product->name }}</p>
                 <p id="productCode" hidden>{{ $product->code }}</p>
-                <div class="modal-header d-flex justify-content-between align-items-center">
-                    <h5 class="modal-title" id="qrModalLabel">Product QR Code</h5>
-                    <div>
-                        <button class="btn btn-warning me-2" id="downloadQr">
-                            <i class="bi bi-download me-2"></i>Download QR
-                        </button>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
+                <div class="modal-header bg-light border-0 d-flex justify-content-between align-items-center">
+                    <h5 class="modal-title fw-bold" id="qrModalLabel">
+                        Product QR Code
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
+
 
                 <div class="modal-body">
                     <div class="text-center">
@@ -169,6 +171,11 @@
                             {!! $qr !!}
                         </div>
                     </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-warning mx-auto"  id="downloadQr">
+                        <i class="me-2 bi bi-download "></i>Download
+                    </button>
                 </div>
             </div>
         </div>
@@ -406,7 +413,8 @@
                             </div>
 
                             <div class="form-group mb-2">
-                                <label for="due_date">{{ $product->type == 'software' ? 'Due Date' : 'Maintenance Date' }}</label>
+                                <label
+                                    for="due_date">{{ $product->type == 'software' ? 'Due Date' : 'Maintenance Date' }}</label>
                                 <input type="date" class="form-control @error('due_date') is-invalid @enderror"
                                     id="due_date" name="due_date"
                                     value="{{ old('due_date', $product->specification->due_date) }}">
@@ -623,7 +631,7 @@
             });
         });
 
-        document.getElementById('downloadQr').addEventListener('click', function () {
+        document.getElementById('downloadQr').addEventListener('click', function() {
             const svgElement = document.querySelector('#qrCodeContainer svg');
             const productName = document.getElementById('productName').innerText.trim();
             const productCode = document.getElementById('productCode').innerText.trim();
@@ -633,19 +641,21 @@
                 return;
             }
 
-            const qrSize = 500; 
-            const padding = 40; 
-            const textPadding = 60; 
+            const qrSize = 500;
+            const padding = 40;
+            const textPadding = 60;
             const spacingBetweenTextAndQR = 60;
-            const canvasSize = qrSize + padding * 2; 
+            const canvasSize = qrSize + padding * 2;
             const totalHeight = qrSize + textPadding + padding * 2 + spacingBetweenTextAndQR;
 
             const svgData = new XMLSerializer().serializeToString(svgElement);
-            const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+            const svgBlob = new Blob([svgData], {
+                type: 'image/svg+xml;charset=utf-8'
+            });
             const svgUrl = URL.createObjectURL(svgBlob);
 
             const img = new Image();
-            img.onload = function () {
+            img.onload = function() {
                 const canvas = document.createElement('canvas');
                 canvas.width = canvasSize;
                 canvas.height = totalHeight;
@@ -660,7 +670,7 @@
                 ctx.fillText(productName, canvas.width / 2, padding + 30);
 
                 ctx.font = '18px Arial';
-                ctx.fillText(`Kode: ${productCode}`, canvas.width / 2, padding + 55); 
+                ctx.fillText(`Kode: ${productCode}`, canvas.width / 2, padding + 55);
 
                 ctx.drawImage(img, padding, textPadding + spacingBetweenTextAndQR, qrSize, qrSize);
 
