@@ -28,8 +28,9 @@ class PublicController extends Controller
         $expiring_products = Product::with('office')
             ->join('specifications', 'products.id', '=', 'specifications.product_id')
             ->where('products.type', '=', 'software')
+            ->whereIn('products.status', ['available', 'borrowed'])
             ->whereIn('products.office_id', $user_office)
-            ->whereBetween('specifications.due_date', [Carbon::now()->startOfDay(), Carbon::now()->addMonth()->endOfDay()])
+            ->whereBetween('specifications.due_date', [Carbon::now()->subCentury(), Carbon::now()->addMonth()->endOfDay()])
             ->orderBy('specifications.due_date')
             ->select('products.*')
             ->get();
@@ -37,8 +38,9 @@ class PublicController extends Controller
         $reminder_maintenance_products = Product::with('office')
             ->join('specifications', 'products.id', '=', 'specifications.product_id')
             ->where('products.type', '=', 'hardware')
+            ->whereIn('products.status', ['available', 'borrowed'])
             ->whereIn('products.office_id', $user_office)
-            ->whereBetween('specifications.due_date', [Carbon::now()->startOfDay(), Carbon::now()->addMonth()->endOfDay()])
+            ->whereBetween('specifications.due_date', [Carbon::now()->subCentury(), Carbon::now()->addWeeks(2)->endOfDay()])
             ->orderBy('specifications.due_date')
             ->select('products.*')
             ->get();
@@ -48,14 +50,12 @@ class PublicController extends Controller
             ->where('status_transaction', 'success')
             ->where('due_date', '<', Carbon::now()->startOfDay()) 
             ->orderBy('due_date', 'asc') 
-            ->limit(5)
             ->get();
 
         $transactions = Transaction::with('office')
             ->whereIn('office_id', $user_office)
             ->where('status_transaction', 'pending')
             ->orderBy('created_at', 'desc')
-            ->limit(5)
             ->get();
         
         $transactions_not_yet_overdue = Transaction::with('office')
