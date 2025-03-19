@@ -187,9 +187,9 @@
                 @method('PUT')
                 <div class="card-body pt-4">
                     <div class="row">
-                        <div class="col-12 col-lg-4  d-flex justify-content-center align-items-center">
+                        <div class=" col-12 col-lg-4 d-flex justify-content-center align-items-center  ">
                             <img src="{{ asset('storage/' . $product->photo) }}" alt="{{ $product->name }}"
-                                class="rounded-5 img-fluid main-image ">
+                                class="img-fluid main-image object-fit-contain object-fit-lg-cover rounded-4">
                         </div>
                         <div class="col-12 col-lg-4 ">
                             <div class="form-group mb-2">
@@ -460,8 +460,8 @@
         <div class="card card-secondary mb-4">
             <div class="card-header d-flex justify-content-between">
                 <h3 class="mb-0" style="width: fit-content;">Gallery</h3>
-                <a href="#" class="btn btn-success submitButton" data-bs-toggle="modal" data-bs-target="#addPhotoModal"
-                    style="position: absolute; right: 10px;">
+                <a href="#" class="btn btn-success submitButton" data-bs-toggle="modal"
+                    data-bs-target="#addPhotoModal" style="position: absolute; right: 10px;">
                     <i class="bi bi-plus-lg me-2"></i>Add New
                 </a>
             </div>
@@ -497,79 +497,88 @@
             @endif
         </div>
         {{-- Timeline --}}
-            <h3 class="mb-3">Timeline</h3>
-            <div class="timeline">
-                @php
-                    // Mengelompokkan transaksi berdasarkan tanggal (tanpa jam)
-                    $groupedTransactions = $transactions->groupBy(function ($transaction) {
-                        return \Carbon\Carbon::parse($transaction['created_at'])->format('d M Y');
-                    });
+        <h3 class="mb-3">Timeline</h3>
+        <div class="timeline">
+            @php
+                // Mengelompokkan transaksi berdasarkan tanggal (tanpa jam)
+                $groupedTransactions = $transactions->groupBy(function ($transaction) {
+                    return \Carbon\Carbon::parse($transaction['created_at'])->format('d M Y');
+                });
 
-                    // Mapping warna status
-                    $statusMap = [
-                        'available' => ['bi bi-check-circle', 'text-bg-success', 'text-success'],
-                        'maintenance' => ['bi bi-wrench', 'text-bg-warning', 'text-warning'],
-                        'borrowed' => ['bi bi-box-seam', 'text-bg-primary', 'text-primary'],
-                        'sold' => ['bi bi-cart-check', 'text-bg-secondary', 'text-secondary'],
-                        'damaged' => ['bi bi-exclamation-triangle', 'text-bg-danger', 'text-danger'],
-                    ];
-                @endphp
-                @if ($groupedTransactions->count() > 0)
-                    @foreach ($groupedTransactions as $date => $transactionsByDate)
+                // Mapping warna status
+                $statusMap = [
+                    'available' => ['bi bi-check-circle', 'text-bg-success', 'text-success'],
+                    'maintenance' => ['bi bi-wrench', 'text-bg-warning', 'text-warning'],
+                    'borrowed' => ['bi bi-box-seam', 'text-bg-primary', 'text-primary'],
+                    'sold' => ['bi bi-cart-check', 'text-bg-secondary', 'text-secondary'],
+                    'damaged' => ['bi bi-exclamation-triangle', 'text-bg-danger', 'text-danger'],
+                ];
+            @endphp
+            @if ($groupedTransactions->count() > 0)
+                @foreach ($groupedTransactions as $date => $transactionsByDate)
+                    @php
+                        $lastTransaction = $transactionsByDate->first();
+                        $status = strtolower($lastTransaction['status']);
+                        $dateColor = $statusMap[$status][1] ?? 'text-bg-secondary';
+                    @endphp
+
+                    <div class="time-label"><span class="{{ $dateColor }}">{{ $date }}</span></div>
+
+                    @foreach ($transactionsByDate as $transaction)
                         @php
-                            $lastTransaction = $transactionsByDate->first();
-                            $status = strtolower($lastTransaction['status']);
-                            $dateColor = $statusMap[$status][1] ?? 'text-bg-secondary';
+                            $time = \Carbon\Carbon::parse($transaction['created_at'])->format('H:i');
+
+                            $status = strtolower($transaction['status']);
+                            $icon = $statusMap[$status][0] ?? 'bi bi-info-circle';
+                            $color = $statusMap[$status][1] ?? 'text-bg-secondary';
+                            $textColor = $statusMap[$status][2] ?? 'text-secondary';
                         @endphp
 
-                        <div class="time-label"><span class="{{ $dateColor }}">{{ $date }}</span></div>
-
-                        @foreach ($transactionsByDate as $transaction)
-                            @php
-                                $time = \Carbon\Carbon::parse($transaction['created_at'])->format('H:i');
-
-                                $status = strtolower($transaction['status']);
-                                $icon = $statusMap[$status][0] ?? 'bi bi-info-circle';
-                                $color = $statusMap[$status][1] ?? 'text-bg-secondary';
-                                $textColor = $statusMap[$status][2] ?? 'text-secondary';
-                            @endphp
-
-                            {{-- Timeline Item --}}
-                            <div>
-                                <i class="timeline-icon {{ $icon }} {{ $color }}"></i>
-                                <div class="timeline-item">
-                                    <span class="time"> <i class="bi bi-clock-fill"></i> {{ $time }} </span>
-                                    <h3 class="timeline-header">
-                                        <span class="{{ $textColor }} fw-bold">{{ ucfirst($status) }}</span> declared
-                                        by
-                                        {{ $transaction['approved_by'] }}
-                                    </h3>
-                                    @if ($transaction['handled_by'])
-                                        <div class="timeline-body">
-                                            Handled by: <strong>{{ $transaction['handled_by'] }}</strong>
-                                        </div>
+                        {{-- Timeline Item --}}
+                        <div>
+                            <i class="timeline-icon {{ $icon }} {{ $color }}"></i>
+                            <div class="timeline-item">
+                                <span class="time"> <i class="bi bi-clock-fill"></i> {{ $time }} </span>
+                                <h3 class="timeline-header">
+                                    @if ($status == 'maintenance')
+                                        <span class="{{ $textColor }} fw-bold">Perbaikan</span>
+                                    @elseif ($status == 'borrowed')
+                                        <span class="{{ $textColor }} fw-bold">Dipinjam</span>
+                                    @elseif($status == 'sold')
+                                        <span class="{{ $textColor }} fw-bold">Terjual</span>
+                                    @elseif($status == 'damaged')
+                                        <span class="{{ $textColor }} fw-bold">Rusak</span>
                                     @endif
-                                    @if ($transaction['requested_by'])
-                                        <div class="timeline-body">
-                                            Requested by: <strong>{{ $transaction['requested_by'] }}</strong>
-                                        </div>
-                                    @endif
-                                    @if ($transaction['returned_note'])
-                                        <div class="timeline-body">
-                                            Returned Note: {{ $transaction['returned_note'] }}
-                                        </div>
-                                    @endif
-                                </div>
+                                    declared
+                                    by
+                                    {{ $transaction['approved_by'] }}
+                                </h3>
+                                @if ($transaction['handled_by'])
+                                    <div class="timeline-body">
+                                        Handled by: <strong>{{ $transaction['handled_by'] }}</strong>
+                                    </div>
+                                @endif
+                                @if ($transaction['requested_by'])
+                                    <div class="timeline-body">
+                                        Requested by: <strong>{{ $transaction['requested_by'] }}</strong>
+                                    </div>
+                                @endif
+                                @if ($transaction['returned_note'])
+                                    <div class="timeline-body">
+                                        Returned Note: {{ $transaction['returned_note'] }}
+                                    </div>
+                                @endif
                             </div>
-                        @endforeach
+                        </div>
                     @endforeach
-                @else
-                    <div class="bg-light p-4 rounded shadow-sm">
-                        <p class="text-muted mb-0">No data available</p>
-                    </div>
-                @endif
+                @endforeach
+            @else
+                <div class="bg-light p-4 rounded shadow-sm">
+                    <p class="text-muted mb-0">No data available</p>
+                </div>
+            @endif
 
-            </div>
+        </div>
         <a href={{ route('products.index') }} class="btn btn-danger ms-2">Back</a>
     </div>
     <!--end::App Main-->

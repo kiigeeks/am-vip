@@ -123,8 +123,15 @@
                             </div>
                             <div class="col-md-6 mb-2">
                                 <label class="form-label">Status Transaction</label>
-                                <input type="text" class="text-capitalize form-control"
-                                    value="{{ $transaction->status_transaction ?? '-' }}" readonly>
+                                @if ($transaction->status_transaction == 'maintenance')
+                                    <input type="text" class="text-capitalize form-control" value="Perbaikan" readonly>
+                                @elseif ($transaction->status_transaction == 'borrowed')
+                                    <input type="text" class="text-capitalize form-control" value="Dipinjam" readonly>
+                                @elseif($transaction->status_transaction == 'sold')
+                                    <input type="text" class="text-capitalize form-control" value="Terjual" readonly>
+                                @elseif($transaction->status_transaction == 'damaged')
+                                    <input type="text" class="text-capitalize form-control" value="Rusak" readonly>
+                                @endif
                             </div>
                         </div>
                         <div class="row">

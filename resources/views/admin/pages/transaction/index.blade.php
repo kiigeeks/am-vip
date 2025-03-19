@@ -103,8 +103,8 @@
                         </form>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                        <button type="button" id="submitTransaction" class="btn btn-primary">Lanjutkan</button>
+                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" id="submitTransaction" class="btn btn-success">Confirm</button>
                     </div>
                 </div>
             </div>
@@ -216,8 +216,6 @@
                 let transactionModal = new bootstrap.Modal(document.getElementById("transactionModal"));
                 let submitTransactionButton = document.getElementById("submitTransaction");
                 let defaultOfficeId = officeFilter.value || "{{ $selectedOffice }}";
-
-
                 officeFilter.value = defaultOfficeId;
                 orderButton.setAttribute("data-office-id", defaultOfficeId);
                 document.getElementById('officeFilter').addEventListener('change', function() {
