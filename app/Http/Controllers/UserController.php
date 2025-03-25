@@ -98,8 +98,13 @@ class UserController extends Controller
         }
     }
 
-    public function show(User $user)
+    public function show($hash)
     {
+        $id = decode_id($hash);
+        if (!$id) abort(404);
+
+        $user = User::findOrFail($id);
+    
         $offices = Auth::user()->user_offices()->with('office')->get()->pluck('office');
         return view('admin.pages.users.detail', [
             'menu' => 'Detail User',

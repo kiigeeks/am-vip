@@ -27,8 +27,13 @@ class ProductController extends Controller
         );
     }
 
-    public function show(Product $product)
+    public function show($hash)
     {
+        $id = decode_id($hash);
+        if (!$id) abort(404);
+
+        $product = Product::findOrFail($id);
+        
         $qr = QrCode::format('svg')->size(1500)->generate(env('APP_URL') . 'products/public-detail/' . $product->code);
 
         $categories = ProductCategory::all();

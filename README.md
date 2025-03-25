@@ -4,15 +4,15 @@ Cara Menjalankan Proyek Laravel Ini
 
 Salin file .env.example ke .env dan sesuaikan variabelnya sesuai kebutuhan.
 
-2. Instal Dependensi PHP
+2. Install Dependensi PHP
 
-Jalankan perintah berikut untuk menginstal dependensi PHP dengan Composer:
+Jalankan perintah berikut untuk menginstall dependensi PHP dengan Composer:
 
 composer install
 
-3. Instal Dependensi Frontend
+3. Install Dependensi Frontend
 
-Gunakan npm untuk menginstal dependensi frontend:
+Gunakan npm untuk menginstall dependensi frontend:
 
 npm install
 
@@ -20,17 +20,25 @@ npm install
 
 Untuk menggunakan fitur tambahan dalam proyek ini, jalankan perintah berikut:
 
-Instal Simple QR Code untuk pembuatan kode QR:
+Install Simple QR Code untuk pembuatan kode QR:
 
 composer require simplesoftwareio/simple-qrcode
 
-Instal Spatie Browsershot untuk menangkap tampilan halaman sebagai gambar atau PDF:
+Install Spatie Browsershot untuk menangkap tampilan halaman sebagai gambar atau PDF:
 
 composer require spatie/browsershot
 
-Instal Puppeteer untuk rendering halaman berbasis JavaScript:
+Install Puppeteer untuk rendering halaman berbasis JavaScript:
 
 npm install puppeteer
+
+Install Vinkla Hashids untuk enkripsi ID dalam URL:
+
+composer require vinkla/hashids
+
+Perbarui Autoload agar Laravel mengenali helper:
+
+composer dump-autoload
 
 5. Buat Storage Link
 

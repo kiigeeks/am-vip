@@ -102,7 +102,7 @@
                                                 </td>
                                                 <td>
                                                     <div class="d-flex">
-                                                        <a href="{{ route('users.show', $user) }}" class="btn btn-primary mx-1"
+                                                        <a href="{{ route('users.show', encode_id($user->id)) }}" class="btn btn-primary mx-1"
                                                             id="detail">
                                                             Detail</a>
                                                     </div>

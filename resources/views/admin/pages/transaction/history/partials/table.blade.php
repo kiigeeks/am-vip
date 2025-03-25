@@ -21,7 +21,7 @@
         </td>
         <td>
             <div class="d-flex">
-                <a href="{{ route('transactions.show', $transaction) }}" class="btn btn-primary mx-1" id="detail">
+                <a href="{{ route('transactions.show', encode_id($transaction->id)) }}" class="btn btn-primary mx-1" id="detail">
                     Detail
                 </a>
             </div>

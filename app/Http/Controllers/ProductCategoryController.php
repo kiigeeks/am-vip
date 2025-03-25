@@ -62,8 +62,13 @@ class ProductCategoryController extends Controller
             return redirect()->back()->withInput()->with('error', 'Failed to create product category');
         }
     }
-    public function show(ProductCategory $product_category)
+    public function show($hash)
     {   
+        $id = decode_id($hash);
+        if (!$id) abort(404);
+
+        $product_category = ProductCategory::findOrFail($id);
+        
         return view('admin.pages.product_categories.detail', [
             'menu' => 'Detail Product Category',
             'product_category' => $product_category

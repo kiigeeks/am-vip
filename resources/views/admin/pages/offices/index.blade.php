@@ -101,7 +101,7 @@
                                                 </td>
                                                 <td>
                                                     <div class="d-flex ">
-                                                        <a href="{{ route('offices.show', $office) }}" class="btn btn-primary mx-1" id="detail">
+                                                        <a href="{{ route('offices.show', encode_id($office->id)) }}" class="btn btn-primary mx-1" id="detail">
                                                             Detail</a>
                                                     </div>
                                                 </td>

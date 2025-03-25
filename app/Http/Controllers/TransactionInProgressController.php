@@ -37,8 +37,11 @@ class TransactionInProgressController extends Controller
         ]);
     }
 
-    public function show($id)
+    public function show($hash)
     {
+        $id = decode_id($hash);
+        if (!$id) abort(404);
+
         $transaction = Transaction::where('id', $id)->first();
         $detailTransactions = DetailTransaction::class::where('transaction_id', $transaction->id)->get();
         return view('admin.pages.transaction.inprogress.detail', ['menu' => 'Detail Transaction', 'transaction' => $transaction, 'detailTransactions' => $detailTransactions]);

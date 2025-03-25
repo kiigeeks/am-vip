@@ -23,7 +23,7 @@
         </td>
         <td>
             <div class="d-flex">
-                <a href="{{ route('transaction_in_progress.show', $transaction) }}" class="btn btn-primary mx-1"
+                <a href="{{ route('transaction_in_progress.show', encode_id($transaction->id)) }}" class="btn btn-primary mx-1"
                     id="detail">
                     Detail
                 </a>

@@ -129,7 +129,7 @@
                                         <tr>
                                             <td>{{ $product->specification->due_date }}</td>
                                             <td>
-                                                <a href="{{ route('products.show', $product) }}"
+                                                <a href="{{ route('products.show', encode_id($product->id)) }}"
                                                     class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">{{ $product->code }}</a>
                                             </td>
                                             <td>{{ $product->name }}</td>
@@ -206,7 +206,7 @@
                                         <tr>
                                             <td>{{ $product->specification->due_date }}</td>
                                             <td>
-                                                <a href="{{ route('products.show', $product) }}"
+                                                <a href="{{ route('products.show', encode_id($product->id)) }}"
                                                     class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">{{ $product->code }}</a>
                                             </td>
                                             <td>{{ $product->name }}</td>
@@ -285,7 +285,7 @@
                                                         <tr>
                                                             <td>{{ $transaction->created_at }}</td>
                                                             <td>
-                                                                <a href="{{ route('transaction_approval.show', $transaction) }}"
+                                                                <a href="{{ route('transaction_approval.show', encode_id($transaction->id)) }}"
                                                                     class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">{{ $transaction->code }}</a>
                                                             </td>
                                                             <td>{{ $transaction->requested_by }}</td>
@@ -358,7 +358,7 @@
                                                         <tr>
                                                             <td>{{ $transaction->due_date }}</td>
                                                             <td>
-                                                                <a href="{{ route('transactions.show', $transaction) }}"
+                                                                <a href="{{ route('transactions.show', encode_id($transaction->id)) }}"
                                                                     class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">{{ $transaction->code }}</a>
                                                             </td>
                                                             <td>{{ $transaction->reqested_by }}</td>

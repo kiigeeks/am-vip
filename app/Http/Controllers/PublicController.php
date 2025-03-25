@@ -16,14 +16,26 @@ class PublicController extends Controller
         $user_office = Auth::user()->user_offices()->with('office')->get()->pluck('office.id');
 
         $offices = Auth::user()->user_offices()->count();
+
         $products = Product::with('office')
             ->whereIn('office_id', $user_office)
             ->count();
-        $users = User::with('user_offices')
-            ->whereHas('user_offices', function ($query) use ($user_office) {
-                $query->whereIn('office_id', $user_office);
-            })
-            ->count();
+
+        $users = User::query();
+        
+        if(Auth::user()->role !== 'superadmin'){
+            $users = $users->where('role', '!=', 'superadmin');
+
+            if(Auth::user()->role === 'manager'){
+                $users = $users->whereHas('user_offices', function ($query) use ($user_office) {
+                    $query->whereIn('office_id', $user_office);
+                });
+                $users = $users->where('role', '!=', 'admin');
+                $users = $users->orWhereDoesntHave('user_offices');
+            }
+        }
+
+        $users = $users->count();
 
         $expiring_products = Product::with('office')
             ->join('specifications', 'products.id', '=', 'specifications.product_id')
@@ -48,7 +60,7 @@ class PublicController extends Controller
         $overdue_transactions = Transaction::with('office')
             ->whereIn('office_id', $user_office)
             ->where('status_transaction', 'success')
-            ->where('due_date', '<', Carbon::now()->startOfDay()) 
+            ->where('due_date', '<=', Carbon::now()->startOfDay()) 
             ->orderBy('due_date', 'asc') 
             ->get();
 

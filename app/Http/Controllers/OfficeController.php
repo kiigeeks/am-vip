@@ -76,8 +76,13 @@ class OfficeController extends Controller
         }
     }
 
-    public function show(Office $office)
+    public function show($hash)
     {
+        $id = decode_id($hash);
+        if (!$id) abort(404);
+
+        $office = Office::findOrFail($id);
+
         return view('admin.pages.offices.detail', [
             'menu' => 'Detail Office',
             'office' => $office
