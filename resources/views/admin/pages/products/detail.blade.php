@@ -112,7 +112,7 @@
             <div class="modal-content">
                 <!-- Header -->
                 <div class="modal-header">
-                    <h5 class="modal-title" id="viewPhotoModalLabel">Product Gallery</h5>
+                    <h5 class="modal-title" id="viewPhotoModalLabel"></h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
 
@@ -163,8 +163,6 @@
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-
-
                 <div class="modal-body">
                     <div class="text-center">
                         <div class="qr-container" id="qrCodeContainer">
@@ -173,7 +171,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button class="btn btn-warning mx-auto"  id="downloadQr">
+                    <button class="btn btn-warning mx-auto" id="downloadQr">
                         <i class="me-2 bi bi-download "></i>Download
                     </button>
                 </div>
@@ -190,7 +188,6 @@
                     <i class="bi-qr-code fs-4"></i>
                 </a>
             </div>
-
         </div>
         <!-- Details Section -->
         <div class="card card-secondary mb-5">
@@ -204,7 +201,9 @@
                     <div class="row">
                         <div class=" col-12 col-lg-4 d-flex justify-content-center align-items-center  ">
                             <img src="{{ asset('storage/' . $product->photo) }}" alt="{{ $product->name }}"
-                                class="img-fluid main-image object-fit-contain object-fit-lg-cover rounded-4">
+                                class="gallery-photo img-fluid main-image object-fit-contain object-fit-lg-cover rounded-4"
+                                data-photo="{{ asset('storage/' . $product->photo) }}" data-bs-toggle="modal"
+                                data-bs-target="#viewPhotoModal">
                         </div>
                         <div class="col-12 col-lg-4 ">
                             <div class="form-group mb-2">
@@ -607,6 +606,8 @@
                 photo.addEventListener("click", function() {
                     let imageUrl = this.getAttribute("data-photo");
                     document.getElementById("modalPhoto").setAttribute("src", imageUrl);
+                    let modalTitle = this.getAttribute("alt")
+                    document.getElementById("viewPhotoModalLabel").textContent = modalTitle
                 });
             });
         });
