@@ -229,8 +229,8 @@
                         <div class="card-body">
                             @foreach ($user->user_offices as $user_office)
                                 <div
-                                    class="d-flex align-items-center justify-content-between border rounded shadow-sm  p-2 mb-2">
-                                    <div class="d-flex align-items-center ">
+                                    class="d-flex align-items-center justify-content-between border rounded shadow-sm  p-2 mb-2" style="min-height: 60px;">
+                                    <div class="d-flex align-items-center" style="max-width: 70%">
                                         <span class="font-weight-medium"
                                             class="mb-0">{{ $user_office->office->name }}</span>
                                     </div>

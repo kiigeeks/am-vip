@@ -24,12 +24,15 @@ class UserController extends Controller
             $users->where('role', '!=', 'superadmin');
 
             if ($user->role === 'manager') {
-                //Get employee and manager of manager or unassigned user
-                $users->whereHas('user_offices', function ($query) use ($offices) {
-                    $query->whereIn('office_id', $offices);
+                $users = $users->where(function ($query) use ($offices) {
+                    $query->whereHas('user_offices', function ($q) use ($offices) {
+                        $q->whereIn('office_id', $offices);
+                    })
+                        ->orWhereDoesntHave('user_offices');
                 });
-                $users->where('role', '!=', 'admin');
-                $users->orWhereDoesntHave('user_offices');
+
+                $users = $users->whereNotIn('role', ['admin', 'manager']);
+                $users = $users->orWhere('id', '=', Auth::user()->id);
             }
         }
 

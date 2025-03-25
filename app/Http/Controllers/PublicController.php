@@ -15,23 +15,27 @@ class PublicController extends Controller
     {
         $user_office = Auth::user()->user_offices()->with('office')->get()->pluck('office.id');
 
-        $offices = Auth::user()->user_offices()->count();
+        $offices = Office::count();
 
         $products = Product::with('office')
             ->whereIn('office_id', $user_office)
             ->count();
 
         $users = User::query();
-        
-        if(Auth::user()->role !== 'superadmin'){
+
+        if (Auth::user()->role !== 'superadmin') {
             $users = $users->where('role', '!=', 'superadmin');
 
-            if(Auth::user()->role === 'manager'){
-                $users = $users->whereHas('user_offices', function ($query) use ($user_office) {
-                    $query->whereIn('office_id', $user_office);
+            if (Auth::user()->role === 'manager') {
+                $users = $users->where(function ($query) use ($user_office) {
+                    $query->whereHas('user_offices', function ($q) use ($user_office) {
+                        $q->whereIn('office_id', $user_office);
+                    })
+                        ->orWhereDoesntHave('user_offices');
                 });
-                $users = $users->where('role', '!=', 'admin');
-                $users = $users->orWhereDoesntHave('user_offices');
+
+                $users = $users->whereNotIn('role', ['admin', 'manager']);
+                $users = $users->orWhere('id', '=', Auth::user()->id);
             }
         }
 
@@ -60,8 +64,8 @@ class PublicController extends Controller
         $overdue_transactions = Transaction::with('office')
             ->whereIn('office_id', $user_office)
             ->where('status_transaction', 'success')
-            ->where('due_date', '<=', Carbon::now()->startOfDay()) 
-            ->orderBy('due_date', 'asc') 
+            ->where('due_date', '<=', Carbon::now()->startOfDay())
+            ->orderBy('due_date', 'asc')
             ->get();
 
         $transactions = Transaction::with('office')
@@ -69,7 +73,7 @@ class PublicController extends Controller
             ->where('status_transaction', 'pending')
             ->orderBy('created_at', 'desc')
             ->get();
-        
+
         $transactions_not_yet_overdue = Transaction::with('office')
             ->whereIn('office_id', $user_office)
             ->where('status_transaction', 'success')

@@ -63,7 +63,7 @@
                                     @csrf
                                     <div class="row">
                                         <div class="col-md-4 mb-2">
-                                            <label for="type" class="form-label">Product Type</label>
+                                            <label for="type" class="form-label">Product Type<span class="text-danger">*</span></label>
                                             <select class="form-control" name="type" id="type">
                                                 <option value="all">All</option>
                                                 <option value="software">Software</option>
@@ -72,7 +72,7 @@
                                         </div>
 
                                         <div class="col-md-4 mb-2">
-                                            <label for="office" class="form-label">Office</label>
+                                            <label for="office" class="form-label">Office<span class="text-danger">*</span></label>
                                             <select class="form-control" name="office" id="office">
                                                 @if ($offices->count() > 1)
                                                     <option value="all">All Offices</option>
@@ -84,7 +84,7 @@
                                         </div>
 
                                         <div class="col-md-4 mb-2">
-                                            <label for="status" class="form-label">Product Status</label>
+                                            <label for="status" class="form-label">Product Status<span class="text-danger">*</span></label>
                                             <select class="form-control" name="status" id="status">
                                                 <option value="all">All</option>
                                                 <option value="available">Available</option>
@@ -114,7 +114,7 @@
                                     @csrf
                                     <div class="row">
                                         <div class="col-md-3 mb-2">
-                                            <label for="office" class="form-label">Office</label>
+                                            <label for="office" class="form-label">Office<span class="text-danger">*</span></label>
                                             <select class="form-control" name="office" id="office">
                                                 @if ($offices->count() > 1)
                                                     <option value="all">All Offices</option>
@@ -126,7 +126,7 @@
                                         </div>
 
                                         <div class="col-md-3 mb-2">
-                                            <label for="status" class="form-label">Status</label>
+                                            <label for="status" class="form-label">Status<span class="text-danger">*</span></label>
                                             <select class="form-control" name="status" id="status">
                                                 <option value="all">All</option>
                                                 <option value="maintenance">Perbaikan</option>

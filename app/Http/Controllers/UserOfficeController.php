@@ -38,7 +38,7 @@ class UserOfficeController extends Controller
                 'updated_at' => now(),
             ]);
             if ($result) {
-                return redirect()->route('users.show', $request->user_id)->with('success', 'User office has been added');
+                return redirect()->route('users.show', encode_id($request->user_id))->with('success', 'User office has been added');
             } else {
                 throw new \Exception('Failed to insert data');
             }

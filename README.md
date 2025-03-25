@@ -28,6 +28,14 @@ Install Spatie Browsershot untuk menangkap tampilan halaman sebagai gambar atau 
 
 composer require spatie/browsershot
 
+==========NOTE===========
+
+if current php version < 8.2.0, try to ignore the platform requirements:
+
+composer require spatie/browsershot --ignore-platform-reqs
+
+=======END NOTE==========
+
 Install Puppeteer untuk rendering halaman berbasis JavaScript:
 
 npm install puppeteer

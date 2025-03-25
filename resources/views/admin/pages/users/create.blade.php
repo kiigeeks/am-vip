@@ -99,9 +99,9 @@
                                                 @if (Auth::user()->role == 'superadmin')
                                                     <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>Admin
                                                     </option>
+                                                    <option value="manager" {{ old('role') == 'manager' ? 'selected' : '' }}>
+                                                        Manager</option>
                                                 @endif
-                                                <option value="manager" {{ old('role') == 'manager' ? 'selected' : '' }}>
-                                                    Manager</option>
                                                 <option value="employee" {{ old('role') == 'employee' ? 'selected' : '' }}>
                                                     Employee</option>
                                             </select>
