@@ -6,13 +6,35 @@ use App\Models\Office;
 use App\Models\User;
 use DB;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 
 class UserController extends Controller
 {
     public function index()
     {
-        $users = User::all();
+        $user = Auth::user();
+
+        $offices = $user->user_offices()->pluck('office_id');
+
+        $users = User::query();
+
+        if ($user->role !== 'superadmin') {
+            //Except superadmin
+            $users->where('role', '!=', 'superadmin');
+
+            if ($user->role === 'manager') {
+                //Get employee and manager of manager or unassigned user
+                $users->whereHas('user_offices', function ($query) use ($offices) {
+                    $query->whereIn('office_id', $offices);
+                });
+                $users->where('role', '!=', 'admin');
+                $users->orWhereDoesntHave('user_offices');
+            }
+        }
+
+        $users = $users->get();
+
         return view('admin.pages.users.index', [
             'menu' => 'Users',
             'users' => $users
@@ -53,10 +75,10 @@ class UserController extends Controller
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
-            
+
             if ($request->role == 'admin') {
                 $offices = DB::table('offices')->pluck('id');
-                if ($offices->isNotEmpty()) { 
+                if ($offices->isNotEmpty()) {
                     foreach ($offices as $officeId) {
                         DB::table('user_offices')->insert([
                             'user_id' => $userId,
@@ -78,7 +100,7 @@ class UserController extends Controller
 
     public function show(User $user)
     {
-        $offices = Office::all();
+        $offices = Auth::user()->user_offices()->with('office')->get()->pluck('office');
         return view('admin.pages.users.detail', [
             'menu' => 'Detail User',
             'user' => $user,

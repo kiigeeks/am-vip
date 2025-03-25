@@ -96,9 +96,10 @@
                                             <select class="form-control @error('role') is-invalid @enderror" id="role"
                                                 name="role" required>
                                                 <option value="">Choose a role</option>
-                                                <option value="superadmin" {{ old('role') == 'superadmin' ? 'selected' : '' }}>SuperAdmin</option>
-                                                <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>Admin
-                                                </option>
+                                                @if (Auth::user()->role == 'superadmin')
+                                                    <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>Admin
+                                                    </option>
+                                                @endif
                                                 <option value="manager" {{ old('role') == 'manager' ? 'selected' : '' }}>
                                                     Manager</option>
                                                 <option value="employee" {{ old('role') == 'employee' ? 'selected' : '' }}>

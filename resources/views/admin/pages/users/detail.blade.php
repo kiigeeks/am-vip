@@ -5,19 +5,6 @@
 @push('scripts')
     <!-- jQuery (Required for DataTables) -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script>
-        // $(document).ready(function() {
-        // $('#submitBtn').on('click', function() {
-        // var selectedOffice = $('#officeSelect option:selected').text();
-        // var officeId = $('#officeSelect').val();
-
-        // if (officeId) {
-        //     $('#user_office').append(`<p class="office-item">${selectedOffice}</p>`);
-        //     $('#addOfficeModal').modal('hide');
-        // }
-        // });
-        // });
-    </script>
 @endpush
 
 
@@ -118,7 +105,9 @@
                                                 class="form-control @error('fullname') is-invalid @enderror" id="fullname"
                                                 name="fullname" placeholder="Fullname" required
                                                 value="{{ old('fullname', $user->fullname) }}"
-                                                @if (Auth::user()->role == 'admin') readonly @endif>
+                                                @if (Auth::user()->role == 'manager' && $user->id != Auth::user()->id && $user->role == 'manager')
+                                                    disabled
+                                                @endif>
                                             @error('name')
                                                 <div class="invalid-feedback">
                                                     {{ $message }}
@@ -132,7 +121,9 @@
                                             <input type="email" class="form-control @error('email') is-invalid @enderror"
                                                 id="email" name="email" placeholder="Email" required
                                                 value="{{ old('email', $user->email) }}"
-                                                @if (Auth::user()->role == 'admin') readonly @endif>
+                                                @if (Auth::user()->role == 'manager' && $user->id != Auth::user()->id && $user->role == 'manager')
+                                                    disabled
+                                                @endif>
                                             @error('email')
                                                 <div class="invalid-feedback">
                                                     {{ $message }}
@@ -148,7 +139,9 @@
                                             <input type="password"
                                                 class="form-control @error('password') is-invalid @enderror" id="password"
                                                 name="password" placeholder="Password" value="{{ old('password') }}"
-                                                @if (Auth::user()->role == 'admin') readonly @endif>
+                                                @if (Auth::user()->role == 'manager' && $user->id != Auth::user()->id && $user->role == 'manager')
+                                                    disabled
+                                                @endif>
                                             @error('password')
                                                 <div class="invalid-feedback">
                                                     {{ $message }}
@@ -160,14 +153,15 @@
                                         <div class="form-group">
                                             <label for="role">Role<span class="text-danger">*</span></label>
                                             <select class="form-control @error('role') is-invalid @enderror" id="role"
-                                                name="role" required @if (Auth::user()->role == 'admin') disabled @endif>
+                                                name="role" required 
+                                                @if (Auth::user()->role == 'manager' && $user->id != Auth::user()->id && $user->role == 'manager')
+                                                    disabled
+                                                @endif>
                                                 <option disabled>Choose a role</option>
-                                                <option value="superadmin"
-                                                    {{ old('role', $user->role) == 'superadmin' ? 'selected' : '' }}>
-                                                    SuperAdmin</option>
-                                                <option value="admin"
-                                                    {{ old('role', $user->role) == 'admin' ? 'selected' : '' }}>Admin
-                                                </option>
+                                                @if (Auth::user()->role == 'superadmin')
+                                                    <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>Admin
+                                                    </option>
+                                                @endif
                                                 <option value="manager"
                                                     {{ old('role', $user->role) == 'manager' ? 'selected' : '' }}>
                                                     Manager</option>
@@ -187,7 +181,9 @@
                                             <label for="is_active">Status<span class="text-danger">*</span></label>
                                             <select class="form-control @error('is_active') is-invalid @enderror"
                                                 id="is_active" name="is_active" required
-                                                @if (Auth::user()->role == 'admin') disabled @endif>
+                                                @if (Auth::user()->role == 'manager' && $user->id != Auth::user()->id && $user->role == 'manager')
+                                                    disabled
+                                                @endif>
                                                 <option disabled>Choose a status</option>
                                                 <option value="1"
                                                     {{ old('is_active', $user->is_active) == '1' ? 'selected' : '' }}>
@@ -209,7 +205,7 @@
                             </div>
                             <!-- /.card-body -->
                             <div class="card-footer">
-                                @if (Auth::user()->role == 'superadmin' || Auth::user()->role == 'manager')
+                                @if (Auth::user()->role == 'superadmin' || (Auth::user()->role == 'manager' && ($user->role == 'employee' || $user->role == 'admin')) || $user->id == Auth::user()->id)
                                     <button type="submit" class="btn btn-primary">Update</button>
                                 @endif
                                 <a href={{ route('users.index') }} class="btn btn-danger">Back</a>
@@ -227,7 +223,7 @@
                     <div class="card card-secondary shadow-sm rounded">
                         <div class="card-header d-flex justify-content-between align-items-center">
                             <h3 class="card-title mb-0">Detail User's Office</h3>
-                            @if (Auth::user()->role == 'superadmin')
+                            @if (Auth::user()->role == 'superadmin' || Auth::user()->role == 'manager')
                                 <button class="btn btn-success" style="position: absolute; right: 10px;"
                                     data-toggle="modal" data-target="#addOfficeModal">
                                     <i class="bi bi-plus-lg me-2"></i>Add New
@@ -242,7 +238,7 @@
                                         <span class="font-weight-medium"
                                             class="mb-0">{{ $user_office->office->name }}</span>
                                     </div>
-                                    @if (Auth::user()->role == 'superadmin')
+                                    @if ((Auth::user()->role === 'superadmin' && $user->role !== 'admin' && $user->role !== 'superadmin') || (Auth::user()->role == 'manager' && $user->role == 'employee' && $offices->contains('id', $user_office->office_id)))
                                         <form action="{{ route('user_office.destroy', $user_office->id) }}"
                                             method="POST" class="delete-office-form">
                                             @csrf

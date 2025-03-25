@@ -27,7 +27,7 @@
                 @if (Auth::user()->role != 'employee')
                     <li class="nav-item">
                         <a href="{{ route('users.index') }}"
-                            class="nav-link {{ Request::is('users') ? 'active bg-white text-dark' : '' }}">
+                            class="nav-link {{ Request::is('users') || Request::is('users/*') ? 'active bg-white text-dark' : '' }}">
                             <i class="nav-icon bi bi-people"></i>
                             <p>Users</p>
                         </a>

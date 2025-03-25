@@ -58,12 +58,20 @@ class OfficeController extends Controller
                     'office_id' => Office::latest()->first()->id,
                 ]);
 
+                //For admin
+                $admins = DB::table('users')->where('role', 'admin')->get();
+                foreach ($admins as $admin) {
+                    DB::table('user_offices')->insert([
+                        'user_id' => $admin->id,
+                        'office_id' => Office::latest()->first()->id,
+                    ]);
+                }
+
                 return redirect()->route('offices.index')->with('success', 'Office created successfully');
             } else {
                 throw new \Exception('Failed to insert data');
             }
         } catch (\Exception $e) {
-            ;
             return redirect()->back()->withInput()->with('error', 'Failed to create office');
         }
     }

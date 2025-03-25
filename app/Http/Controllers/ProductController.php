@@ -74,7 +74,7 @@ class ProductController extends Controller
         $product = Product::where('code', $code)->first();
 
         $categories = ProductCategory::all();
-        $offices = Auth::user()->user_offices()->with('office')->get()->pluck('office');
+        $offices = Office::all();
 
         $transactions = $product->detail_transactions()
             ->with(['transaction.approve', 'transaction.user'])
