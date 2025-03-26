@@ -116,6 +116,20 @@
                                 </a>
                             </li>
                         @endif
+                        @if(Auth::user()->role != 'employee')
+                            <li class="nav-item">
+                                <a href="{{ route('transaction_in_use.index') }}"
+                                    class="nav-link {{ Request::is('transaction_in_use*') ? 'active bg-white text-dark' : '' }}">
+                                    <i class="nav-icon bi bi-circle position-relative">
+                                        <span
+                                            class="nav-badge nav-badge-expiring badge position-absolute p-1"
+                                            style="font-size: 0.65rem; font-style: normal; bottom: 0.4rem; left: 0.6rem;">
+                                        </span>
+                                    </i>
+                                    <p>Products In-Use</p>
+                                </a>
+                            </li>
+                        @endif
                     </ul>
                 </li>
                 @if (Auth::user()->role != 'employee')

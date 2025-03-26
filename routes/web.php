@@ -5,6 +5,7 @@ use App\Http\Controllers\OfficeController;
 use App\Http\Controllers\ProductCategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductGalleryController;
+use App\Http\Controllers\TransactionInUseController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TransactionApprovalController;
@@ -52,6 +53,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('/transaction_approval', TransactionApprovalController::class);
     Route::post('/transaction_in_progress/{transaction}/finish', [TransactionInProgressController::class, 'finish'])->name('transaction_in_progress.finish');
     Route::resource('/transaction_in_progress', TransactionInProgressController::class);
+    Route::post('/transaction_in_use/{transaction}/finish', [TransactionInUseController::class, 'finish'])->name('transaction_in_use.finish');
+    Route::resource('/transaction_in_use', TransactionInUseController::class);
     Route::post('/transaction_store_returned_photo',[TransactionController::class, 'storeReturnedPhoto'])->name('transaction.store.returnedPhoto');
     Route::post('/transaction_store_returned_note',[TransactionController::class, 'storeReturnedNote'])->name('transaction.store.returnedNote');
     Route::get('/pending-transactions-count', [UtilityController::class, 'pendingTransactionsCount'])->name('pending-transactions-count');
