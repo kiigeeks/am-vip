@@ -11,8 +11,8 @@
                 <span class="badge d-inline-block text-center text-bg-primary rounded-pill text-uppercase py-2"
                     style="min-width: 90px">Dipinjam</span>
             @elseif ($transaction->status == 'in_use')
-                <span class="badge d-inline-block text-center text-bg-info rounded-pill text-uppercase py-2"
-                    style="min-width: 90px">Digunakan</span>
+                <span class="badge d-inline-block text-center rounded-pill text-uppercase py-2"
+                    style="min-width: 90px;background-color: #660ff1; color: white;">Digunakan</span>
             @elseif($transaction->status == 'sold')
                 <span class="badge d-inline-block text-center text-bg-secondary rounded-pill text-uppercase py-2"
                     style="min-width: 90px">Terjual</span>

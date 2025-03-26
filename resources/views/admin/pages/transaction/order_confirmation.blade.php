@@ -51,8 +51,8 @@
                                         <span class="badge text-bg-primary rounded-3 text-uppercase py-2"
                                             style="min-width: 90px">Dipinjam</span>
                                     @elseif ($status == 'in_use')
-                                        <span class="badge text-bg-info rounded-3 text-uppercase py-2"
-                                            style="min-width: 90px">Digunakan</span>
+                                        <span class="badge rounded-3 text-uppercase py-2"
+                                            style="min-width: 90px; background-color: #660ff1; color: white;">Digunakan</span>
                                     @elseif($status == 'sold')
                                         <span class="badge text-bg-secondary rounded-3 text-uppercase py-2"
                                             style="min-width: 90px">Terjual</span>

@@ -265,7 +265,8 @@
                                     </div>
 
                                     <div class="form-group mb-2">
-                                        <label for="categorySelect">Select an Category:<span class="text-danger">*</span></label>
+                                        <label for="categorySelect">Select an Category:<span
+                                                class="text-danger">*</span></label>
                                         <select class="form-control" id="categorySelect" name="category_id">
                                             <option disabled selected>Choose an category</option>
                                             @foreach ($categories as $category)
@@ -278,7 +279,8 @@
                                     </div>
 
                                     <div class="form-group mb-2">
-                                        <label for="officeSelect">Select an Office:<span class="text-danger">*</span></label>
+                                        <label for="officeSelect">Select an Office:<span
+                                                class="text-danger">*</span></label>
                                         <select class="form-control" id="officeSelect" name="office_id">
                                             <option disabled selected>Choose an office</option>
                                             @foreach ($offices as $office)
@@ -292,8 +294,8 @@
 
                                     <div class="form-group mb-2 mt-2">
                                         <label for="product_type">Type<span class="text-danger">*</span></label>
-                                        <select class="form-control @error('product_type') is-invalid @enderror" id="product_type"
-                                            name="product_type" required>
+                                        <select class="form-control @error('product_type') is-invalid @enderror"
+                                            id="product_type" name="product_type" required>
                                             <option value="">Choose Type</option>
                                             <option value="software"
                                                 {{ old('product_type', $product->type) == 'software' ? 'selected' : '' }}>
@@ -346,8 +348,9 @@
 
                                     <div class="form-group mb-2">
                                         <label for="is_active">Is Active<span class="text-danger">*</span></label>
-                                        <select class="form-control @error('is_active') is-invalid @enderror" id="is_active"
-                                            name="is_active" required {{ Auth::user()->role == 'employee' || $product->status == 'sold' || $product->status == 'damaged' ? 'disabled' : '' }}>
+                                        <select class="form-control @error('is_active') is-invalid @enderror"
+                                            id="is_active" name="is_active" required
+                                            {{ Auth::user()->role == 'employee' || $product->status == 'sold' || $product->status == 'damaged' ? 'disabled' : '' }}>
                                             <option value="">Choose status</option>
                                             <option value="1"
                                                 {{ old('is_active', $product->is_active) == 1 ? 'selected' : '' }}>Yes
@@ -402,7 +405,8 @@
 
                                     <div class="form-group mb-2">
                                         <label for="serial_number">Serial Number</label>
-                                        <input type="text" class="form-control @error('serial_number') is-invalid @enderror"
+                                        <input type="text"
+                                            class="form-control @error('serial_number') is-invalid @enderror"
                                             id="serial_number" name="serial_number" placeholder="Serial Number"
                                             value="{{ old('serial_number', $product->specification->serial_number) }}">
                                         @error('serial_number')
@@ -427,8 +431,9 @@
                                     <div class="form-group mb-2">
                                         <label
                                             for="due_date">{{ $product->type == 'software' ? 'Due Date' : 'Maintenance Date' }}</label>
-                                        <input type="date" class="form-control @error('due_date') is-invalid @enderror"
-                                            id="due_date" name="due_date"
+                                        <input type="date"
+                                            class="form-control @error('due_date') is-invalid @enderror" id="due_date"
+                                            name="due_date"
                                             value="{{ old('due_date', $product->specification->due_date) }}">
                                         @error('due_date')
                                             <div class="invalid-feedback">
@@ -439,7 +444,8 @@
 
                                     <div class="form-group mb-2">
                                         <label for="purchase_date">Purchase Date</label>
-                                        <input type="date" class="form-control @error('purchase_date') is-invalid @enderror"
+                                        <input type="date"
+                                            class="form-control @error('purchase_date') is-invalid @enderror"
                                             id="purchase_date" name="purchase_date"
                                             value="{{ old('purchase_date', $product->specification->purchase_date) }}">
                                         @error('purchase_date')
@@ -451,7 +457,8 @@
 
                                     <div class="form-group mb-2">
                                         <label for="warranty_date">Warranty Date</label>
-                                        <input type="date" class="form-control @error('warranty_date') is-invalid @enderror"
+                                        <input type="date"
+                                            class="form-control @error('warranty_date') is-invalid @enderror"
                                             id="warranty_date" name="warranty_date"
                                             value="{{ old('warranty_date', $product->specification->warranty_date) }}">
                                         @error('warranty_date')
@@ -541,7 +548,7 @@
                     'borrowed' => ['bi bi-box-seam', 'text-bg-primary', 'text-primary'],
                     'sold' => ['bi bi-cart-check', 'text-bg-secondary', 'text-secondary'],
                     'damaged' => ['bi bi-exclamation-triangle', 'text-bg-danger', 'text-danger'],
-                    'in_use' => ['bi bi-person-workspace', 'text-bg-info', 'text-info'],
+                    'in_use' => ['bi bi-person-workspace', '', ''],
                 ];
             @endphp
             @if ($groupedTransactions->count() > 0)
@@ -552,7 +559,12 @@
                         $dateColor = $statusMap[$status][1] ?? 'text-bg-secondary';
                     @endphp
 
-                    <div class="time-label"><span class="{{ $dateColor }}">{{ $date }}</span></div>
+                    @if ($status != 'in_use')
+                        <div class="time-label"><span class="{{ $dateColor }}">{{ $date }}</span></div>
+                    @else
+                        <div class="time-label"><span style="background-color: #660ff1; color: white;">{{ $date }}</span></div>
+                    @endif
+
 
                     @foreach ($transactionsByDate as $transaction)
                         @php
@@ -565,7 +577,12 @@
 
                         {{-- Timeline Item --}}
                         <div>
-                            <i class="timeline-icon {{ $icon }} {{ $color }}"></i>
+                            @if ($status != 'in_use')
+                                <i class="timeline-icon {{ $icon }} {{ $color }}"></i>
+                            @else
+                                <i class="timeline-icon bi bi-person-workspace"
+                                    style="background-color: #660ff1; color: white;"></i>
+                            @endif
                             <div class="timeline-item">
                                 <span class="time"> <i class="bi bi-clock-fill"></i> {{ $time }} </span>
                                 <h3 class="timeline-header">
@@ -574,7 +591,8 @@
                                     @elseif ($status == 'borrowed')
                                         <span class="{{ $textColor }} fw-bold">Dipinjam</span>
                                     @elseif ($status == 'in_use')
-                                        <span class="{{ $textColor }} fw-bold">Digunakan</span>
+                                        <span class="{{ $textColor }} fw-bold"
+                                            style="color: #660ff1;">Digunakan</span>
                                     @elseif($status == 'sold')
                                         <span class="{{ $textColor }} fw-bold">Terjual</span>
                                     @elseif($status == 'damaged')

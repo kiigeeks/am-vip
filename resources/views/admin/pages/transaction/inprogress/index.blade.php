@@ -108,8 +108,7 @@
                                     </tbody>
                                     <tfoot>
                                         <tr>
-                                            <th>Date</th>
-                                            <th>Code</th>
+                                            <th>Date</th><th>Code</th>
                                             <th>Requested By</th>
                                             <th>Status</th>
                                             <th>Due Date</th>
