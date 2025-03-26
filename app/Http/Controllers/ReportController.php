@@ -39,7 +39,7 @@ class ReportController extends Controller
 
         if ($request->status !== 'all') {
             if ($request->status === 'available') {
-                $query->whereIn('status', ['available', 'borrowed', 'maintenance']);
+                $query->whereIn('status', ['available', 'borrowed', 'maintenance', 'in_use']);
             } elseif ($request->status === 'unavailable') {
                 $query->whereIn('status', ['damaged', 'sold']);
             }

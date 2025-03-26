@@ -46,16 +46,19 @@
                                     <label class="fw-light me-2" style="min-width: 120px;">Status:</label>
                                     @if ($status == 'maintenance')
                                         <span class="badge text-bg-warning rounded-3 text-uppercase py-2"
-                                            style="min-width: 90px">{{ $status }}</span>
+                                            style="min-width: 90px">Perbaikan</span>
                                     @elseif ($status == 'borrowed')
                                         <span class="badge text-bg-primary rounded-3 text-uppercase py-2"
-                                            style="min-width: 90px">{{ $status }}</span>
+                                            style="min-width: 90px">Dipinjam</span>
+                                    @elseif ($status == 'in_use')
+                                        <span class="badge text-bg-info rounded-3 text-uppercase py-2"
+                                            style="min-width: 90px">Digunakan</span>
                                     @elseif($status == 'sold')
                                         <span class="badge text-bg-secondary rounded-3 text-uppercase py-2"
-                                            style="min-width: 90px">{{ $status }}</span>
+                                            style="min-width: 90px">Terjual</span>
                                     @elseif($status == 'damaged')
                                         <span class="badge text-bg-danger rounded-3 text-uppercase py-2"
-                                            style="min-width: 90px">{{ $status }}</span>
+                                            style="min-width: 90px">Rusak</span>
                                     @endif
                                 </div>
 

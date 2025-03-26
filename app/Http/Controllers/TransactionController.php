@@ -85,6 +85,8 @@ class TransactionController extends Controller
             $initial = 'MTC';
         } else if ($request->status == 'borrowed') {
             $initial = 'BRW';
+        } else if ($request->status == 'in_use') {
+            $initial = 'INU';
         } else if ($request->status == 'sold') {
             $initial = 'SLD';
         } else if ($request->status == 'damaged') {

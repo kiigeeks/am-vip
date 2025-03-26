@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
             $table->string('code')->unique();
-            $table->enum('status', ['maintenance', 'borrowed', 'sold', 'damaged']);
+            $table->enum('status', ['maintenance', 'borrowed', 'in_use', 'sold', 'damaged']);
             $table->foreignId('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->foreignId('approve_id')->nullable()->constrained('users')->onDelete('cascade');
             $table->date('returned_date')->nullable();

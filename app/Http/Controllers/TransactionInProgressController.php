@@ -19,7 +19,7 @@ class TransactionInProgressController extends Controller
         $selectedOffice = $request->input('office_id', $offices->first()->id ?? null);
 
         $transactions = Transaction::where('returned_date', null)
-            ->whereIn('status', ['maintenance', 'borrowed'])
+            ->whereIn('status', ['maintenance', 'borrowed', 'in_use'])
             ->where('status_transaction', 'success')
             ->whereHas('office', function ($query) use ($selectedOffice) {
                 $query->where('id', $selectedOffice);

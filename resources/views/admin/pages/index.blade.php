@@ -147,6 +147,10 @@
                                                     <span
                                                         class="badge d-inline-block text-center text-bg-primary rounded-pill text-uppercase py-2"
                                                         style="min-width: 90px">Dipinjam</span>
+                                                @elseif ($product->status == 'in_use')
+                                                    <span
+                                                        class="badge d-inline-block text-center text-bg-info rounded-pill text-uppercase py-2"
+                                                        style="min-width: 90px">Digunakan</span>
                                                 @elseif($product->status == 'sold')
                                                     <span
                                                         class="badge d-inline-block text-center text-bg-secondary rounded-pill text-uppercase py-2"
@@ -224,6 +228,10 @@
                                                     <span
                                                         class="badge d-inline-block text-center text-bg-primary rounded-pill text-uppercase py-2"
                                                         style="min-width: 90px">Dipinjam</span>
+                                                @elseif ($product->status == 'in_use')
+                                                    <span
+                                                        class="badge d-inline-block text-center text-bg-info rounded-pill text-uppercase py-2"
+                                                        style="min-width: 90px">Digunakan</span>
                                                 @elseif($product->status == 'sold')
                                                     <span
                                                         class="badge d-inline-block text-center text-bg-secondary rounded-pill text-uppercase py-2"
@@ -302,6 +310,10 @@
                                                                     <span
                                                                         class="badge d-inline-block text-center text-bg-primary rounded-pill text-uppercase py-2"
                                                                         style="min-width: 90px">Dipinjam</span>
+                                                                @elseif ($product->status == 'in_use')
+                                                                    <span
+                                                                        class="badge d-inline-block text-center text-bg-info rounded-pill text-uppercase py-2"
+                                                                        style="min-width: 90px">Digunakan</span>
                                                                 @elseif($transaction->status == 'sold')
                                                                     <span
                                                                         class="badge d-inline-block text-center text-bg-secondary rounded-pill text-uppercase py-2"
@@ -375,6 +387,10 @@
                                                                     <span
                                                                         class="badge d-inline-block text-center text-bg-primary rounded-pill text-uppercase py-2"
                                                                         style="min-width: 90px">Dipinjam</span>
+                                                                @elseif ($product->status == 'in_use')
+                                                                    <span
+                                                                        class="badge d-inline-block text-center text-bg-info rounded-pill text-uppercase py-2"
+                                                                        style="min-width: 90px">Digunakan</span>
                                                                 @elseif($transaction->status == 'sold')
                                                                     <span
                                                                         class="badge d-inline-block text-center text-bg-secondary rounded-pill text-uppercase py-2"
