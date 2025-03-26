@@ -39,6 +39,17 @@ class ProductController extends Controller
         $categories = ProductCategory::all();
         $offices = Auth::user()->user_offices()->with('office')->get()->pluck('office');
 
+        if ($product->status == 'borrowed' || $product->status == 'maintenance') {
+            $latest_detail_transaction = DB::table('detail_transactions')
+                ->where('product_id', $product->id)
+                ->orderBy('created_at', 'desc')
+                ->limit(1);
+            $latest_transaction = DB::table('transactions')
+                ->where('id', $latest_detail_transaction->value('transaction_id'))
+                ->first();
+            $current_user = $latest_transaction->requested_by;
+        }
+
         $transactions = $product->detail_transactions()
             ->with(['transaction.approve', 'transaction.user'])
             ->join('transactions', 'detail_transactions.transaction_id', '=', 'transactions.id')
@@ -62,7 +73,8 @@ class ProductController extends Controller
             'qr' => $qr,
             'categories' => $categories,
             'offices' => $offices,
-            'transactions' => $transactions
+            'transactions' => $transactions,
+            'current_user' => $current_user ?? 'Unknown'
         ]);
     }
 
