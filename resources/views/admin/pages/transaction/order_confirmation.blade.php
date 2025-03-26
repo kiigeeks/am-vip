@@ -45,16 +45,16 @@
                                 <div class="d-flex align-items-center mb-3">
                                     <label class="fw-light me-2" style="min-width: 120px;">Status:</label>
                                     @if ($status == 'maintenance')
-                                        <span class="badge bg-warning rounded-3 text-uppercase py-2"
+                                        <span class="badge text-bg-warning rounded-3 text-uppercase py-2"
                                             style="min-width: 90px">{{ $status }}</span>
                                     @elseif ($status == 'borrowed')
-                                        <span class="badge bg-info rounded-3 text-uppercase py-2"
+                                        <span class="badge text-bg-primary rounded-3 text-uppercase py-2"
                                             style="min-width: 90px">{{ $status }}</span>
                                     @elseif($status == 'sold')
-                                        <span class="badge bg-secondary rounded-3 text-uppercase py-2"
+                                        <span class="badge text-bg-secondary rounded-3 text-uppercase py-2"
                                             style="min-width: 90px">{{ $status }}</span>
                                     @elseif($status == 'damaged')
-                                        <span class="badge bg-danger rounded-3 text-uppercase py-2"
+                                        <span class="badge text-bg-danger rounded-3 text-uppercase py-2"
                                             style="min-width: 90px">{{ $status }}</span>
                                     @endif
                                 </div>

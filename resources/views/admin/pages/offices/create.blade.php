@@ -18,7 +18,7 @@
                         <li class="breadcrumb-item"><a href="{{ route('offices.index') }}">Offices</a></li>
                         <li class="breadcrumb-item active" aria-current="page">{{ $menu }}</li>
                     </ol>
-                </div>
+            </div>
             </div>
             <!--end::Row-->
         </div>

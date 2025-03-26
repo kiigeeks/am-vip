@@ -69,10 +69,11 @@
 
         .bg-warning {
             background-color: #ffc107;
+            color: black;
         }
 
         .bg-info {
-            background-color: #17a2b8;
+            background-color: #0c6efa;
         }
 
         .bg-dark {
