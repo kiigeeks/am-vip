@@ -78,6 +78,8 @@
                                     <input type="text" class="text-capitalize form-control" value="Perbaikan" readonly>
                                 @elseif ($transaction->status == 'borrowed')
                                     <input type="text" class="text-capitalize form-control" value="Dipinjam" readonly>
+                                @elseif ($transaction->status == 'in_use')
+                                    <input type="text" class="text-capitalize form-control" value="Digunakan" readonly>
                                 @elseif($transaction->status == 'sold')
                                     <input type="text" class="text-capitalize form-control" value="Terjual" readonly>
                                 @elseif($transaction->status == 'damaged')
@@ -123,14 +125,14 @@
                             </div>
                             <div class="col-md-6 mb-2">
                                 <label class="form-label">Status Transaction</label>
-                                @if ($transaction->status_transaction == 'maintenance')
-                                    <input type="text" class="text-capitalize form-control" value="Perbaikan" readonly>
-                                @elseif ($transaction->status_transaction == 'borrowed')
-                                    <input type="text" class="text-capitalize form-control" value="Dipinjam" readonly>
-                                @elseif($transaction->status_transaction == 'sold')
-                                    <input type="text" class="text-capitalize form-control" value="Terjual" readonly>
-                                @elseif($transaction->status_transaction == 'damaged')
-                                    <input type="text" class="text-capitalize form-control" value="Rusak" readonly>
+                                @if ($transaction->status_transaction == 'pending')
+                                    <input type="text" class="text-capitalize form-control" value="{{ $transaction->status_transaction }}" readonly>
+                                @elseif ($transaction->status_transaction == 'success')
+                                    <input type="text" class="text-capitalize form-control" value="{{ $transaction->status_transaction }}" readonly>
+                                @elseif ($transaction->status_transaction == 'canceled')
+                                    <input type="text" class="text-capitalize form-control" value="{{ $transaction->status_transaction }}" readonly>
+                                @elseif($transaction->status_transaction == 'returned')
+                                    <input type="text" class="text-capitalize form-control" value="{{ $transaction->status_transaction }}" readonly>
                                 @endif
                             </div>
                         </div>

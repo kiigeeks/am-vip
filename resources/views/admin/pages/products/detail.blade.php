@@ -206,7 +206,7 @@
                                 data-bs-target="#viewPhotoModal">
                         </div>
                         <div class="col-12 col-lg-8">
-                            @if ($product->status == 'maintenance' || $product->status == 'borrowed')
+                            @if ($product->status == 'maintenance' || $product->status == 'borrowed' || $product->status == 'in_use')
                                 <div class="form-group mb-2">
                                     <label>Current User</label>
                                     <input type="text" class="form-control" placeholder="Current User"
@@ -325,6 +325,10 @@
                                                 {{ old('status', $product->status) == 'borrowed' ? 'selected' : '' }}>
                                                 Dipinjam
                                             </option>
+                                            <option value="in_use"
+                                                {{ old('status', $product->status) == 'in_use' ? 'selected' : '' }}>
+                                                Digunakan
+                                            </option>
                                             <option value="sold"
                                                 {{ old('status', $product->status) == 'sold' ? 'selected' : '' }}>
                                                 Terjual</option>
@@ -332,7 +336,6 @@
                                                 {{ old('status', $product->status) == 'damaged' ? 'selected' : '' }}>
                                                 Rusak
                                             </option>
-
                                         </select>
                                         @error('status')
                                             <div class="invalid-feedback">
@@ -538,6 +541,7 @@
                     'borrowed' => ['bi bi-box-seam', 'text-bg-primary', 'text-primary'],
                     'sold' => ['bi bi-cart-check', 'text-bg-secondary', 'text-secondary'],
                     'damaged' => ['bi bi-exclamation-triangle', 'text-bg-danger', 'text-danger'],
+                    'in_use' => ['bi bi-person-workspace', 'text-bg-info', 'text-info'],
                 ];
             @endphp
             @if ($groupedTransactions->count() > 0)
@@ -553,7 +557,6 @@
                     @foreach ($transactionsByDate as $transaction)
                         @php
                             $time = \Carbon\Carbon::parse($transaction['created_at'])->format('H:i');
-
                             $status = strtolower($transaction['status']);
                             $icon = $statusMap[$status][0] ?? 'bi bi-info-circle';
                             $color = $statusMap[$status][1] ?? 'text-bg-secondary';
@@ -570,6 +573,8 @@
                                         <span class="{{ $textColor }} fw-bold">Perbaikan</span>
                                     @elseif ($status == 'borrowed')
                                         <span class="{{ $textColor }} fw-bold">Dipinjam</span>
+                                    @elseif ($status == 'in_use')
+                                        <span class="{{ $textColor }} fw-bold">Digunakan</span>
                                     @elseif($status == 'sold')
                                         <span class="{{ $textColor }} fw-bold">Terjual</span>
                                     @elseif($status == 'damaged')

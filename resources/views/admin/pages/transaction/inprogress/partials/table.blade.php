@@ -10,6 +10,9 @@
             @elseif ($transaction->status == 'borrowed')
                 <span class="badge d-inline-block text-center text-bg-primary rounded-pill text-uppercase py-2"
                     style="min-width: 90px">Dipinjam</span>
+            @elseif ($transaction->status == 'in_use')
+                <span class="badge d-inline-block text-center text-bg-info rounded-pill text-uppercase py-2"
+                    style="min-width: 90px">Digunakan</span>
             @elseif($transaction->status == 'sold')
                 <span class="badge d-inline-block text-center text-bg-secondary rounded-pill text-uppercase py-2"
                     style="min-width: 90px">Terjual</span>
@@ -19,7 +22,7 @@
             @endif
         </td>
         <td class="position-relative">
-            <span class="{{ \Carbon\Carbon::parse($transaction->due_date)->isPast() ? 'badge d-inline-block text-center bg-danger rounded-pill text-uppercase py-2 fs-7' : '' }}">{{ $transaction->due_date }}</span>
+            <span class="{{ \Carbon\Carbon::parse($transaction->due_date)->isPast() && $transaction->status != 'in_use' ? 'badge d-inline-block text-center bg-danger rounded-pill text-uppercase py-2 fs-7' : '' }}">{{ $transaction->due_date }}</span>
         </td>
         <td>
             <div class="d-flex">

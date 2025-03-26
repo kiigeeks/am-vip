@@ -51,6 +51,9 @@
                                 @elseif ($transaction->status == 'borrowed')
                                      <input type="text" class="text-capitalize form-control"
                                     value="Dipinjam" readonly>
+                                @elseif ($transaction->status == 'in_use')
+                                     <input type="text" class="text-capitalize form-control"
+                                    value="Digunakan" readonly>
                                 @elseif($transaction->status == 'sold')
                                     <input type="text" class="text-capitalize form-control"
                                     value="Terjual" readonly>

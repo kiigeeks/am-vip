@@ -91,6 +91,7 @@
                                 <select id="transactionStatus" name="status" class="form-control mb-3 mt-0 w-75">
                                     <option value="maintenance">Perbaikan</option>
                                     <option value="borrowed">Dipinjam</option>
+                                    <option value="in_use">Digunakan</option>
                                     <option value="sold">Terjual</option>
                                     <option value="damaged">Rusak</option>
                                 </select>
@@ -109,7 +110,6 @@
                 </div>
             </div>
         </div>
-
 
         <!--begin::App Content Header-->
         <div class="app-content-header">
@@ -304,16 +304,12 @@
                     let statusSelect = document.getElementById("transactionStatus");
                     let dueDateContainer = document.getElementById("dueDateContainer");
                     statusSelect.addEventListener("change", function() {
-                        console.log("ganti")
                         if (this.value === "maintenance" || this.value === "borrowed") {
                             dueDateContainer.style.display = "block";
                         } else {
                             dueDateContainer.style.display = "none";
                         }
                     });
-
-
-
 
                     submitTransactionButton.addEventListener("click", function() {
                         let transactionStatus = document.getElementById("transactionStatus").value;
@@ -352,10 +348,7 @@
                             return;
                         }
 
-
-
                         document.getElementById('transactionForm').submit();
-
                     });
                 });
             });

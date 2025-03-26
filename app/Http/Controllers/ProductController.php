@@ -39,7 +39,7 @@ class ProductController extends Controller
         $categories = ProductCategory::all();
         $offices = Auth::user()->user_offices()->with('office')->get()->pluck('office');
 
-        if ($product->status == 'borrowed' || $product->status == 'maintenance') {
+        if ($product->status == 'borrowed' || $product->status == 'maintenance' || $product->status == 'in_use') {
             $latest_detail_transaction = DB::table('detail_transactions')
                 ->where('product_id', $product->id)
                 ->orderBy('created_at', 'desc')
