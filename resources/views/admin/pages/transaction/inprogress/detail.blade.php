@@ -181,7 +181,7 @@
 
                             @if ($transaction->status_transaction === 'success')
                                 <div class="row">
-                                    <div class="col-6 mb-2 d-flex flex-column">
+                                    <div class="col-6 mb-2 d-flex flex-column   ">
                                         <label class="form-label">Upload Returned Photo</label>
                                         <form class="photoUploadForm mb-2"
                                             action="{{ route('transaction.store.returnedPhoto') }}" method="POST"
@@ -215,7 +215,7 @@
                                     <label class="form-label">Returned Photo</label>
                                     @if ($detailTransaction->photo_returned)
                                         <img src="{{ asset('storage/' . $detailTransaction->photo_returned) }}"
-                                            class="gallery-photo rounded shadow-sm"
+                                            class="gallery-photo rounded shadow-sm img-fluid"
                                             style="height: 20rem; object-fit: contain; transition: transform 0.3s ease-in-out; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);"
                                             data-photo="{{ asset('storage/' . $detailTransaction->photo_returned) }}"
                                             data-bs-toggle="modal" data-bs-target="#viewPhotoModal">
@@ -229,7 +229,7 @@
                                     <label class="form-label">Initial Condition Photo</label>
                                     @if ($detailTransaction->photo)
                                         <img src="{{ asset('storage/' . $detailTransaction->photo) }}"
-                                            class="gallery-photo rounded shadow-sm"
+                                            class="gallery-photo rounded shadow-sm img-fluid"
                                             style="height: 20rem; object-fit: contain; transition: transform 0.3s ease-in-out; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);"
                                             data-photo="{{ asset('storage/' . $detailTransaction->photo) }}"
                                             data-bs-toggle="modal" data-bs-target="#viewPhotoModal">
