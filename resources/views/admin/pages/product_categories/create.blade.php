@@ -44,7 +44,7 @@
                             @csrf
                             <div class="card-body">
                                 <div class="row mb-2">
-                                    <div class="col-md-4">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="name">Name<span class="text-danger">*</span></label>
                                             <input type="text" class="form-control @error('name') is-invalid @enderror"
@@ -57,26 +57,13 @@
                                             @enderror
                                         </div>
                                     </div>
-                                    <div class="col-md-4">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="code">Code<span class="text-danger">*</span></label>
                                             <input type="text" class="form-control @error('code') is-invalid @enderror"
                                                 id="code" name="code" placeholder="Code" required
                                                 value="{{ old('code') }}">
                                             @error('code')
-                                                <div class="invalid-feedback">
-                                                    {{ $message }}
-                                                </div>
-                                            @enderror
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label for="slug">Slug<span class="text-danger">*</span></label>
-                                            <input type="text" class="form-control @error('slug') is-invalid @enderror"
-                                                id="slug" name="slug" placeholder="Slug" required
-                                                value="{{ old('slug') }}">
-                                            @error('slug')
                                                 <div class="invalid-feedback">
                                                     {{ $message }}
                                                 </div>

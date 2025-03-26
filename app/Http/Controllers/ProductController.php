@@ -125,7 +125,6 @@ class ProductController extends Controller
             'photo' => 'image|file',
             'category_id' =>'required',
             'office_id' =>'required',
-
         ]);
 
         if ($validator->fails()) {

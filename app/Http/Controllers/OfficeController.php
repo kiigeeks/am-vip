@@ -6,6 +6,7 @@ use App\Models\Office;
 use DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Str;
 
 class OfficeController extends Controller
 {
@@ -30,7 +31,6 @@ class OfficeController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'required',
             'code' => 'required|unique:offices,code|regex:/^[A-Za-z]+$/|min:3|max:4',
-            'slug' => 'required|unique:offices,slug',
             'address' => 'required'
         ]);
 
@@ -44,7 +44,7 @@ class OfficeController extends Controller
             $result = DB::table('offices')->insert([
                 'name' => $request->name,
                 'code' => strtoupper($request->code),
-                'slug' => $request->slug,
+                'slug' => Str::slug($request->name),
                 'address' => $request->address,
                 'is_active' => $request->is_active,
                 'created_at' => now(),
@@ -94,7 +94,6 @@ class OfficeController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'required',
             'code' => 'required|unique:offices,code,' . $office->id . '|regex:/^[A-Za-z]+$/|min:3|max:4',
-            'slug' => 'required|unique:offices,slug,' . $office->id,
             'address' => 'required',
         ]);
 
@@ -108,7 +107,7 @@ class OfficeController extends Controller
             $result = DB::table('offices')->where('id', $office->id)->update([
                 'name' => $request->name,
                 'code' => strtoupper($request->code),
-                'slug' => $request->slug,
+                'slug' => Str::slug($request->name),
                 'address' => $request->address,
                 'is_active' => $request->is_active,
                 'updated_at' => now(),

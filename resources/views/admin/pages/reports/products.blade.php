@@ -124,72 +124,72 @@
             <div class="container">
                 <h2 style="text-align: center; margin-bottom: 20px; font-size: 1.4rem;">Product Report</h2>
                 <div style="display: flex; justify-content: space-between">
-                    <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">Office: {{ $office }}</p>
-                    <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">Status: {{ $status }}</p>
+                    <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">Office: {{ $office }}
+                    </p>
+                    <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">Status: {{ $status }}
+                    </p>
                     <p style="text-transform: capitalize; font-size: 1.2rem; font-weight: 400;">Type: {{ $type }}</p>
                 </div>
-                @for ($i = 0; $i < 3; $i++)
-                    @foreach ($products as $index => $product)
-                        <div class="card">
-                            <div class="card-header">
-                                <span> {{ $index + 1 }}. {{ $product->code }} - {{ $product->name }}</span>
-                                @if ($product->status == 'available')
-                                    <span class="status-badge bg-success" style="min-width: 90px">
-                                        Tersedia</span>
-                                @elseif ($product->status == 'maintenance')
-                                    <span class="status-badge bg-warning" style="min-width: 90px">
-                                        Perbaikan</span>
-                                @elseif ($product->status == 'borrowed')
-                                    <span class="status-badge bg-info" style="min-width: 90px">
-                                        Dipinjam</span>
-                                @elseif($product->status == 'sold')
-                                    <span class="status-badge bg-dark" style="min-width: 90px">
-                                        Terjual</span>
-                                @elseif($product->status == 'damaged')
-                                    <span class="status-badge bg-danger" style="min-width: 90px">
-                                        Rusak</span>
-                                @endif
-                            </div>
-                            <div class="card-body">
-                                <div class="info-row">
-                                    <div class="info-col">
-                                        <div class="info-item"><i class="bi bi-box"></i><strong> Type:</strong>
-                                            {{ $product->type }}</div>
-                                        <div class="info-item"><i class="bi bi-tags"></i><strong> Category:</strong>
-                                            {{ $product->product_category->name }}</div>
-                                        <div class="info-item"><i class="bi bi-building"></i><strong> Office:</strong>
-                                            {{ $product->office->name }}</div>
-                                        <div class="info-item"
-                                            style="display:flex; align-items: start;  {{ $product->description ? 'flex-direction: column;' : 'flex-direction: row;' }}">
-                                            <div style="display: flex; flex-direction: row;">
-                                                <i class="bi bi-card-text"></i>
-                                                <strong>Description:</strong>
-                                            </div>
-                                            {{ $product->description ?? '-' }}
+                @foreach ($products as $index => $product)
+                    <div class="card">
+                        <div class="card-header">
+                            <span> {{ $index + 1 }}. {{ $product->code }} - {{ $product->name }}</span>
+                            @if ($product->status == 'available')
+                                <span class="status-badge bg-success" style="min-width: 90px">
+                                    Tersedia</span>
+                            @elseif ($product->status == 'maintenance')
+                                <span class="status-badge bg-warning" style="min-width: 90px">
+                                    Perbaikan</span>
+                            @elseif ($product->status == 'borrowed')
+                                <span class="status-badge bg-info" style="min-width: 90px">
+                                    Dipinjam</span>
+                            @elseif($product->status == 'sold')
+                                <span class="status-badge bg-dark" style="min-width: 90px">
+                                    Terjual</span>
+                            @elseif($product->status == 'damaged')
+                                <span class="status-badge bg-danger" style="min-width: 90px">
+                                    Rusak</span>
+                            @endif
+                        </div>
+                        <div class="card-body">
+                            <div class="info-row">
+                                <div class="info-col">
+                                    <div class="info-item"><i class="bi bi-box"></i><strong> Type:</strong>
+                                        {{ $product->type }}</div>
+                                    <div class="info-item"><i class="bi bi-tags"></i><strong> Category:</strong>
+                                        {{ $product->product_category->name }}</div>
+                                    <div class="info-item"><i class="bi bi-building"></i><strong> Office:</strong>
+                                        {{ $product->office->name }}</div>
+                                    <div class="info-item"
+                                        style="display:flex; align-items: start;  {{ $product->description ? 'flex-direction: column;' : 'flex-direction: row;' }}">
+                                        <div style="display: flex; flex-direction: row;">
+                                            <i class="bi bi-card-text"></i>
+                                            <strong>Description:</strong>
                                         </div>
-
+                                        {{ $product->description ?? '-' }}
                                     </div>
-                                    <div class="info-col">
-                                        <div class="info-item"><i class="bi bi-award"></i><strong> Brand:</strong>
-                                            {{ $product->specification->merk }}</div>
-                                        <div class="info-item"><i class="bi bi-gear"></i><strong> Model:</strong>
-                                            {{ $product->specification->model }}</div>
-                                        <div class="info-item"><i class="bi bi-upc"></i><strong> Serial Number:</strong>
-                                            {{ $product->specification->serial_number }}</div>
-                                        <div class="info-item"
-                                            style="display:flex; align-items: start;  {{ $product->specification->supplier_notes ? 'flex-direction: column;' : 'flex-direction: row;' }}">
-                                            <div style="display: flex; flex-direction: row;">
-                                                <i class="bi bi-card-text"></i>
-                                                <strong>Note:</strong>
-                                            </div>
-                                            {{ $product->specification->supplier_notes ?? '-' }}
+
+                                </div>
+                                <div class="info-col">
+                                    <div class="info-item"><i class="bi bi-award"></i><strong> Brand:</strong>
+                                        {{ $product->specification->merk }}</div>
+                                    <div class="info-item"><i class="bi bi-gear"></i><strong> Model:</strong>
+                                        {{ $product->specification->model }}</div>
+                                    <div class="info-item"><i class="bi bi-upc"></i><strong> Serial Number:</strong>
+                                        {{ $product->specification->serial_number }}</div>
+                                    <div class="info-item"
+                                        style="display:flex; align-items: start;  {{ $product->specification->supplier_notes ? 'flex-direction: column;' : 'flex-direction: row;' }}">
+                                        <div style="display: flex; flex-direction: row;">
+                                            <i class="bi bi-card-text"></i>
+                                            <strong>Note:</strong>
                                         </div>
+                                        {{ $product->specification->supplier_notes ?? '-' }}
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    @endforeach
-                @endfor
+                    </div>
+                @endforeach
             </div>
         </section>
     </div>

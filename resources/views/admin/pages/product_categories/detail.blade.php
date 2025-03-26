@@ -87,7 +87,7 @@
                                             <label for="slug">Slug<span class="text-danger">*</span></label>
                                             <input type="text" class="form-control @error('slug') is-invalid @enderror"
                                                 id="slug" name="slug" placeholder="Slug" required
-                                                value="{{ old('slug', $product_category->slug) }}">
+                                                value="{{ old('slug', $product_category->slug) }}" disabled>
                                             @error('slug')
                                                 <div class="invalid-feedback">
                                                     {{ $message }}

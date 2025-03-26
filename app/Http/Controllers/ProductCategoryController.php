@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\ProductCategory;
 use DB;
-use Illuminate\Database\Capsule\Manager;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Str;
 
 class ProductCategoryController extends Controller
 {
@@ -31,7 +31,6 @@ class ProductCategoryController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'required',
             'code' => 'required|unique:product_categories,code|regex:/^[A-Za-z]+$/|min:3|max:4',
-            'slug' => 'required|unique:product_categories,slug',
             'description' => 'nullable'
         ]);
 
@@ -45,7 +44,7 @@ class ProductCategoryController extends Controller
             $result = DB::table('product_categories')->insert([
                 'name' => $request->name,
                 'code' => strtoupper($request->code),
-                'slug' => $request->slug,
+                'slug' => Str::slug($request->name),
                 'description' => $request->description,
                 'is_active' => $request->is_active,
                 'created_at' => now(),
@@ -80,7 +79,6 @@ class ProductCategoryController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'required',
             'code' => 'required|unique:product_categories,code,' . $productCategory->id . '|regex:/^[A-Za-z]+$/|min:3|max:4',
-            'slug' => 'required|unique:product_categories,slug,' . $productCategory->id,
             'description' => 'nullable',
         ]);
 
@@ -93,7 +91,7 @@ class ProductCategoryController extends Controller
             $result = DB::table('product_categories')->where('id', $productCategory->id)->update([
                 'name' => $request->name,
                 'code' => strtoupper($request->code),
-                'slug' => $request->slug,
+                'slug' => Str::slug($request->name),
                 'description' => $request->description,
                 'is_active' => $request->is_active,
                 'updated_at' => now(),

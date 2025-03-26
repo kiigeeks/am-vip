@@ -42,7 +42,7 @@ npm install puppeteer
 
 Install Vinkla Hashids untuk enkripsi ID dalam URL:
 
-composer require vinkla/hashids
+composer require vinkla/hashids:^11.0
 
 Perbarui Autoload agar Laravel mengenali helper:
 
