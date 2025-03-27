@@ -72,8 +72,8 @@
                         <div class="card">
                             <!-- card header -->
                             <div class="card-header d-flex justify-content-between align-items-center ">
-                                    <h3 class="card-title">List Datas</h3>
-                                <div class="d-flex gap-2 " style="position: absolute; right: 10px;">
+                                <h3 class="card-title">List Datas</h3>
+                                <div class="d-flex gap-2" style="position: absolute; right: 10px;">
                                     <div class="form-group position-relative">
                                         <select id="officeFilter" class="form-control pe-4" style="padding-inline-start: 35px">
                                             @foreach ($offices as $office)

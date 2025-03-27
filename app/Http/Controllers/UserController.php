@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Office;
 use App\Models\User;
+use Arr;
 use DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -11,36 +12,53 @@ use Illuminate\Support\Facades\Validator;
 
 class UserController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $user = Auth::user();
+        $offices = $user->user_offices()->with('office')->get()->pluck('office');
 
-        $offices = $user->user_offices()->pluck('office_id');
+        $selectedOffice = $request->input('office_id', $offices->first()->id ?? null);
 
         $users = User::query();
 
-        if ($user->role !== 'superadmin') {
-            //Except superadmin
-            $users->where('role', '!=', 'superadmin');
-
-            if ($user->role === 'manager') {
-                $users = $users->where(function ($query) use ($offices) {
-                    $query->whereHas('user_offices', function ($q) use ($offices) {
-                        $q->whereIn('office_id', $offices);
-                    })
-                        ->orWhereDoesntHave('user_offices');
+        if ($selectedOffice != 'unassigned') {
+            $users = $users->where(function ($query) use ($selectedOffice) {
+                $query->whereHas('user_offices', function ($q) use ($selectedOffice) {
+                    $q->whereIn('office_id', Arr::wrap($selectedOffice));
                 });
-
-                $users = $users->whereNotIn('role', ['admin', 'manager']);
-                $users = $users->orWhere('id', '=', Auth::user()->id);
+            });
+    
+            if (Auth::user()->role === 'manager') {
+                $users = $users->where(function ($query) {
+                    $query->whereNotIn('role', ['admin', 'manager'])
+                          ->orWhere('id', '=', Auth::user()->id);
+                });
             }
+    
+            if (Auth::user()->role !== 'superadmin') {
+                $users->where('role', '!=', 'superadmin');
+            }
+        } else {
+            if (Auth::user()->role === 'manager') {
+                $users = $users->where(function ($query) {
+                    $query->whereNotIn('role', ['admin', 'manager'])
+                          ->orWhere('id', '=', Auth::user()->id);
+                });
+            }
+            $users = $users->whereDoesntHave('user_offices');
         }
 
         $users = $users->get();
 
+        if ($request->ajax()) {
+            return view('admin.pages.users.partials.table', compact('users'))->render();
+        }
+
         return view('admin.pages.users.index', [
             'menu' => 'Users',
-            'users' => $users
+            'users' => $users,
+            'offices' => $offices,
+            'selectedOffice' => $selectedOffice
         ]);
     }
 

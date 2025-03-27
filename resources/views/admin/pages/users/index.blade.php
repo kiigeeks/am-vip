@@ -70,10 +70,29 @@
                         <div class="card">
                             <div class="card-header d-flex justify-content-between align-items-center">
                                 <h3 class="card-title">List Datas</h3>
-                                @if (Auth::user()->role == "superadmin" || Auth::user()->role == "manager")
-                                    <a href="{{ route('users.create') }}" class="btn btn-success submitButton" style="position: absolute; right: 10px; "><i
-                                        class="bi bi-plus-lg me-2"></i>Add New</a>
-                                @endif
+                                <div class="d-flex gap-2" style="position: absolute; right: 10px;">
+                                    @if (Auth::user()->role == "superadmin" || Auth::user()->role == "manager")
+                                        <a href="{{ route('users.create') }}" class="btn btn-success submitButton"><i
+                                            class="bi bi-plus-lg me-2"></i>Add New</a>
+                                    @endif
+                                    <div class="form-group position-relative">
+                                        <select id="officeFilter" class="form-control pe-4"
+                                            style="padding-inline-start: 35px">
+                                            @foreach ($offices as $office)
+                                                <option value="{{ $office->id }}"
+                                                    {{ $selectedOffice == $office->id ? 'selected' : '' }}>
+                                                    {{ $office->name }}
+                                                </option>
+                                            @endforeach
+                                            <option value="unassigned"
+                                                {{ $selectedOffice == 'unassigned' ? 'selected' : '' }}>
+                                                Unassigned Users
+                                            </option>
+                                        </select>
+                                        <i class="bi bi-funnel position-absolute"
+                                            style="top: 50%; left: 10px; transform: translateY(-50%); font-size: 1.2rem; color: #6c757d;"></i>
+                                    </div>
+                                </div>
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body">
@@ -87,28 +106,10 @@
                                             <th>Action</th>
                                         </tr>
                                     </thead>
-                                    <tbody>
-                                        @foreach ($users as $user)
-                                            <tr>
-                                                <td>{{ $user->fullname }}</td>
-                                                <td>{{ $user->email }}</td>
-                                                <td class="text-capitalize">{{ $user->role }}</td>
-                                                <td>
-                                                    @if ($user->is_active == true)
-                                                        <span class="badge d-inline-block text-center text-bg-success rounded-pill py-2" style="min-width: 90px">ACTIVE</span>
-                                                    @else
-                                                        <span class="badge d-inline-block text-center text-bg-danger rounded-pill py-2" style="min-width: 90px">INACTIVE</span>
-                                                    @endif
-                                                </td>
-                                                <td>
-                                                    <div class="d-flex">
-                                                        <a href="{{ route('users.show', encode_id($user->id)) }}" class="btn btn-primary mx-1"
-                                                            id="detail">
-                                                            Detail</a>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        @endforeach
+                                    <tbody id="transactionTable">
+                                        @include('admin.pages.users.partials.table', [
+                                            'users' => $users,
+                                        ])
                                     </tbody>
                                     <tfoot>
                                         <tr>
@@ -120,7 +121,6 @@
                                         </tr>
                                     </tfoot>
                                 </table>
-
                             </div>
                             <!-- /.card-body -->
                         </div>
@@ -135,3 +135,34 @@
         <!-- /.content -->
     </div>
 @endsection
+
+@push('addon-script')
+    <script>
+        $(document).ready(function() {
+            let transactionTable = document.getElementById("transactionTable");
+            $('#officeFilter').on('change', function() {
+                let officeId = $(this).val();
+                fetch(`/users?office_id=${officeId}`, {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                })
+                .then(response => response.text())
+                .then(html => {
+                    let table = $("#example1").DataTable();
+                    table.destroy();
+
+                    transactionTable.innerHTML = html;
+
+                    $("#example1").DataTable({
+                        "responsive": false,
+                        "lengthChange": false,
+                        "scrollX": true,
+                        "searching": true,
+                        "autoWidth": false,
+                        "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"] 
+                    }).buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)'); 
+                })
+                .catch(error => console.error('Error:', error));
+            });
+        });
+    </script>
+@endpush
