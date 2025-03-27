@@ -196,7 +196,7 @@
 
             function getFormattedTimestamp() {
                 const now = new Date();
-                return now.toISOString().slice(0, 10).replace(/-/g, "_");
+                return now.toISOString().slice(0, 10).replace(/-/g, "-");
             }
             async function handleFormSubmit(event, reportType) {
                 event.preventDefault();
