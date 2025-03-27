@@ -63,7 +63,8 @@
                                     @csrf
                                     <div class="row">
                                         <div class="col-md-4 mb-2">
-                                            <label for="type" class="form-label">Product Type<span class="text-danger">*</span></label>
+                                            <label for="type" class="form-label">Product Type<span
+                                                    class="text-danger">*</span></label>
                                             <select class="form-control" name="type" id="type">
                                                 <option value="all">All</option>
                                                 <option value="software">Software</option>
@@ -72,7 +73,8 @@
                                         </div>
 
                                         <div class="col-md-4 mb-2">
-                                            <label for="office" class="form-label">Office<span class="text-danger">*</span></label>
+                                            <label for="office" class="form-label">Office<span
+                                                    class="text-danger">*</span></label>
                                             <select class="form-control" name="office" id="office">
                                                 @if ($offices->count() > 1)
                                                     <option value="all">All Offices</option>
@@ -84,7 +86,8 @@
                                         </div>
 
                                         <div class="col-md-4 mb-2">
-                                            <label for="status" class="form-label">Product Status<span class="text-danger">*</span></label>
+                                            <label for="status" class="form-label">Product Status<span
+                                                    class="text-danger">*</span></label>
                                             <select class="form-control" name="status" id="status">
                                                 <option value="all">All</option>
                                                 <option value="available">Available</option>
@@ -114,7 +117,8 @@
                                     @csrf
                                     <div class="row">
                                         <div class="col-md-3 mb-2">
-                                            <label for="office" class="form-label">Office<span class="text-danger">*</span></label>
+                                            <label for="office" class="form-label">Office<span
+                                                    class="text-danger">*</span></label>
                                             <select class="form-control" name="office" id="office">
                                                 @if ($offices->count() > 1)
                                                     <option value="all">All Offices</option>
@@ -126,7 +130,8 @@
                                         </div>
 
                                         <div class="col-md-3 mb-2">
-                                            <label for="status" class="form-label">Status<span class="text-danger">*</span></label>
+                                            <label for="status" class="form-label">Status<span
+                                                    class="text-danger">*</span></label>
                                             <select class="form-control" name="status" id="status">
                                                 <option value="all">All</option>
                                                 <option value="maintenance">Perbaikan</option>
@@ -138,8 +143,7 @@
 
                                         <div class="col-md-3 mb-2">
                                             <label for="start_date" class="form-label">Start Date</label>
-                                            <input type="date" class="form-control" name="start_date"
-                                                id="start_date">
+                                            <input type="date" class="form-control" name="start_date" id="start_date">
                                         </div>
 
                                         <div class="col-md-3 mb-2">
@@ -164,7 +168,7 @@
 @endsection
 @push('addon-script')
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
+        document.addEventListener("DOMContentLoaded", function () {
             const reportForm = document.getElementById("reportForm");
             const transactionReportForm = document.getElementById("transactionReportForm");
             const loadingModalElement = document.getElementById("loadingModal");
@@ -192,9 +196,8 @@
 
             function getFormattedTimestamp() {
                 const now = new Date();
-                return now.toISOString().replace(/[-T:.Z]/g, "_");
+                return now.toISOString().slice(0, 10).replace(/-/g, "_");
             }
-
             async function handleFormSubmit(event, reportType) {
                 event.preventDefault();
                 showLoaderModal();

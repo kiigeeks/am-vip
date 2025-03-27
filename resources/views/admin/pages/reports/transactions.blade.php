@@ -160,7 +160,7 @@
                                     @elseif ($transaction->status == 'borrowed')
                                         <span class="status-badge bg-info" style="min-width: 90px">
                                             Dipinjam</span>
-                                    @elseif($product->status == 'in_use')
+                                    @elseif($transaction->status == 'in_use')
                                         <span class="status-badge" style="min-width: 90px; background-color: #660ff1;">
                                             Dipakai</span>
                                     @elseif($transaction->status == 'sold')
