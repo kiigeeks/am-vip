@@ -24,6 +24,14 @@ Install Simple QR Code untuk pembuatan kode QR:
 
 composer require simplesoftwareio/simple-qrcode
 
+Install Puppeteer untuk rendering halaman berbasis JavaScript:
+
+npm install puppeteer
+
+Install Vinkla Hashids untuk enkripsi ID dalam URL:
+
+composer require vinkla/hashids:^11.0
+
 Install Spatie Browsershot untuk menangkap tampilan halaman sebagai gambar atau PDF:
 
 composer require spatie/browsershot
@@ -34,15 +42,9 @@ if current php version < 8.2.0, try to ignore the platform requirements:
 
 composer require spatie/browsershot --ignore-platform-reqs
 
+(Pastikan command ini dijalankan paling terakhir agar tidak mengganggu pemasangan requirement lainnya)
+
 =======END NOTE==========
-
-Install Puppeteer untuk rendering halaman berbasis JavaScript:
-
-npm install puppeteer
-
-Install Vinkla Hashids untuk enkripsi ID dalam URL:
-
-composer require vinkla/hashids:^11.0
 
 Perbarui Autoload agar Laravel mengenali helper:
 
