@@ -3,17 +3,17 @@
 @section('title', 'Login')
 
 @section('container')
-    <div class="login-box">
-    <div class="login-logo">
-    <img src="{{ asset('adminlte/dist/assets/img/logo.png') }}" alt="" class="img-fluid object-fit-contain w-50 shadow-sm rounded-circle" style="margin-bottom: 3rem">
-    </div>
-
-        <div class="login-logo">
+    <div class="login-box py-3">
+        <div class="login-logo mb-2 mb-lg-3">
+            <img src="{{ asset('adminlte/dist/assets/img/logo.png') }}" alt=""
+                class="img-fluid object-fit-contain shadow-sm rounded-circle mb-2 w-50">
+        </div>
+        <div class="login-logo fs-3 mb-2 mb-lg-3">
             <a href="">Asset Management</a>
         </div>
         <!-- /.login-logo -->
         <div class="card">
-            <div class="card-body login-card-body">
+            <div class="card-body login-card-body p-2 p-lg-4">
                 <p class="login-box-msg">Sign in to start your session</p>
 
                 @if (session('error'))
@@ -44,7 +44,8 @@
                     <div class="row">
                         <div class="col-8">
                             <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="remember" id="flexCheckDefault">{{ old('remember') ? 'checked' : '' }}
+                                <input class="form-check-input" type="checkbox" name="remember"
+                                    id="flexCheckDefault">{{ old('remember') ? 'checked' : '' }}
                                 <label class="form-check-label" for="flexCheckDefault"> Remember Me </label>
                             </div>
                         </div>
