@@ -4,7 +4,7 @@
         <!--begin::Brand Link-->
         <a href="{{ route('dashboard') }}" class="brand-link">
             <!--begin::Brand Text-->
-            <span class="brand-text fw-light">Asset Management</span>
+            <span class="brand-text fw-light ms-0"><img src="{{ asset('adminlte/dist/assets/img/icon.png') }}" alt="" class="img-fluid object-fit-contain w-25 px-2 py-1 me-2">Asset Management</span>
             <!--end::Brand Text-->
         </a>
         <!--end::Brand Link-->

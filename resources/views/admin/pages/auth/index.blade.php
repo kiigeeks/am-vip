@@ -4,6 +4,10 @@
 
 @section('container')
     <div class="login-box">
+    <div class="login-logo">
+    <img src="{{ asset('adminlte/dist/assets/img/logo.png') }}" alt="" class="img-fluid object-fit-contain w-50 shadow-sm rounded-circle" style="margin-bottom: 3rem">
+    </div>
+
         <div class="login-logo">
             <a href="">Asset Management</a>
         </div>
