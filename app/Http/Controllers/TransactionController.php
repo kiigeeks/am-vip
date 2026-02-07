@@ -55,12 +55,16 @@ class TransactionController extends Controller
 
         $selectedOffice = $request->input('office_id', $offices->first()->id ?? null);
 
-        $transactions = Transaction::whereHas('office', function ($query) use ($selectedOffice) {
-            $query->where('id', $selectedOffice);
-        })->orderBy('created_at', 'desc')->get();
+        if ($user->role === 'admin' || $user->role === 'superadmin') {
+            $transactions = Transaction::orderBy('created_at', 'desc')->get();
+        } else {
+            $transactions = Transaction::whereHas('office', function ($query) use ($selectedOffice) {
+                $query->where('id', $selectedOffice);
+            })->orderBy('created_at', 'desc')->get();
+        }
 
         if ($request->ajax()) {
-            return view('admin.pages.transaction.history.partials.table', compact('transactions'))->render();
+            return view('admin.pages.transaction.hxistory.partials.table', compact('transactions'))->render();
         }
 
         return view('admin.pages.transaction.history.index', [

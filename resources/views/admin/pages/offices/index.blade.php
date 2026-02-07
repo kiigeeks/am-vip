@@ -79,7 +79,7 @@
                                         <tr>
                                             <th>Name</th>
                                             <th>Code</th>
-                                            <th>Slug</th>
+                                            {{-- <th>Slug</th> --}}
                                             <th>Address</th>
                                             <th>Status</th>
                                             <th>Action</th>
@@ -90,7 +90,7 @@
                                             <tr>
                                                 <td>{{ $office->name }}</td>
                                                 <td>{{ $office->code }}</td>
-                                                <td>{{ $office->slug }}</td>
+                                                {{-- <td>{{ $office->slug }}</td> --}}
                                                 <td>{{ $office->address }}</td>
                                                 <td>
                                                     @if ($office->is_active == true)
@@ -112,7 +112,7 @@
                                         <tr>
                                             <th>Name</th>
                                             <th>Code</th>
-                                            <th>Slug</th>
+                                            {{-- <th>Slug</th> --}}
                                             <th>Address</th>
                                             <th>Status</th>
                                             <th>Action</th>

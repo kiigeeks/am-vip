@@ -81,7 +81,7 @@
                                         <tr>
                                             <th>Name</th>
                                             <th>Code</th>
-                                            <th>Slug</th>
+                                            {{-- <th>Slug</th> --}}
                                             <th>Description</th>
                                             <th>Status</th>
                                             <th>Action</th>
@@ -92,7 +92,7 @@
                                             <tr>
                                                 <td>{{ $category->name }}</td>
                                                 <td>{{ $category->code }}</td>
-                                                <td>{{ $category->slug }}</td>
+                                                {{-- <td>{{ $category->slug }}</td> --}}
                                                 <td>{{ $category->description }}</td>
                                                 <td>
                                                     @if ($category->is_active == true)
@@ -114,7 +114,7 @@
                                         <tr>
                                             <th>Name</th>
                                             <th>Code</th>
-                                            <th>Slug</th>
+                                            {{-- <th>Slug</th> --}}
                                             <th>Description</th>
                                             <th>Status</th>
                                             <th>Action</th>

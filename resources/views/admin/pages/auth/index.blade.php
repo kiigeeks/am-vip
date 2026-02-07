@@ -5,8 +5,8 @@
 @section('container')
     <div class="login-box py-3">
         <div class="login-logo mb-2 mb-lg-3">
-            <img src="{{ asset('adminlte/dist/assets/img/logo.png') }}" alt=""
-                class="img-fluid object-fit-contain shadow-sm rounded-circle mb-2 w-50">
+            <img src="{{ asset('adminlte/dist/assets/img/Logo-VIP.png') }}" alt=""
+                class="img-fluid object-fit-contain shadow-sm mb-2 w-50">
         </div>
         <div class="login-logo fs-3 mb-2 mb-lg-3">
             <a href="">Asset Management</a>

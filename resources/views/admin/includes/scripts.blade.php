@@ -84,8 +84,15 @@
             url: "{{ route('pending-transactions-count') }}",
             type: "GET",
             success: function (data) {
-                let pendingCount = data.pendingTransactions;
-                let expiringCount = data.expiringTransactions;
+                // let pendingCount = data.pendingTransactions;
+                @if(Auth::user() && Auth::user()->role === 'admin')
+                    let pendingCount = 0;
+                    let expiringCount = 0;
+                @else
+                    let pendingCount = data.pendingTransactions;
+                    let expiringCount = data.expiringTransactions;
+                @endif
+                
                 let total = pendingCount + expiringCount;
 
                 let totalBadge = $(".nav-badge-transactions");

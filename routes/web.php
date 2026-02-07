@@ -17,6 +17,7 @@ use App\Http\Controllers\UtilityController;
 use Illuminate\Support\Facades\Route;
 use SebastianBergmann\CodeCoverage\Report\Xml\Report;
 
+use Barryvdh\DomPDF\Facade\Pdf;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -32,6 +33,19 @@ Route::controller(AuthController::class)->group(function () {
     Route::get('/login', 'index')->name('login')->middleware('guest');
     Route::post('/login', 'authenticate')->name('authenticate');
     Route::get('/logout', 'logout')->name('logout');
+});
+Route::get('/test-pdf', function () {
+    $html = "
+        <h1 style='color:blue;'>Test DomPDF Laravel</h1>
+        <p>Jika kamu bisa melihat halaman ini dalam bentuk PDF, berarti DomPDF sudah berjalan dengan baik 🎉</p>
+        <ul>
+            <li>Tanggal: " . now()->format('d-m-Y H:i:s') . "</li>
+            <li>Server: Laravel + DomPDF</li>
+        </ul>
+    ";
+
+    $pdf = Pdf::loadHTML($html)->setPaper('a4', 'portrait');
+    return $pdf->stream('test.pdf');
 });
 
 Route::middleware('auth')->group(function () {

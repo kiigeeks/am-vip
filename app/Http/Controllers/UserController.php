@@ -22,12 +22,16 @@ class UserController extends Controller
         $users = User::query();
 
         if ($selectedOffice != 'unassigned') {
-            $users = $users->where(function ($query) use ($selectedOffice) {
-                $query->whereHas('user_offices', function ($q) use ($selectedOffice) {
-                    $q->whereIn('office_id', Arr::wrap($selectedOffice));
+            if (Auth::user()->role !== 'superadmin' && Auth::user()->role !== 'admin') {
+                $users = $users->where(function ($query) use ($selectedOffice) {
+                    $query->whereHas('user_offices', function ($q) use ($selectedOffice) {
+                        $q->whereIn('office_id', Arr::wrap($selectedOffice));
+                    });
                 });
-            });
-    
+
+                $users->where('role', '!=', 'superadmin');
+            }
+            
             if (Auth::user()->role === 'manager') {
                 $users = $users->where(function ($query) {
                     $query->whereNotIn('role', ['admin', 'manager'])
@@ -35,9 +39,13 @@ class UserController extends Controller
                 });
             }
     
-            if (Auth::user()->role !== 'superadmin') {
-                $users->where('role', '!=', 'superadmin');
+            if (Auth::user()->role === 'admin') {
+                $users = $users->where(function ($query) {
+                    $query->whereNotIn('role', ['superadmin'])
+                          ->orWhere('id', '=', Auth::user()->id);
+                });
             }
+
         } else {
             if (Auth::user()->role === 'manager') {
                 $users = $users->where(function ($query) {

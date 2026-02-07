@@ -4,7 +4,7 @@
         <!--begin::Brand Link-->
         <a href="{{ route('dashboard') }}" class="brand-link">
             <!--begin::Brand Text-->
-            <span class="brand-text fw-light ms-0"><img src="{{ asset('adminlte/dist/assets/img/icon.png') }}" alt="" class="img-fluid object-fit-contain w-25 px-2 py-1 me-2">Asset Management</span>
+            <span class="brand-text fw-light ms-0"><img src="{{ asset('adminlte/dist/assets/img/Logo-VIP.png') }}" alt="" class="img-fluid object-fit-contain w-25 px-2 py-1 me-2">Asset Management</span>
             <!--end::Brand Text-->
         </a>
         <!--end::Brand Link-->
@@ -88,7 +88,7 @@
                                 <p>Transactions History</p>
                             </a>
                         </li>
-                        @if (Auth::user()->role != 'employee')
+                        @if (Auth::user()->role != 'employee' && Auth::user()->role != 'admin')
                             <li class="nav-item">
                                 <a href="{{ route('transaction_approval.index') }}"
                                     class="nav-link d-flex align-items-center {{ Request::is('transaction_approval*') ? 'active bg-white text-dark' : '' }}">
@@ -102,7 +102,7 @@
                                 </a>
                             </li>
                         @endif
-                        @if(Auth::user()->role != 'employee')
+                        @if(Auth::user()->role != 'employee' && Auth::user()->role != 'admin')
                             <li class="nav-item">
                                 <a href="{{ route('transaction_in_progress.index') }}"
                                     class="nav-link {{ Request::is('transaction_in_progress*') ? 'active bg-white text-dark' : '' }}">
@@ -122,7 +122,7 @@
                                     class="nav-link {{ Request::is('transaction_in_use*') ? 'active bg-white text-dark' : '' }}">
                                     <i class="nav-icon bi bi-circle position-relative">
                                         <span
-                                            class="nav-badge nav-badge-expiring badge position-absolute p-1"
+                                            class="nav-badge nav-badge badge position-absolute p-1"
                                             style="font-size: 0.65rem; font-style: normal; bottom: 0.4rem; left: 0.6rem;">
                                         </span>
                                     </i>

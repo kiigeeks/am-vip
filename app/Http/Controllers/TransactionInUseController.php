@@ -18,12 +18,19 @@ class TransactionInUseController extends Controller
 
         $selectedOffice = $request->input('office_id', $offices->first()->id ?? null);
 
-        $transactions = Transaction::where('returned_date', null)
-            ->where('status', 'in_use')
-            ->where('status_transaction', 'success')
-            ->whereHas('office', function ($query) use ($selectedOffice) {
-                $query->where('id', $selectedOffice);
-            })->orderBy('created_at', 'desc')->get();
+        if ($user->role === 'admin' || $user->role === 'superadmin') {
+            $transactions = Transaction::where('returned_date', null)
+                ->where('status', 'in_use')
+                ->where('status_transaction', 'success')
+                ->orderBy('created_at', 'desc')->get();
+        } else {
+            $transactions = Transaction::where('returned_date', null)
+                ->where('status', 'in_use')
+                ->where('status_transaction', 'success')
+                ->whereHas('office', function ($query) use ($selectedOffice) {
+                    $query->where('id', $selectedOffice);
+                })->orderBy('created_at', 'desc')->get();
+        }
 
         if ($request->ajax()) {
             return view('admin.pages.transaction.inuse.partials.table', compact('transactions'))->render();
